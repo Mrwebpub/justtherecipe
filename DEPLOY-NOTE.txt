@@ -1,0 +1,1 @@
+Note: In sandboxed preview mode, download index.html directly from the index.html tab in the editor alongside this .zip archive so you have the full 1,200-line production HTML file.

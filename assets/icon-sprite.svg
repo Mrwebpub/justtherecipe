@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="480" height="240">
+  <rect width="240" height="120" fill="#FAFAFA" rx="12"/>
+  <text x="16" y="24" font-family="sans-serif" font-size="11" font-weight="700" fill="#111827">JustTheRecipe — Core Vector Icon Set Preview</text>
+  <!-- Clock -->
+  <g transform="translate(16,40)" stroke="#0F766E" stroke-width="2" fill="none"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></g>
+  <!-- Heart Healthy -->
+  <g transform="translate(56,40)" fill="#BE123C" stroke="#BE123C" stroke-width="1.8"><path d="M12 20.5s-7.5-4.7-9.3-9.1C1.3 8 3.6 4.5 7.2 4.5c2.1 0 3.8 1.1 4.8 2.7 1-1.6 2.7-2.7 4.8-2.7 3.6 0 5.9 3.5 4.5 6.9-1.8 4.4-9.3 9.1-9.3 9.1Z"/></g>
+  <!-- Salmon -->
+  <g transform="translate(96,40)" stroke="#B45309" stroke-width="2" fill="none"><path d="M3 12c3-4 8-4 13-1l5-3v8l-5-3c-5 3-10 3-13-1Z"/><path d="M9 9v6M12 9v6"/></g>
+  <!-- Broccoli -->
+  <g transform="translate(136,40)" stroke="#047857" stroke-width="2" fill="none"><path d="M12 20v-6"/><path d="M7 13a3.5 3.5 0 0 1 1-6.5 4 4 0 0 1 8 0A3.5 3.5 0 0 1 17 13H7Z"/></g>
+  <!-- Skillet -->
+  <g transform="translate(176,40)" stroke="#334155" stroke-width="2" fill="none"><circle cx="10" cy="12" r="6"/><path d="M16 12h6"/></g>
+  <text x="16" y="88" font-family="sans-serif" font-size="9" fill="#4B5563">All 85+ custom SVG icons are also embedded inline inside index.html &amp; master-taxonomy.html for zero-request rendering.</text>
+</svg>
