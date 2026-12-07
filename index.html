@@ -1472,7 +1472,9 @@
 
     function openRecipeDetail(id) {
       const slug = id.replace('rec-', '').replace(' ', '-').toLowerCase();
-      window.location.href = `recipes/${slug}.html`;
+      // Absolute path: detail pages live at /recipes/ no matter which copy
+      // of index.html is served (site root or /deploy_me/).
+      window.location.href = `/recipes/${slug}.html`;
     }
     function showMainPage(e) { if(e) e.preventDefault(); document.getElementById("recipe-detail-view").classList.remove("active"); document.getElementById("main-directory-view").style.display = "block"; renderRecipes(); }
     function toggleFilterStack() { isFilterStackOpen = !isFilterStackOpen; document.getElementById("filter-stack").classList.toggle("hidden", !isFilterStackOpen); }
@@ -1489,19 +1491,54 @@
       const grid = document.getElementById("browse-cat-grid");
       grid.innerHTML = CRAVING_OPTIONS.filter(c => c.id !== "All").map(c => `<button type="button" class="browse-cat-pill" onclick="openHubPage('${escapeHtml(c.label)}')">${escapeHtml(c.label)}</button>`).join("");
     }
-    async function initSite() {
-      try {
-        const response = await fetch('js/recipes.json');
-        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        RECIPE_INDEX = await response.json();
-        renderAll();
-      } catch (e) {
-        console.error('Failed to load recipe index:', e);
-        document.getElementById('results-count').textContent = 'Error loading recipes';
+    function safeParseJson(text, fallback) { try { return JSON.parse(text); } catch (e) { return fallback; } }
+    // Normalize one recipe record to the camelCase keys this page renders.
+    // Accepts the repo's snake_case records (cost_per_serving, rating_count,
+    // total_minutes) and the live site's camelCase ones; missing counts are
+    // derived so a record can never crash the grid with .toFixed on undefined.
+    function normalizeRecipe(r) {
+      if (!r || typeof r !== 'object') return null;
+      if (r.ratingCount == null && r.rating_count != null) r.ratingCount = r.rating_count;
+      if (r.costPerServing == null && r.cost_per_serving != null) r.costPerServing = r.cost_per_serving;
+      if (r.totalMinutes == null && r.total_minutes != null) r.totalMinutes = r.total_minutes;
+      if (r.ingredientsCount == null) {
+        const ings = Array.isArray(r.ingredients) ? r.ingredients : safeParseJson(r.ingredients, []);
+        r.ingredientsCount = Array.isArray(ings) ? ings.length : 0;
       }
+      if (typeof r.costPerServing !== 'number') r.costPerServing = Number(r.costPerServing) || 0;
+      if (typeof r.ratingCount !== 'number') r.ratingCount = Number(r.ratingCount) || 0;
+      if (!Array.isArray(r.diets)) r.diets = [];
+      if (!Array.isArray(r.veggies)) r.veggies = [];
+      return r;
+    }
+    async function initSite() {
+      // The data file lives at deploy_me/js/recipes.json in the repo; the page
+      // is served from both the site root and /deploy_me/, so try each
+      // location in turn (plus ./recipes.json, used by the live deployment).
+      const candidates = ['js/recipes.json', '/deploy_me/js/recipes.json', './recipes.json'];
+      let loaded = null, lastError = null;
+      for (const url of candidates) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) { lastError = new Error('HTTP ' + response.status + ' for ' + url); continue; }
+          const data = await response.json();
+          const arr = Array.isArray(data) ? data : (Array.isArray(data.recipes) ? data.recipes : null);
+          if (arr && arr.length) { loaded = arr; break; }
+          lastError = new Error('No recipes in ' + url);
+        } catch (e) { lastError = e; }
+      }
+      if (!loaded) {
+        console.error('Failed to load recipe index:', lastError);
+        document.getElementById('results-count').textContent = 'Error loading recipes';
+        return;
+      }
+      RECIPE_INDEX = loaded.map(normalizeRecipe).filter(Boolean);
+      renderAll();
     }
 
     function renderAll() { renderCravingRow(); renderFilterStack(); renderRecipes(); renderBrowseCategory(); }
 
     window.addEventListener('DOMContentLoaded', initSite);
-  
+  </script>
+</body>
+</html>
