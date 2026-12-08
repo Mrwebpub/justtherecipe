@@ -1444,6 +1444,7 @@
       return labels[lic] || ('CC ' + String(lic || '').toUpperCase());
     }
     function photoCreditHtml(p) {
+      if (p.license === 'own') return `Photo by ${escapeHtml(p.creator)}`;
       return `<a href="${escapeHtml(p.source_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Photo: ${escapeHtml(p.creator)} (${photoLicenseLabel(p.license)})</a>`;
     }
     function cardPhotoHtml(r) {
