@@ -1583,6 +1583,12 @@
         var signedIn = !!(session && session.user);
         document.getElementById("signed-in-notice").style.display = signedIn ? "block" : "none";
         document.getElementById("auth-forms").style.display = signedIn ? "none" : "grid";
+        if (!signedIn) {
+          // Clear any stale status text (e.g. "Signed in.") when the
+          // session ends, so it never lingers after sign-out.
+          setMsg(document.getElementById("signin-msg"), "", "");
+          setMsg(document.getElementById("signup-msg"), "", "");
+        }
         if (signedIn) {
           // Email comes from the session, not from user input, but
           // escape it anyway before inserting into the page.
