@@ -1527,7 +1527,7 @@
       window.location.href = `/recipes/${slug}.html`;
     }
     function showMainPage(e) { if(e) e.preventDefault(); document.getElementById("recipe-detail-view").classList.remove("active"); document.getElementById("main-directory-view").style.display = "block"; renderRecipes(); }
-    function toggleFilterStack() { isFilterStackOpen = !isFilterStackOpen; document.getElementById("filter-stack").classList.toggle("hidden", !isFilterStackOpen); }
+    function toggleFilterStack() { isFilterStackOpen = !isFilterStackOpen; document.getElementById("filter-stack").classList.toggle("hidden", !isFilterStackOpen); document.getElementById("craving-strip").classList.toggle("expanded-grid", !isFilterStackOpen); }
     function toggleCardPhotos() { showCardPhotos = !showCardPhotos; renderRecipes(); }
     function cycleFilterStackMode() { showToast("Filter mode active"); }
     function onSearchInput() { state.search = document.getElementById("search-box").value; renderRecipes(); }
