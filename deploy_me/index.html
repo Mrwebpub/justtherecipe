@@ -316,6 +316,30 @@
       margin: 0 0 12px;
       color: var(--ink);
     }
+    .recent-section { margin-bottom: 10px; }
+    .recent-title {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .recent-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .recent-chip {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
     .craving-strip {
       display: flex;
       flex-wrap: nowrap;
@@ -1320,6 +1344,7 @@
   <main>
     <div id="main-directory-view">
       <section class="craving-section"><h1 class="craving-heading">What are you craving?</h1><div class="craving-strip expanded-grid" id="craving-strip"></div></section>
+      <section class="recent-section" id="recent-section" style="display:none;"><h2 class="recent-title">Recently Viewed</h2><div class="recent-strip" id="recent-strip"></div></section>
       <div class="filter-by-toggle-row">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button type="button" class="filter-by-btn" id="filter-by-btn" onclick="toggleFilterStack()">
@@ -1607,7 +1632,19 @@
       loadPhotoMap();
     }
 
-    function renderAll() { renderCravingRow(); renderFilterStack(); renderRecipes(); renderBrowseCategory(); }
+    function renderRecent() {
+      var section = document.getElementById("recent-section");
+      var strip = document.getElementById("recent-strip");
+      if (!section || !strip) return;
+      var list = [];
+      try { var v = JSON.parse(localStorage.getItem("jtr_recent") || "[]"); if (Array.isArray(v)) list = v; } catch (e) { list = []; }
+      if (!list.length) { section.style.display = "none"; strip.innerHTML = ""; return; }
+      strip.innerHTML = list.slice(0, 4).map(function (r) {
+        return `<a class="recent-chip" href="/recipes/${encodeURIComponent(r.slug)}.html">${escapeHtml(r.title)}</a>`;
+      }).join("");
+      section.style.display = "block";
+    }
+    function renderAll() { renderCravingRow(); renderFilterStack(); renderRecipes(); renderBrowseCategory(); renderRecent(); }
 
     window.addEventListener('DOMContentLoaded', initSite);
   </script>
