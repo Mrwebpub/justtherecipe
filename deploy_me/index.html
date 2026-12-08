@@ -907,6 +907,16 @@
       cursor: pointer;
     }
     .browse-cat-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .browse-cat-group { margin-bottom: 16px; }
+    .browse-cat-group:last-child { margin-bottom: 0; }
+    .browse-cat-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
     .recipe-detail-view { display: none; }
     .recipe-detail-view.active { display: block; }
     .recipe-top-bar {
@@ -1377,7 +1387,7 @@
           <button type="button" class="page-btn" id="next-page-btn" onclick="changePage(1)">Next &rarr;</button>
         </div>
       </section>
-      <section class="browse-cat-box"><h2 class="browse-cat-title">Browse Category</h2><div class="browse-cat-grid" id="browse-cat-grid"></div></section>
+      <section class="browse-cat-box"><h2 class="browse-cat-title" id="browse-cat-title">Browse Category</h2><div class="browse-cat-grid" id="browse-cat-grid"></div></section>
     </div>
     <div id="recipe-detail-view" class="recipe-detail-view"></div>
     <div id="page-kitchen" class="sub-page-view"></div>
@@ -1434,12 +1444,12 @@
       heart: `<svg class="pill-svg" viewBox="0 0 24 24" fill="#BE123C" stroke="#BE123C" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.3-9.1C1.3 8 3.6 4.5 7.2 4.5c2.1 0 3.8 1.1 4.8 2.7 1-1.6 2.7-2.7 4.8-2.7 3.6 0 5.9 3.5 4.5 6.9-1.8 4.4-9.3 9.1-9.3 9.1Z"/></svg>`
     };
     function getPillIcon(cat, name) { if (cat === "time") return name === "Slow Cooking" ? STATIC_ICONS.crockpot : STATIC_ICONS.clock; if (name === "Heart Healthy") return STATIC_ICONS.heart; return STATIC_ICONS.all; }
-    const CRAVING_OPTIONS = [{id:"All",label:"All"},{id:"Pasta & Noodles",label:"Pasta & Noodles"},{id:"Tacos & Handhelds",label:"Tacos & Handhelds"},{id:"Cozy & Comforting",label:"Cozy & Comforting"},{id:"Light & Fresh",label:"Light & Fresh"},{id:"Crispy & Savory",label:"Crispy & Savory"},{id:"Ready To Heat",label:"Ready To Heat"},{id:"One-Pan & Skillet",label:"One-Pan & Skillet"},{id:"Bowls & Grains",label:"Bowls & Grains"},{id:"Seafood & Coastal",label:"Seafood & Coastal"},{id:"Hearty Stews & Soups",label:"Hearty Stews & Soups"},{id:"Spicy & Bold",label:"Spicy & Bold"},{id:"Garlic & Herb",label:"Garlic & Herb"},{id:"High-Protein Fuel",label:"High-Protein Fuel"},{id:"20-Minute Weeknight",label:"20-Minute Weeknight"},{id:"Plant-Powered",label:"Plant-Powered"},{id:"Sheet-Pan Easy",label:"Sheet-Pan Easy"},{id:"Family Favorites",label:"Family Favorites"}];
+    const CRAVING_OPTIONS = [{id:"All",label:"All"},{id:"Plant-Based",label:"Plant-Based"},{id:"Seafood",label:"Seafood"},{id:"Chicken",label:"Chicken"},{id:"Beef",label:"Beef"},{id:"Pork",label:"Pork"},{id:"Eggs",label:"Eggs"},{id:"Pasta",label:"Pasta"}];
     const CUISINE_REGIONS = {"North American":["American","Mexican","Canadian","Cajun & Creole","Tex-Mex"],"European":["Italian","French","Spanish","Greek","German","British","Irish","Portuguese","Polish","Swedish"],"East Asian":["Japanese","Korean","Chinese","Taiwanese"],"Southeast Asian":["Thai","Vietnamese","Filipino","Indonesian","Malaysian","Singaporean"],"South Asian":["Indian","Pakistani","Bangladeshi","Sri Lankan","Nepali"],"Middle Eastern":["Lebanese","Turkish","Persian","Israeli","Syrian","Jordanian"],"Latin American":["Peruvian","Brazilian","Argentine","Colombian","Chilean","Venezuelan"],"Caribbean":["Jamaican","Cuban","Puerto Rican","Dominican","Trinidadian"],"African":["Moroccan","Ethiopian","Nigerian","Ghanaian","South African","Egyptian"],"Central Asian":["Uzbek","Kazakh","Kyrgyz","Tajik","Turkmen"],"Oceanian":["Australian","New Zealand","Fijian","Samoan","Tongan","Papua New Guinean"]};
     const COUNTRY_FLAGS = {"American":"🇺🇸","Mexican":"🇲🇽","Canadian":"🇨🇦","Italian":"🇮🇹","French":"🇫🇷","Spanish":"🇪🇸","Greek":"🇬🇷","Japanese":"🇯🇵","Korean":"🇰🇷","Chinese":"🇨🇳","Thai":"🇹🇭","Vietnamese":"🇻🇳","Indian":"🇮🇳","Lebanese":"🇱🇧","Moroccan":"🇲🇦","Australian":"🇦🇺","Uzbek":"🇺🇿"};
     const PROTEINS = ["All","Chicken","Beef","Pork","Turkey","Lamb","Duck","Bison","Venison","Salmon","Shrimp","Tuna","Cod","Halibut","Crab & Lobster","Scallops","Clams & Mussels","Eggs","Tofu & Tempeh","Beans & Lentils"];
     const VEGGIES = ["All","Spinach","Broccoli","Tomatoes","Avocado","Sweet Potato","Mushrooms","Bell Peppers","Zucchini","Garlic","Onions","Carrots","Cauliflower","Asparagus","Brussels Sprouts","Kale","Cabbage","Green Beans","Corn","Peas","Eggplant","Potatoes","Butternut Squash","Jalapeños","Celery","Cucumber","Artichokes"];
-    const DIETS = ["All","High Protein","Heart Healthy","Diabetic-Friendly","Low Sodium","Low Fat","Low Carb","Dairy-Free","Gluten-Free","Nut-Free","Pescatarian","Vegetarian","Vegan","Mediterranean","Keto","Paleo","Whole30"];
+    const DIETS = ["All","High-Protein","Heart Healthy","Diabetic-Friendly","Low Sodium","Low Fat","Low Carb","Dairy-Free","Gluten-Free","Nut-Free","Pescatarian","Vegetarian","Vegan","Mediterranean","Keto","Paleo","Whole30"];
     const METHOD_OPTIONS = ["All","Skillet / One-Pan","Sheet-Pan","Air Fryer","Slow Cooker","Instant Pot","Dutch Oven","Grill / Smoker","Wok","Microwave","Oven-Baked","Blender"];
     const TIME_FILTERS = [{id:"All",label:"All"},{id:"4",label:"4 min or less"},{id:"10",label:"10 min"},{id:"20",label:"20 min"},{id:"30",label:"30 min"},{id:"45",label:"45 min"},{id:"60",label:"1 hr"},{id:"slow",label:"Slow Cooking"}];
     
@@ -1561,8 +1571,39 @@
     function closeProfileModal() { document.getElementById("profile-modal").classList.remove("open"); }
     function downloadRecipesJson() { showToast("Exported recipes.json"); }
     function renderBrowseCategory() {
+      // The 42 biggest categories with 50+ recipes each, counted live from
+      // the loaded data so the list always matches what is actually there.
+      const counts = { Craving: {}, Diet: {}, Region: {}, Protein: {} };
+      (RECIPE_INDEX || []).forEach(r => {
+        if (r.craving) counts.Craving[r.craving] = (counts.Craving[r.craving] || 0) + 1;
+        if (r.region) counts.Region[r.region] = (counts.Region[r.region] || 0) + 1;
+        if (r.protein) counts.Protein[r.protein] = (counts.Protein[r.protein] || 0) + 1;
+        (r.diets || []).forEach(d => { counts.Diet[d] = (counts.Diet[d] || 0) + 1; });
+      });
+      let all = [];
+      Object.keys(counts).forEach(g => {
+        Object.keys(counts[g]).forEach(v => {
+          if (counts[g][v] >= 50) all.push({ group: g, value: v, count: counts[g][v] });
+        });
+      });
+      all.sort((a, b) => b.count - a.count);
+      all = all.slice(0, 42);
+      const title = document.getElementById("browse-cat-title");
+      if (title) title.textContent = `Browse All ${all.length} Categories`;
+      const order = ["Craving", "Protein", "Diet", "Region"];
       const grid = document.getElementById("browse-cat-grid");
-      grid.innerHTML = CRAVING_OPTIONS.filter(c => c.id !== "All").map(c => `<button type="button" class="browse-cat-pill" onclick="state.craving='${c.id}';renderAll()">${escapeHtml(c.label)}</button>`).join("");
+      grid.innerHTML = order.map(g => {
+        const items = all.filter(c => c.group === g);
+        if (!items.length) return "";
+        const pills = items.map(c => {
+          const set = g === "Craving" ? `state.craving='${c.value}'`
+            : g === "Protein" ? `state.protein='${c.value}'`
+            : g === "Diet" ? `state.diet='${c.value}'`
+            : `state.region='${c.value}';state.country='All'`;
+          return `<button type="button" class="browse-cat-pill" onclick="state.page=1;${set};renderAll();document.getElementById('recipe-grid').scrollIntoView({behavior:'smooth',block:'start'})">${escapeHtml(c.value)} (${c.count.toLocaleString()})</button>`;
+        }).join("");
+        return `<div class="browse-cat-group"><div class="browse-cat-group-title">${g}</div><div class="browse-cat-grid">${pills}</div></div>`;
+      }).join("");
     }
     function safeParseJson(text, fallback) { try { return JSON.parse(text); } catch (e) { return fallback; } }
     // Normalize one recipe record to the camelCase keys this page renders.
