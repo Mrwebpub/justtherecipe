@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sweet Potato-Edamame Rice Bowl with Broccoli Slaw & Almond-Lime Sauce — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Sweet Potato-Edamame Rice Bowl with Broccoli Slaw & Almond-Lime Sauce", "recipeIngredient": ["broccoli slaw ½ (12 oz) pkg", "cilantro ½ small bunch", "edamame, shelled ¾ cup", "garlic 1 clove", "ginger root 1 (1 inch) piece", "green onions (scallions) ½ small bunch", "jasmine rice ½ cup", "lime 1", "red bell pepper ½", "sweet potato ¾ lb", "black pepper ⅛ tsp", "coriander, ground ⅛ tsp", "cumin, ground ⅛ tsp", "extra virgin olive oil 2 tsp", "natural almond butter 3 tbsp", "salt ¼ tsp", "soy sauce ½ tbsp"], "totalTime": "PT30M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "634"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -748,6 +766,7 @@
           
         </div>
       </div>
+      
       
     </article>
   </div>

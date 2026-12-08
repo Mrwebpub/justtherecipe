@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moroccan Slow-Cooked Spiced Lamb & Butternut Squash Tagine — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Moroccan Slow-Cooked Spiced Lamb & Butternut Squash Tagine", "recipeIngredient": ["2 lbs boneless lamb shoulder, cubed", "3 cups cubed butternut squash", "1 can (14 oz) diced tomatoes", "1 large yellow onion, diced", "2 tsp ras el hanout & cinnamon"], "recipeInstructions": [{"@type": "HowToStep", "text": "Sear seasoned lamb cubes in a heavy pot until browned on all sides."}, {"@type": "HowToStep", "text": "Add onions, garlic, spices, tomatoes, and squash; cover and simmer gently for 3 hours until fall-apart tender."}], "prepTime": "PT15M", "cookTime": "PT3M", "totalTime": "PT3M", "recipeYield": "6 servings", "recipeCuisine": "African", "recipeCategory": "Hearty Stews & Soups", "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.9, "ratingCount": 96}, "nutrition": {"@type": "NutritionInformation", "calories": "480", "fatContent": "21g", "carbohydrateContent": "32g", "fiberContent": "6g", "proteinContent": "38g", "sodiumContent": "390mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -639,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">6</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $3.95/serving ($23.70/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $3.95/serving ($23.70/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -755,6 +773,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>6g</span></div>
           <div class="nut-row"><span>Protein</span><span>38g</span></div>
           <div class="nut-row"><span>Sodium</span><span>390mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Lamb Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/34-greek-lamb-23.html">
+            <span class="top-protein-title">Greek Sheet-Pan Lamb with Roasted Celery & Tomatoes</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/53-kyrgyz-lamb-42.html">
+            <span class="top-protein-title">Kyrgyz 60-Minute Roasted Lamb with Roasted Green Beans & Butternut Squash</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/72-brazilian-lamb-61.html">
+            <span class="top-protein-title">Brazilian Char-Grilled Lamb with Roasted Onions & Kale</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
         </div>
       </div>
       

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Heart-Smart Mediterranean Sardine, Lemon & White Bean Smash — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Heart-Smart Mediterranean Sardine, Lemon & White Bean Smash", "recipeIngredient": ["1 can (4.4 oz) olive-oil sardines, drained", "0.5 cup canned cannellini beans, rinsed", "1 tbsp extra-virgin olive oil", "0.5 lemon, juiced", "2 tbsp chopped fresh parsley", "Flaky sea salt & cracked black pepper"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Smash beans:</strong> Fork-mash cannellini beans with olive oil and lemon juice in a shallow bowl."}, {"@type": "HowToStep", "text": "<strong>Fold &amp; finish:</strong> Flake sardines gently over top, scatter with parsley, and season with sea salt and pepper."}], "prepTime": "PT4M", "cookTime": "PT0M", "totalTime": "PT4M", "recipeYield": "1 servings", "recipeCuisine": "Mediterranean", "recipeCategory": "Seafood", "nutrition": {"@type": "NutritionInformation", "calories": "320", "fatContent": "11.5g", "carbohydrateContent": "24g", "fiberContent": "4.2g", "proteinContent": "34.5g", "sodiumContent": "468mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>Heart-Smart Mediterranean Sardine, Lemon & White Bean Smash</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Beans & Lentils</span>
+      </div>
+      
       
       <div class="diet-row">
         <span class="diet-pill" style="background: #FFE4E6; color: #BE123C;">❤️ Heart Healthy</span><span class="diet-pill" style="background: #DBEAFE; color: #1D4ED8;">⚡ High Protein</span><span class="diet-pill" style="background: #E0F2FE; color: #0369A1;">🌾 Gluten-Free</span><span class="diet-pill" style="background: #FEF3C7; color: #92400E;">🥛 Dairy-Free</span>
@@ -633,7 +655,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">1</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $3.01/serving ($3.01/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $3.01/serving ($3.01/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -665,9 +687,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Heart-Smart%20Mediterranean%20Sardine%2C%20Lemon%20%26%20White%20Bean%20Smash&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Heart-Smart%20Mediterranean%20Sardine%2C%20Lemon%20%26%20White%20Bean%20Smash" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Heart-Smart%20Mediterranean%20Sardine%2C%20Lemon%20%26%20White%20Bean%20Smash" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Beans%20%26%20Lentils&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Beans%20%26%20Lentils" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Beans%20%26%20Lentils" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -751,6 +773,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>4.2g</span></div>
           <div class="nut-row"><span>Protein</span><span>34.5g</span></div>
           <div class="nut-row"><span>Sodium</span><span>468mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Beans & Lentils Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/86-uzbek-beanslentils-75.html">
+            <span class="top-protein-title">Uzbek 60-Minute Roasted Beans & Lentils with Roasted Celery & Tomatoes</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/2-chief-box-quinoa-chickpea-bowl.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 2-Minute Microwave Herbed Quinoa, Chickpea & Spinach Power Bowl</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/lentil-soup.html">
+            <span class="top-protein-title">Lentil Soup</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
         </div>
       </div>
       

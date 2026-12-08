@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>20-Minute Garlic-Herb Seared Salmon with Crispy Garlic Broccoli — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "20-Minute Garlic-Herb Seared Salmon with Crispy Garlic Broccoli", "recipeIngredient": ["2 6 oz salmon fillets, patted dry", "3 cups broccoli florets", "2 tbsp extra-virgin olive oil", "3 cloves garlic, thinly sliced", "1 tbsp fresh lemon juice", "Kosher salt & black pepper to taste"], "recipeInstructions": [{"@type": "HowToStep", "text": "Season salmon fillets generously with salt, pepper, and lemon juice."}, {"@type": "HowToStep", "text": "Heat olive oil in a large skillet over medium-high heat. Sear salmon skin-side down for 5 minutes until crisp."}, {"@type": "HowToStep", "text": "Flip salmon, add broccoli florets and sliced garlic to the pan, and cook 5-7 minutes until salmon flakes easily."}], "prepTime": "PT5M", "cookTime": "PT12M", "totalTime": "PT17M", "recipeYield": "2 servings", "recipeCuisine": "North American", "recipeCategory": "Seafood & Coastal", "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.9, "ratingCount": 142}, "nutrition": {"@type": "NutritionInformation", "calories": "460", "fatContent": "24g", "carbohydrateContent": "11g", "fiberContent": "4g", "proteinContent": "44g", "sodiumContent": "340mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -639,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">2</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $4.85/serving ($9.70/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $4.85/serving ($9.70/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -763,6 +781,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>4g</span></div>
           <div class="nut-row"><span>Protein</span><span>44g</span></div>
           <div class="nut-row"><span>Sodium</span><span>340mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Salmon Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/38-israeli-salmon-27.html">
+            <span class="top-protein-title">Israeli One-Pot Dutch Oven Salmon with Roasted Broccoli & Bell Peppers</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/57-chinese-salmon-46.html">
+            <span class="top-protein-title">Chinese Crispy Air-Fryer Salmon with Roasted Potatoes & Artichokes</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/76-papuanewguinean-salmon-65.html">
+            <span class="top-protein-title">Papua New Guinean Blender Salmon with Roasted Brussels Sprouts & Peas</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
         </div>
       </div>
       

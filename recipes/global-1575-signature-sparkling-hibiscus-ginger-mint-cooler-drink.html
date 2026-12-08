@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signature Sparkling Hibiscus Ginger Mint Cooler Drink — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Signature Sparkling Hibiscus Ginger Mint Cooler Drink", "recipeIngredient": ["3 cups chilled brewed hibiscus tea", "1 cup sparkling mineral water", "1 lime, juiced", "1 tbsp pure honey or agave", "Fresh mint sprigs & ice", "Kosher salt & freshly cracked black pepper"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Prep &amp; season:</strong> Prepare ingredients and season evenly with kosher salt and freshly cracked black pepper."}, {"@type": "HowToStep", "text": "<strong>Cook &amp; finish:</strong> Stir chilled hibiscus tea with fresh lime juice and honey, pour over ice, and top with sparkling water and mint."}], "prepTime": "PT3M", "cookTime": "PT5M", "totalTime": "PT8M", "recipeYield": "4 servings", "recipeCuisine": "Caribbean Recipes", "recipeCategory": "Plant-Based"}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -635,7 +653,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">4</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $0.91/serving ($3.64/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $0.91/serving ($3.64/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -733,6 +751,7 @@
           </div>
         </section>
       </div>
+      
       
     </article>
   </div>

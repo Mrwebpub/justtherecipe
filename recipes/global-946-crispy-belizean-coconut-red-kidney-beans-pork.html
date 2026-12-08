@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crispy Belizean Coconut Red Kidney Beans & Pork — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Crispy Belizean Coconut Red Kidney Beans & Pork", "recipeIngredient": ["1.25 lbs pork loin, cubed", "1 can (15 oz) red kidney beans", "1 cup coconut milk", "2 cloves garlic, minced", "1 tsp fresh thyme leaves", "Kosher salt & freshly cracked black pepper"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Prep &amp; season:</strong> Prepare ingredients and season evenly with kosher salt and freshly cracked black pepper."}, {"@type": "HowToStep", "text": "<strong>Cook &amp; finish:</strong> Brown cubed pork in a Dutch oven, add coconut milk, kidney beans, garlic, and thyme, and simmer until thick."}], "prepTime": "PT12M", "cookTime": "PT28M", "totalTime": "PT40M", "recipeYield": "4 servings", "recipeCuisine": "Central American Recipes", "recipeCategory": "Pork"}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -616,6 +634,10 @@
         <h1>Crispy Belizean Coconut Red Kidney Beans & Pork</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Beans & Lentils</span>
+      </div>
+      
       
       <div class="diet-row">
         <span class="diet-pill" style="background: #F1F5F9; color: #475569;">🚫 Egg-Free</span><span class="diet-pill" style="background: #F1F5F9; color: #475569;">🫘 Soy-Free</span><span class="diet-pill" style="background: #E0F2FE; color: #0369A1;">🌾 Gluten-Free</span><span class="diet-pill" style="background: #DBEAFE; color: #1D4ED8;">⚡ High Protein</span>
@@ -635,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">4</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $2.21/serving ($8.84/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $2.21/serving ($8.84/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -667,9 +689,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Crispy%20Belizean%20Coconut%20Red%20Kidney%20Beans%20%26%20Pork&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Crispy%20Belizean%20Coconut%20Red%20Kidney%20Beans%20%26%20Pork" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Crispy%20Belizean%20Coconut%20Red%20Kidney%20Beans%20%26%20Pork" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Beans%20%26%20Lentils&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Beans%20%26%20Lentils" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Beans%20%26%20Lentils" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -732,6 +754,29 @@
             <div class="review-list" id="review-list"></div>
           </div>
         </section>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Beans & Lentils Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/86-uzbek-beanslentils-75.html">
+            <span class="top-protein-title">Uzbek 60-Minute Roasted Beans & Lentils with Roasted Celery & Tomatoes</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/2-chief-box-quinoa-chickpea-bowl.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 2-Minute Microwave Herbed Quinoa, Chickpea & Spinach Power Bowl</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/lentil-soup.html">
+            <span class="top-protein-title">Lentil Soup</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+        </div>
       </div>
       
     </article>

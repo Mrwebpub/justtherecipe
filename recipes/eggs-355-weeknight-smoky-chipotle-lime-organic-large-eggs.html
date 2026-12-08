@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weeknight Smoky Chipotle Lime Organic Large Eggs — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Weeknight Smoky Chipotle Lime Organic Large Eggs", "recipeIngredient": ["3 eggs organic large eggs", "1 tbsp chipotle peppers in adobo, minced", "1 lime, juiced", "1 tsp smoked paprika", "1 red bell pepper, sliced", "Kosher salt & freshly cracked black pepper"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Prep &amp; season:</strong> Blot organic large eggs dry with a paper towel and season evenly with kosher salt and freshly cracked black pepper."}, {"@type": "HowToStep", "text": "<strong>Cook to temp:</strong> Roast on a half-sheet baking pan at 425°F until browned at the edges, then toss with fresh lime juice. Cook until internal temperature reaches 160°F."}, {"@type": "HowToStep", "text": "<strong>Serve:</strong> Rest 3 minutes and serve immediately."}], "prepTime": "PT5M", "cookTime": "PT14M", "totalTime": "PT19M", "recipeYield": "2 servings", "recipeCuisine": "Central American Recipes", "recipeCategory": "Eggs"}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -616,6 +634,10 @@
         <h1>Weeknight Smoky Chipotle Lime Organic Large Eggs</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Eggs</span>
+      </div>
+      
       
       <div class="diet-row">
         <span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🥬 Vegetarian</span><span class="diet-pill" style="background: #FEF3C7; color: #92400E;">🥛 Dairy-Free</span><span class="diet-pill" style="background: #F1F5F9; color: #475569;">🫘 Soy-Free</span><span class="diet-pill" style="background: #EDE9FE; color: #7C3AED;">🥑 Keto</span>
@@ -635,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">2</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $1.45/serving ($2.90/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $1.45/serving ($2.90/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -667,9 +689,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Weeknight%20Smoky%20Chipotle%20Lime%20Organic%20Large%20Eggs&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Weeknight%20Smoky%20Chipotle%20Lime%20Organic%20Large%20Eggs" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Weeknight%20Smoky%20Chipotle%20Lime%20Organic%20Large%20Eggs" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Eggs&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Eggs" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Eggs" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -738,6 +760,29 @@
             <div class="review-list" id="review-list"></div>
           </div>
         </section>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Eggs Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/46-taiwanese-eggs-35.html">
+            <span class="top-protein-title">Taiwanese Crispy Air-Fryer Eggs with Roasted Onions & Kale</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/65-australian-eggs-54.html">
+            <span class="top-protein-title">Australian Blender Eggs with Roasted Tomatoes & Zucchini</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/84-dominican-eggs-73.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Dominican Eggs & Butternut Squash Bowl</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
+        </div>
       </div>
       
     </article>

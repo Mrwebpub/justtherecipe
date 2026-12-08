@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baked Zucchini Noodles with Turkey, Feta, Tomatoes, Olives & Basil — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Baked Zucchini Noodles with Turkey, Feta, Tomatoes, Olives & Basil", "recipeIngredient": ["crumbled feta cheese ½ (4 oz) pkg", "fresh basil ½ small pkg", "grape tomatoes ½ pint", "ground turkey ¾ lb", "Kalamata olives, pitted ⅓ cup", "pine nuts ¼ cup", "tomato sauce 1 (8 oz) can", "zucchini squash 3 medium", "black pepper ½ tsp", "crushed red pepper ⅛ tsp", "extra virgin olive oil 5 tsp", "oregano, dried 1 tsp", "salt ¾ tsp"], "totalTime": "PT20M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "699"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>Baked Zucchini Noodles with Turkey, Feta, Tomatoes, Olives & Basil</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Turkey</span>
+      </div>
+      
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -675,9 +697,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Baked%20Zucchini%20Noodles%20with%20Turkey%2C%20Feta%2C%20Tomatoes%2C%20Olives%20%26%20Basil&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Baked%20Zucchini%20Noodles%20with%20Turkey%2C%20Feta%2C%20Tomatoes%2C%20Olives%20%26%20Basil" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Baked%20Zucchini%20Noodles%20with%20Turkey%2C%20Feta%2C%20Tomatoes%2C%20Olives%20%26%20Basil" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Turkey&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Turkey" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Turkey" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -737,6 +759,29 @@
           
           
           
+          
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Turkey Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/14-indonesian-turkey-3.html">
+            <span class="top-protein-title">Indonesian Slow-Cooker Turkey with Roasted Avocado & Garlic</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/33-canadian-turkey-22.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Canadian Turkey & Jalapeños Bowl</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/52-egyptian-turkey-41.html">
+            <span class="top-protein-title">Egyptian 10-Minute Turkey with Roasted Cabbage & Potatoes</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
           
         </div>
       </div>

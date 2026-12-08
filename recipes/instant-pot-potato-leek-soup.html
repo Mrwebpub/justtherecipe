@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Instant Pot Potato Leek Soup — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Instant Pot Potato Leek Soup", "recipeIngredient": ["1.5 lb Yukon Gold potatoes, diced", "2 large leeks, chopped (white and light green parts only)", "2 tbsp unsalted butter", "2 bay leaves", "1 tsp dried thyme", "1 cup heavy cream", "4 cups unsalted chicken stock", "3 cloves garlic, minced", "2 tbsp fish sauce (or soy sauce)", "1 tsp kosher salt", "0.5 tsp black pepper", "2 green onions, sliced"], "recipeInstructions": [{"@type": "HowToStep", "text": "Set the Instant Pot to saute on high and melt the butter, then cook the leeks with a pinch of salt until softened, about 4 minutes."}, {"@type": "HowToStep", "text": "Stir in the bay leaves, thyme, and garlic and cook 30 seconds more."}, {"@type": "HowToStep", "text": "Pour in the chicken stock and fish sauce, add the potatoes, and stir."}, {"@type": "HowToStep", "text": "Pressure cook on high for 5 minutes, then let the pressure release naturally for 15 minutes."}, {"@type": "HowToStep", "text": "Discard the bay leaves, stir in the heavy cream, and blend smooth with an immersion blender."}, {"@type": "HowToStep", "text": "Taste and adjust the salt and pepper, then serve topped with sliced green onions."}], "prepTime": "PT15M", "cookTime": "PT20M", "totalTime": "PT35M", "recipeYield": "6 servings", "recipeCuisine": "European", "recipeCategory": "Plant-Based", "nutrition": {"@type": "NutritionInformation", "calories": "267", "fatContent": "14g", "carbohydrateContent": "32g", "fiberContent": "3g", "proteinContent": "5g", "sodiumContent": "480mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -617,7 +635,7 @@
       </div>
       
       <div class="chip-row">
-        <span class="ing-chip">Leeks</span><span class="ing-chip">Potatoes</span><span class="ing-chip">Garlic</span>
+        <span class="ing-chip">Chicken</span><span class="ing-chip">Leeks</span><span class="ing-chip">Potatoes</span><span class="ing-chip">Garlic</span>
       </div>
       
       
@@ -639,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">6</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $1.75/serving ($10.50/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $1.75/serving ($10.50/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -683,9 +701,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Instant%20Pot%20Potato%20Leek%20Soup&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Instant%20Pot%20Potato%20Leek%20Soup" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Instant%20Pot%20Potato%20Leek%20Soup" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Chicken&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Chicken" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Chicken" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -777,6 +795,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>3g</span></div>
           <div class="nut-row"><span>Protein</span><span>5g</span></div>
           <div class="nut-row"><span>Sodium</span><span>480mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Chicken Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/30-ethiopian-chicken-19.html">
+            <span class="top-protein-title">Ethiopian 10-Minute Chicken with Roasted Eggplant & Cucumber</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/2-tuscan-chicken-spinach-pasta.html">
+            <span class="top-protein-title">Italian One-Pan Creamy Tuscan Garlic Chicken & Spinach Penne</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/6-greek-lemon-herb-chicken-sheetpan.html">
+            <span class="top-protein-title">Greek Sheet-Pan Lemon Oregano Chicken, Zucchini & Bell Peppers</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
         </div>
       </div>
       

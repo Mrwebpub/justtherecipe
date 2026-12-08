@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taiwanese Crispy Air-Fryer Eggs with Roasted Onions & Kale — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Taiwanese Crispy Air-Fryer Eggs with Roasted Onions & Kale", "recipeIngredient": ["1 lb eggs, prepped", "2 cups onions, chopped", "1.5 cups kale, sliced", "2 tbsp extra-virgin olive oil", "2 cloves garlic, minced", "Kosher salt & cracked black pepper to taste"], "recipeInstructions": [{"@type": "HowToStep", "text": "Season eggs with olive oil, minced garlic, kosher salt, and black pepper."}, {"@type": "HowToStep", "text": "Cook eggs, onions, and kale until tender and well-browned."}, {"@type": "HowToStep", "text": "Adjust seasoning to taste and serve warm."}], "prepTime": "PT8M", "cookTime": "PT10M", "totalTime": "PT18M", "recipeYield": "3 servings", "recipeCuisine": "East Asian", "recipeCategory": "Tacos & Handhelds", "aggregateRating": {"@type": "AggregateRating", "ratingValue": 5.0, "ratingCount": 129}, "nutrition": {"@type": "NutritionInformation", "calories": "555", "fatContent": "17g", "carbohydrateContent": "25g", "fiberContent": "4g", "proteinContent": "45g", "sodiumContent": "415mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -639,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">3</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $2.45/serving ($7.35/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $2.45/serving ($7.35/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -761,6 +779,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>4g</span></div>
           <div class="nut-row"><span>Protein</span><span>45g</span></div>
           <div class="nut-row"><span>Sodium</span><span>415mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Eggs Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/65-australian-eggs-54.html">
+            <span class="top-protein-title">Australian Blender Eggs with Roasted Tomatoes & Zucchini</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/84-dominican-eggs-73.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Dominican Eggs & Butternut Squash Bowl</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/27-syrian-eggs-16.html">
+            <span class="top-protein-title">Syrian One-Pot Dutch Oven Eggs with Roasted Green Beans & Butternut Squash</span>
+            <span class="top-protein-rating">★ 4.7</span>
+          </a>
+          
         </div>
       </div>
       

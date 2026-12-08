@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sausage, White Bean, and Kale Soup — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Sausage, White Bean, and Kale Soup", "recipeIngredient": ["2 tbsp olive oil", "2 lb bulk sweet Italian sausage", "1 cup jarred sliced roasted red peppers", "2 tbsp fresh oregano, chopped", "1 tbsp fresh rosemary, chopped", "4 cloves garlic, minced", "1 large onion, sliced", "1 tsp kosher salt", "0.5 tsp black pepper", "8 cups low-sodium chicken broth", "2 cans (15.5 oz) cannellini beans, drained", "1 can (28 oz) diced tomatoes", "2 cups chopped kale", "1 cup heavy cream", "2 tbsp apple cider vinegar", "0.5 cup Parmesan cheese, for serving"], "recipeInstructions": [{"@type": "HowToStep", "text": "Heat the olive oil in a large pot over medium-high heat and brown the sausage, breaking it into crumbles."}, {"@type": "HowToStep", "text": "Stir in the roasted red peppers, oregano, rosemary, garlic, and onion and cook until the onion softens."}, {"@type": "HowToStep", "text": "Pour in the chicken broth, cannellini beans, and diced tomatoes and bring to a boil."}, {"@type": "HowToStep", "text": "Reduce the heat and simmer for 30 minutes."}, {"@type": "HowToStep", "text": "Stir in the kale, heavy cream, and apple cider vinegar and cook until the kale wilts."}, {"@type": "HowToStep", "text": "Season with salt and pepper and serve with Parmesan."}], "prepTime": "PT15M", "cookTime": "PT40M", "totalTime": "PT55M", "recipeYield": "8 servings", "recipeCuisine": "European", "recipeCategory": "Pork", "nutrition": {"@type": "NutritionInformation", "calories": "520", "fatContent": "32g", "carbohydrateContent": "22g", "fiberContent": "5g", "proteinContent": "28g", "sodiumContent": "890mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -639,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">8</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $3.10/serving ($24.80/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $3.10/serving ($24.80/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -787,6 +805,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>5g</span></div>
           <div class="nut-row"><span>Protein</span><span>28g</span></div>
           <div class="nut-row"><span>Sodium</span><span>890mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Pork Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/70-nepali-pork-59.html">
+            <span class="top-protein-title">Nepali Instant Pot Pork with Roasted Zucchini & Asparagus</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/13-chinese-pork-2.html">
+            <span class="top-protein-title">Chinese Crispy Air-Fryer Pork with Roasted Tomatoes & Zucchini</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/32-samoan-pork-21.html">
+            <span class="top-protein-title">Samoan Blender Pork with Roasted Butternut Squash & Spinach</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
         </div>
       </div>
       

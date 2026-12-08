@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scallop Zucchini Noodle Salad with Spinach, Radish & Citrus Dressing — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Scallop Zucchini Noodle Salad with Spinach, Radish & Citrus Dressing", "recipeIngredient": ["avocado 1", "baby spinach ½ (5 oz) pkg", "English cucumber ½", "ginger root 1 (1 inch) piece", "orange ½", "radish ½ bunch", "sea scallops ¾ lb", "zucchini squash 2 medium", "apple cider vinegar 2 tsp", "black pepper ¼ tsp", "extra virgin olive oil 3 tbsp", "salt ¾ tsp", "sesame seeds 2 tsp"], "totalTime": "PT30M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "564"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>Scallop Zucchini Noodle Salad with Spinach, Radish & Citrus Dressing</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Scallops</span>
+      </div>
+      
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -675,9 +697,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Scallop%20Zucchini%20Noodle%20Salad%20with%20Spinach%2C%20Radish%20%26%20Citrus%20Dressing&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Scallop%20Zucchini%20Noodle%20Salad%20with%20Spinach%2C%20Radish%20%26%20Citrus%20Dressing" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Scallop%20Zucchini%20Noodle%20Salad%20with%20Spinach%2C%20Radish%20%26%20Citrus%20Dressing" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Scallops&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Scallops" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Scallops" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -737,6 +759,29 @@
           
           
           
+          
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Scallops Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/82-jordanian-scallops-71.html">
+            <span class="top-protein-title">Jordanian One-Pot Dutch Oven Scallops with Roasted Eggplant & Cucumber</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/25-filipino-scallops-14.html">
+            <span class="top-protein-title">Filipino Slow-Cooker Scallops with Roasted Kale & Eggplant</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/44-cajuncreole-scallops-33.html">
+            <span class="top-protein-title">Cajun & Creole 20-Minute Skillet Scallops with Roasted Zucchini & Asparagus</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
           
         </div>
       </div>

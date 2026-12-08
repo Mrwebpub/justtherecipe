@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Balsamic Roasted Mushrooms with Cheesy Garlic & Kale Mashed Potatoes — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Balsamic Roasted Mushrooms with Cheesy Garlic & Kale Mashed Potatoes", "recipeIngredient": ["cheddar cheese ½ (8 oz) block", "cremini mushrooms 1 lb", "garlic 3 cloves", "green onions (scallions) ½ small bunch", "Italian (flat-leaf) parsley ½ small bunch", "kale ½ bunch", "new potatoes ¾ lb", "plain Greek yogurt ¼ cup", "whole milk 2 fl oz", "balsamic vinegar 2 tbsp", "black pepper ¼ tsp", "extra virgin olive oil 2 tbsp", "onion powder ¼ tsp", "pure maple syrup 1 tbsp", "salt ¾ tsp", "soy sauce 1 tbsp", "thyme, dried ¼ tsp"], "totalTime": "PT35M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "643"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -748,6 +766,7 @@
           
         </div>
       </div>
+      
       
     </article>
   </div>

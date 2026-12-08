@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Broiled Caper Halibut with Cauliflower & Mushrooms — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Broiled Caper Halibut with Cauliflower & Mushrooms", "recipeIngredient": ["capers 2 tbsp", "cauliflower 1 medium head", "cremini mushrooms 1 lb", "halibut fillet ¾ lb", "Italian (flat-leaf) parsley ½ small bunch", "lemon ½", "raisins ¼ cup", "black pepper ¾ tsp", "extra virgin olive oil 3 tbsp", "salt ¾ tsp", "thyme, dried ½ tsp", "white wine vinegar 1 tbsp"], "totalTime": "PT40M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "528"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>Broiled Caper Halibut with Cauliflower & Mushrooms</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Halibut</span>
+      </div>
+      
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -673,9 +695,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Broiled%20Caper%20Halibut%20with%20Cauliflower%20%26%20Mushrooms&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Broiled%20Caper%20Halibut%20with%20Cauliflower%20%26%20Mushrooms" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Broiled%20Caper%20Halibut%20with%20Cauliflower%20%26%20Mushrooms" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Halibut&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Halibut" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Halibut" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -735,6 +757,29 @@
           
           
           
+          
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Halibut Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/42-kazakh-halibut-31.html">
+            <span class="top-protein-title">Kazakh 60-Minute Roasted Halibut with Roasted Mushrooms & Carrots</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/61-argentine-halibut-50.html">
+            <span class="top-protein-title">Argentine Char-Grilled Halibut with Roasted Cucumber & Avocado</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/9-aussie-grilled-barramundi-asparagus.html">
+            <span class="top-protein-title">Aussie Char-Grilled Barramundi & Lemon Asparagus</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
           
         </div>
       </div>

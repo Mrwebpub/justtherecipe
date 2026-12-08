@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>One-Pan Creamy Sun-Dried Tomato & Spinach Flank Steak — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "One-Pan Creamy Sun-Dried Tomato & Spinach Flank Steak", "recipeIngredient": ["1.25 lbs flank steak, thinly sliced", "0.33 cup sun-dried tomatoes, sliced", "2 cups baby spinach", "0.5 cup heavy cream or coconut cream", "2 cloves garlic, minced", "Kosher salt & freshly cracked black pepper"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Prep &amp; season:</strong> Blot flank steak dry with a paper towel and season evenly with kosher salt and freshly cracked black pepper."}, {"@type": "HowToStep", "text": "<strong>Cook to temp:</strong> Simmer in a deep sauté pan with garlic, sun-dried tomatoes, and cream, folding in spinach with a wooden spoon until wilted. Cook until internal temperature reaches 135°F."}, {"@type": "HowToStep", "text": "<strong>Serve:</strong> Rest 3 minutes and serve immediately."}], "prepTime": "PT6M", "cookTime": "PT14M", "totalTime": "PT20M", "recipeYield": "3 servings", "recipeCuisine": "European Recipes", "recipeCategory": "Beef"}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>One-Pan Creamy Sun-Dried Tomato & Spinach Flank Steak</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Beef</span>
+      </div>
+      
       
       <div class="diet-row">
         <span class="diet-pill" style="background: #F1F5F9; color: #475569;">🚫 Egg-Free</span><span class="diet-pill" style="background: #F1F5F9; color: #475569;">🫘 Soy-Free</span><span class="diet-pill" style="background: #EDE9FE; color: #7C3AED;">🥑 Keto</span><span class="diet-pill" style="background: #E0F2FE; color: #0369A1;">🌾 Gluten-Free</span>
@@ -633,7 +655,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">3</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $4.20/serving ($12.60/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $4.20/serving ($12.60/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -665,9 +687,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=One-Pan%20Creamy%20Sun-Dried%20Tomato%20%26%20Spinach%20Flank%20Steak&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=One-Pan%20Creamy%20Sun-Dried%20Tomato%20%26%20Spinach%20Flank%20Steak" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=One-Pan%20Creamy%20Sun-Dried%20Tomato%20%26%20Spinach%20Flank%20Steak" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Beef&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Beef" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Beef" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -738,6 +760,29 @@
             <div class="review-list" id="review-list"></div>
           </div>
         </section>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Beef Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/50-colombian-beef-39.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Colombian Beef & Brussels Sprouts Bowl</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/69-malaysian-beef-58.html">
+            <span class="top-protein-title">Malaysian Slow-Cooker Beef with Roasted Bell Peppers & Cauliflower</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/3-korean-beef-broccoli-skillet.html">
+            <span class="top-protein-title">Korean 15-Minute Sweet & Savory Ground Beef & Broccoli Bowl</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
+        </div>
       </div>
       
     </article>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grilled Portobello Peanut Satay with Bok Choy, Edamame & Coconut Rice — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Grilled Portobello Peanut Satay with Bok Choy, Edamame & Coconut Rice", "recipeIngredient": ["baby bok choy 4", "coconut milk 1 (13.5 fl oz) can", "edamame 2 cups", "ginger root 2 (1 inch) pieces", "jasmine rice 1 cup", "lime 1", "portobello mushrooms 4 caps", "brown sugar 4 tsp", "chili-garlic sauce 6½ tsp", "curry powder ¼ tsp", "natural peanut butter ¼ cup", "neutral vegetable oil 2 tbsp", "salt ½ tsp", "soy sauce ¼ cup", "turmeric, ground ½ tsp"], "totalTime": "PT40M", "recipeYield": "4 servings", "nutrition": {"@type": "NutritionInformation", "calories": "690"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -744,6 +762,7 @@
           
         </div>
       </div>
+      
       
     </article>
   </div>

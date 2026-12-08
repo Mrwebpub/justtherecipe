@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spicy Chili-Garlic Chicken & Broccoli Rice Bowl — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Spicy Chili-Garlic Chicken & Broccoli Rice Bowl", "recipeIngredient": ["basmati rice 1 cup", "broccoli 1 crown", "chicken breasts, boneless skinless ¾ lb", "garlic 1 clove", "green onions (scallions) ½ small bunch", "black pepper ¼ tsp", "chili-garlic sauce 1 tbsp", "cornstarch 2 tbsp", "honey 1 tbsp", "rice vinegar ½ tsp", "salt 1¼ tsp", "sesame seeds 1 tsp", "toasted sesame oil 2½ tsp"], "totalTime": "PT30M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "714"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>Spicy Chili-Garlic Chicken & Broccoli Rice Bowl</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Chicken</span>
+      </div>
+      
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -675,9 +697,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Spicy%20Chili-Garlic%20Chicken%20%26%20Broccoli%20Rice%20Bowl&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Spicy%20Chili-Garlic%20Chicken%20%26%20Broccoli%20Rice%20Bowl" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Spicy%20Chili-Garlic%20Chicken%20%26%20Broccoli%20Rice%20Bowl" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Chicken&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Chicken" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Chicken" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -737,6 +759,29 @@
           
           
           
+          
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Chicken Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/30-ethiopian-chicken-19.html">
+            <span class="top-protein-title">Ethiopian 10-Minute Chicken with Roasted Eggplant & Cucumber</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/2-tuscan-chicken-spinach-pasta.html">
+            <span class="top-protein-title">Italian One-Pan Creamy Tuscan Garlic Chicken & Spinach Penne</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/6-greek-lemon-herb-chicken-sheetpan.html">
+            <span class="top-protein-title">Greek Sheet-Pan Lemon Oregano Chicken, Zucchini & Bell Peppers</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
           
         </div>
       </div>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creamy Coconut Noodles with Tofu, Bok Choy, Bell Pepper & Lime — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Creamy Coconut Noodles with Tofu, Bok Choy, Bell Pepper & Lime", "recipeIngredient": ["baby bok choy 4", "coconut milk 1 (13.5 fl oz) can", "extra firm tofu 2 (12 oz) pkg", "garlic 2 cloves", "ginger root 2 (1 inch) pieces", "green onions (scallions) 1 small bunch", "lime 1", "red bell peppers 2", "chili-garlic sauce 1 tsp", "flat rice (pad thai) noodles 10 oz", "soy sauce ¼ cup", "toasted sesame oil 4 tsp"], "totalTime": "PT35M", "recipeYield": "4 servings", "nutrition": {"@type": "NutritionInformation", "calories": "708"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>Creamy Coconut Noodles with Tofu, Bok Choy, Bell Pepper & Lime</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Tofu & Tempeh</span>
+      </div>
+      
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -673,9 +695,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Creamy%20Coconut%20Noodles%20with%20Tofu%2C%20Bok%20Choy%2C%20Bell%20Pepper%20%26%20Lime&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Creamy%20Coconut%20Noodles%20with%20Tofu%2C%20Bok%20Choy%2C%20Bell%20Pepper%20%26%20Lime" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Creamy%20Coconut%20Noodles%20with%20Tofu%2C%20Bok%20Choy%2C%20Bell%20Pepper%20%26%20Lime" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Tofu%20%26%20Tempeh&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Tofu%20%26%20Tempeh" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Tofu%20%26%20Tempeh" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -735,6 +757,29 @@
           
           
           
+          
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Tofu & Tempeh Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/66-american-tofutempeh-55.html">
+            <span class="top-protein-title">American 20-Minute Skillet Tofu & Tempeh with Roasted Avocado & Garlic</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/85-nigerian-tofutempeh-74.html">
+            <span class="top-protein-title">Nigerian 10-Minute Tofu & Tempeh with Roasted Jalapeños & Broccoli</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/28-venezuelan-tofutempeh-17.html">
+            <span class="top-protein-title">Venezuelan Char-Grilled Tofu & Tempeh with Roasted Corn & Jalapeños</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
           
         </div>
       </div>

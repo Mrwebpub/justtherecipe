@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minestrone Soup — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Minestrone Soup", "recipeIngredient": ["2 tbsp olive oil", "1 medium onion, finely diced", "2 medium carrots, peeled and diced", "2 celery stalks, diced", "4 cloves garlic, minced", "1 small zucchini, diced", "1 cup green beans, trimmed and cut into 1-inch pieces", "1 can (15 oz) diced tomatoes with juices", "1 can (15 oz) cannellini beans, drained and rinsed", "6 cups low-sodium vegetable broth", "1 tsp dried basil", "1 tsp dried oregano", "0.5 tsp kosher salt, plus more to taste", "0.5 tsp black pepper", "0.75 cup small pasta (ditalini)", "0.25 cup grated Parmesan cheese, for serving", "0.25 cup pesto, for serving (optional)"], "recipeInstructions": [{"@type": "HowToStep", "text": "Heat the olive oil in a large pot over medium heat and cook the onion, carrots, and celery until softened, about 5 minutes."}, {"@type": "HowToStep", "text": "Stir in the garlic, zucchini, and green beans and cook 1 minute more."}, {"@type": "HowToStep", "text": "Pour in the diced tomatoes, cannellini beans, and vegetable broth, then add the basil, oregano, salt, and pepper."}, {"@type": "HowToStep", "text": "Bring to a boil, then reduce the heat and simmer for 25 to 30 minutes."}, {"@type": "HowToStep", "text": "Stir in the pasta and cook until tender, about 8 minutes."}, {"@type": "HowToStep", "text": "Taste and adjust the seasoning, then serve with Parmesan and a spoonful of pesto, if using."}], "prepTime": "PT15M", "cookTime": "PT40M", "totalTime": "PT55M", "recipeYield": "6 servings", "recipeCuisine": "European", "recipeCategory": "Plant-Based", "nutrition": {"@type": "NutritionInformation", "calories": "260", "fatContent": "6g", "carbohydrateContent": "38g", "fiberContent": "8g", "proteinContent": "9g", "sodiumContent": "520mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -639,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">6</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $1.75/serving ($10.50/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $1.75/serving ($10.50/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -789,6 +807,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>8g</span></div>
           <div class="nut-row"><span>Protein</span><span>9g</span></div>
           <div class="nut-row"><span>Sodium</span><span>520mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Beans & Lentils Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/86-uzbek-beanslentils-75.html">
+            <span class="top-protein-title">Uzbek 60-Minute Roasted Beans & Lentils with Roasted Celery & Tomatoes</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/2-chief-box-quinoa-chickpea-bowl.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 2-Minute Microwave Herbed Quinoa, Chickpea & Spinach Power Bowl</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/lentil-soup.html">
+            <span class="top-protein-title">Lentil Soup</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
         </div>
       </div>
       

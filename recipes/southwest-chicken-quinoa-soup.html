@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Southwest Chicken Quinoa Soup — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Southwest Chicken Quinoa Soup", "recipeIngredient": ["1 lb boneless skinless chicken breasts", "1 cup onions, chopped finely", "1 cup carrots, chopped in small pieces", "1 can (15 oz) diced tomatoes", "1 can (15 oz) black beans, rinsed and drained", "1 can (15 oz) pinto beans, rinsed and drained", "1 cup quinoa", "1 tsp onion powder", "2 tsp chili powder", "1 tsp cumin", "1 tsp ground turmeric", "0.5 tsp black pepper", "0.25 tsp salt", "0.25 tsp red pepper flakes", "1 tsp paprika", "6 cups low-sodium chicken broth", "1 avocado, sliced, to serve"], "recipeInstructions": [{"@type": "HowToStep", "text": "Chop the onions and carrots. (Optional: warm a little olive oil in the pot and saute them for 5 minutes.)"}, {"@type": "HowToStep", "text": "Lay the chicken breasts along the bottom of a large pot, then cover with the chopped vegetables, diced tomatoes, beans, quinoa, and spices."}, {"@type": "HowToStep", "text": "Stir, pour in the broth, cover, and bring to a boil. Lower to a simmer and cook 15 minutes."}, {"@type": "HowToStep", "text": "Lift out the chicken, shred it with two forks, and stir it back in with the beans."}, {"@type": "HowToStep", "text": "Serve with fresh avocado, guacamole, or cheddar cheese."}, {"@type": "HowToStep", "text": "Slow cooker option: combine everything in the crockpot and cook on low 6 hours, then shred the chicken and stir it back in. Instant Pot option: same setup without the beans, manual pressure 10 minutes with a 5-minute natural release, then shred the chicken and stir in the beans."}], "prepTime": "PT10M", "cookTime": "PT6M", "totalTime": "PT6M", "recipeYield": "6 servings", "recipeCuisine": "North American", "nutrition": {"@type": "NutritionInformation", "calories": "386", "fatContent": "5g", "carbohydrateContent": "55g", "fiberContent": "14g", "proteinContent": "31g", "sodiumContent": "358mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -789,6 +807,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>14g</span></div>
           <div class="nut-row"><span>Protein</span><span>31g</span></div>
           <div class="nut-row"><span>Sodium</span><span>358mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Chicken Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/30-ethiopian-chicken-19.html">
+            <span class="top-protein-title">Ethiopian 10-Minute Chicken with Roasted Eggplant & Cucumber</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/2-tuscan-chicken-spinach-pasta.html">
+            <span class="top-protein-title">Italian One-Pan Creamy Tuscan Garlic Chicken & Spinach Penne</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/6-greek-lemon-herb-chicken-sheetpan.html">
+            <span class="top-protein-title">Greek Sheet-Pan Lemon Oregano Chicken, Zucchini & Bell Peppers</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
         </div>
       </div>
       

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hearty Black Bean Soup — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Hearty Black Bean Soup", "recipeIngredient": ["1 lb dried black beans", "4 cups low-sodium chicken broth", "2 cups water", "3 cloves garlic, minced", "1 medium onion, diced", "1 red bell pepper, seeded and diced", "1 green bell pepper, seeded and diced", "1 yellow bell pepper, seeded and diced", "1 tsp kosher salt", "1.5 tsp chili powder", "1.5 tsp cumin", "0.5 cup sour cream", "1 avocado, diced", "0.25 cup cilantro leaves", "1 lime, cut into wedges", "4 corn tortillas, cut into strips"], "recipeInstructions": [{"@type": "HowToStep", "text": "Soak the dried beans overnight in cold water, or quick-soak: cover with hot water, boil for 2 minutes, then cover and let stand 1 hour. Drain and rinse."}, {"@type": "HowToStep", "text": "Combine the soaked beans, chicken broth, water, garlic, onion, and bell peppers in a large pot and bring to a boil."}, {"@type": "HowToStep", "text": "Reduce the heat to low, cover, and simmer for 1 1/2 hours."}, {"@type": "HowToStep", "text": "Stir in the salt, chili powder, and cumin, then cover and simmer 30 to 60 minutes more, until the soup is as thick as you like."}, {"@type": "HowToStep", "text": "Taste and adjust the seasoning, then ladle into bowls and serve with sour cream, avocado, cilantro, lime wedges, and tortilla strips."}], "prepTime": "PT15M", "cookTime": "PT2M", "totalTime": "PT2M", "recipeYield": "6 servings", "recipeCuisine": "North American", "recipeCategory": "Plant-Based", "nutrition": {"@type": "NutritionInformation", "calories": "280", "fatContent": "5g", "carbohydrateContent": "45g", "fiberContent": "12g", "proteinContent": "14g", "sodiumContent": "480mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -639,7 +657,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">6</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $1.50/serving ($9.00/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $1.50/serving ($9.00/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -785,6 +803,29 @@
           <div class="nut-row"><span>Dietary Fiber</span><span>12g</span></div>
           <div class="nut-row"><span>Protein</span><span>14g</span></div>
           <div class="nut-row"><span>Sodium</span><span>480mg</span></div>
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Beans & Lentils Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/86-uzbek-beanslentils-75.html">
+            <span class="top-protein-title">Uzbek 60-Minute Roasted Beans & Lentils with Roasted Celery & Tomatoes</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/2-chief-box-quinoa-chickpea-bowl.html">
+            <span class="top-protein-title">Chief's Kitchen Box: 2-Minute Microwave Herbed Quinoa, Chickpea & Spinach Power Bowl</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/lentil-soup.html">
+            <span class="top-protein-title">Lentil Soup</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
         </div>
       </div>
       

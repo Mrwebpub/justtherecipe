@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>"Shrimp Dumpling" Rice Bowl with Pickled Veggies, Lettuce & Peanuts — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "\"Shrimp Dumpling\" Rice Bowl with Pickled Veggies, Lettuce & Peanuts", "recipeIngredient": ["butter (Boston) lettuce ½ head", "carrots 2 medium", "chicken or vegetable broth 8 fl oz", "English cucumber ½", "garlic 1 clove", "ginger root 1 (1 inch) piece", "green onions (scallions) ½ small bunch", "jasmine rice ½ cup", "peanuts, roasted unsalted ¼ cup", "raw peeled shrimp, fresh or frozen ¾ lb", "brown sugar 2 tbsp", "chili-garlic sauce ½ tsp", "rice vinegar ⅓ cup", "sesame seeds 1 tsp", "soy sauce 2 tbsp", "toasted sesame oil 4 tsp"], "totalTime": "PT35M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "636"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>"Shrimp Dumpling" Rice Bowl with Pickled Veggies, Lettuce & Peanuts</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Shrimp</span>
+      </div>
+      
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -681,9 +703,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=%22Shrimp%20Dumpling%22%20Rice%20Bowl%20with%20Pickled%20Veggies%2C%20Lettuce%20%26%20Peanuts&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=%22Shrimp%20Dumpling%22%20Rice%20Bowl%20with%20Pickled%20Veggies%2C%20Lettuce%20%26%20Peanuts" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=%22Shrimp%20Dumpling%22%20Rice%20Bowl%20with%20Pickled%20Veggies%2C%20Lettuce%20%26%20Peanuts" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Shrimp&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Shrimp" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Shrimp" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -743,6 +765,29 @@
           
           
           
+          
+        </div>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Shrimp Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/58-singaporean-shrimp-47.html">
+            <span class="top-protein-title">Singaporean Slow-Cooker Shrimp with Roasted Butternut Squash & Spinach</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/5-mexican-street-shrimp-tacos.html">
+            <span class="top-protein-title">Mexican Zesty Cilantro-Lime Shrimp Tacos with Avocado Crema</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/77-mexican-shrimp-66.html">
+            <span class="top-protein-title">Mexican 20-Minute Skillet Shrimp with Roasted Kale & Eggplant</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
           
         </div>
       </div>

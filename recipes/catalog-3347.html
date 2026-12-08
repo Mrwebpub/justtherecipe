@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crispy Lemon Ricotta & Smashed Avocado Sourdough Toast — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Crispy Lemon Ricotta & Smashed Avocado Sourdough Toast", "recipeIngredient": ["1 lb plant-based main ingredient", "1.5 tbsp extra-virgin olive oil", "2 cloves garlic, minced", "Kosher salt & freshly cracked black pepper"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Prep &amp; season:</strong> Prepare fresh ingredients and season evenly with olive oil, garlic, salt, and pepper."}, {"@type": "HowToStep", "text": "<strong>Cook until done:</strong> Cook over medium-high heat until tender and lightly golden."}, {"@type": "HowToStep", "text": "<strong>Serve warm:</strong> Plate immediately and garnish to taste."}], "prepTime": "PT5M", "cookTime": "PT15M", "totalTime": "PT20M", "recipeYield": "1 servings", "recipeCuisine": "Mediterranean", "recipeCategory": "Plant-Based", "nutrition": {"@type": "NutritionInformation", "calories": "285", "fatContent": "10.3g", "carbohydrateContent": "21.4g", "fiberContent": "4.2g", "proteinContent": "19.2g", "sodiumContent": "392mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -635,7 +653,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">1</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $2.75/serving ($2.75/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $2.75/serving ($2.75/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -753,6 +771,7 @@
           <div class="nut-row"><span>Sodium</span><span>392mg</span></div>
         </div>
       </div>
+      
       
     </article>
   </div>

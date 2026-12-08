@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bistro Smoky Chipotle Lime Tilapia Fillets — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Bistro Smoky Chipotle Lime Tilapia Fillets", "recipeIngredient": ["2 fillets (6 oz each) fresh tilapia fillets", "1 tbsp chipotle peppers in adobo, minced", "1 lime, juiced", "1 tsp smoked paprika", "1 red bell pepper, sliced", "Kosher salt & freshly cracked black pepper"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Prep &amp; season:</strong> Blot tilapia fillets dry with a paper towel and season evenly with kosher salt and freshly cracked black pepper."}, {"@type": "HowToStep", "text": "<strong>Cook to temp:</strong> Roast on a half-sheet baking pan at 425°F until browned at the edges, then toss with fresh lime juice. Cook until internal temperature reaches 145°F."}, {"@type": "HowToStep", "text": "<strong>Serve:</strong> Rest 3 minutes and serve immediately."}], "prepTime": "PT5M", "cookTime": "PT14M", "totalTime": "PT19M", "recipeYield": "3 servings", "recipeCuisine": "Central American Recipes", "recipeCategory": "Seafood"}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -635,7 +653,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">3</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $2.27/serving ($6.81/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $2.27/serving ($6.81/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -739,6 +757,7 @@
           </div>
         </section>
       </div>
+      
       
     </article>
   </div>

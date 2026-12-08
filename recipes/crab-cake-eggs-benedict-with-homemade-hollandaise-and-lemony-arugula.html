@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crab Cake Eggs Benedict with Homemade Hollandaise & Lemony Arugula — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Crab Cake Eggs Benedict with Homemade Hollandaise & Lemony Arugula", "recipeIngredient": ["baby arugula 1/2 (5 oz) pkg", "crab cake 4", "egg 6", "English muffin 2", "lemon 1/2", "butter, unsalted 1/3 cup", "white wine vinegar 2 tbsp", "Dijon mustard 1 tsp", "extra virgin olive oil 2 tsp", "pure maple syrup 1/2 tsp", "cayenne pepper 1 pinch", "black pepper 1/8 tsp", "salt 1/4 tsp"], "totalTime": "PT40M", "recipeYield": "4 servings"}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>Crab Cake Eggs Benedict with Homemade Hollandaise & Lemony Arugula</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Crab & Lobster</span>
+      </div>
+      
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -675,9 +697,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Crab%20Cake%20Eggs%20Benedict%20with%20Homemade%20Hollandaise%20%26%20Lemony%20Arugula&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Crab%20Cake%20Eggs%20Benedict%20with%20Homemade%20Hollandaise%20%26%20Lemony%20Arugula" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Crab%20Cake%20Eggs%20Benedict%20with%20Homemade%20Hollandaise%20%26%20Lemony%20Arugula" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Crab%20%26%20Lobster&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Crab%20%26%20Lobster" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Crab%20%26%20Lobster" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -719,6 +741,29 @@
             <div class="review-list" id="review-list"></div>
           </div>
         </section>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Crab & Lobster Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/62-cuban-crablobster-51.html">
+            <span class="top-protein-title">Cuban Wok-Seared Crab & Lobster with Roasted Artichokes & Sweet Potato</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/81-indian-crablobster-70.html">
+            <span class="top-protein-title">Indian Instant Pot Crab & Lobster with Roasted Peas & Celery</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/24-korean-crablobster-13.html">
+            <span class="top-protein-title">Korean Crispy Air-Fryer Crab & Lobster with Roasted Brussels Sprouts & Peas</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
+        </div>
       </div>
       
     </article>

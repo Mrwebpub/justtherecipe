@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roasted Eggplant Pasta Alla Norma — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Roasted Eggplant Pasta Alla Norma", "recipeIngredient": ["diced tomatoes 1 (14.5 oz) can", "eggplant 1", "fresh basil ½ small pkg", "garlic 3 cloves", "linguine pasta 6 oz", "Parmesan cheese ½ oz", "yellow onion ½ medium", "black pepper ⅛ tsp", "brown sugar ⅛ tsp", "crushed red pepper ¼ tsp", "extra virgin olive oil 3 tbsp", "Italian seasoning ½ tsp", "oregano, dried ½ tsp", "salt ¾ tsp", "white wine vinegar ½ tsp"], "totalTime": "PT35M", "recipeYield": "2 servings", "nutrition": {"@type": "NutritionInformation", "calories": "650"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -744,6 +762,7 @@
           
         </div>
       </div>
+      
       
     </article>
   </div>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>4-Minute Spicy Tuna & Cucumber Rice Bowl — JustTheRecipe</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "4-Minute Spicy Tuna & Cucumber Rice Bowl", "recipeIngredient": ["1 can (5 oz) wild albacore tuna, drained", "1 cup pre-cooked jasmine rice pouch", "1 tbsp kewpie mayo", "1 tsp sriracha or chili crisp", "0.5 cup English cucumber, diced"], "recipeInstructions": [{"@type": "HowToStep", "text": "<strong>Warm rice pouch:</strong> Microwave pre-cooked jasmine rice pouch for 60 seconds and transfer to a serving bowl."}, {"@type": "HowToStep", "text": "<strong>Mix &amp; top:</strong> Stir tuna with mayo and chili crisp, spoon over the warm rice, and top with diced cucumber."}], "prepTime": "PT3M", "cookTime": "PT1M", "totalTime": "PT4M", "recipeYield": "1 servings", "recipeCuisine": "Asian Recipes", "recipeCategory": "Seafood"}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -104,7 +105,7 @@
     }
     .scaling-units-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto 1fr;
       align-items: center;
       gap: 12px;
       padding: 12px 0 14px;
@@ -118,6 +119,7 @@
       gap: 8px;
       flex-wrap: nowrap;
     }
+    .scaling-col-right { justify-content: flex-end; }
     .time-chip {
       background: var(--accent-soft);
       color: var(--accent);
@@ -202,6 +204,22 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .top-protein-section { margin-top: 24px; }
+    .top-protein-list { display: flex; flex-direction: column; }
+    .top-protein-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .top-protein-item:last-child { border-bottom: none; }
+    .top-protein-title { font-weight: 600; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
     header {
       position: sticky;
       top: 0;
@@ -614,6 +632,10 @@
         <h1>4-Minute Spicy Tuna & Cucumber Rice Bowl</h1>
       </div>
       
+      <div class="chip-row">
+        <span class="ing-chip">Tuna</span>
+      </div>
+      
       
       <div class="diet-row">
         <span class="diet-pill" style="background: #FEF3C7; color: #92400E;">🥛 Dairy-Free</span><span class="diet-pill" style="background: #F1F5F9; color: #475569;">🫘 Soy-Free</span><span class="diet-pill" style="background: #E0F2FE; color: #0369A1;">🌾 Gluten-Free</span><span class="diet-pill" style="background: #DBEAFE; color: #1D4ED8;">⚡ High Protein</span>
@@ -633,7 +655,7 @@
             <option value="3">3x</option>
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">1</span>)</span>
-          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $3.40/serving ($3.40/recipe)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap;">Est. $3.40/serving ($3.40/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
@@ -663,9 +685,9 @@
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
             <div class="or-shop">-- or shop --</div>
             <div class="shop-row">
-              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=4-Minute%20Spicy%20Tuna%20%26%20Cucumber%20Rice%20Bowl&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
-              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=4-Minute%20Spicy%20Tuna%20%26%20Cucumber%20Rice%20Bowl" target="_blank" rel="noopener">Walmart.com &rarr;</a>
-              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=4-Minute%20Spicy%20Tuna%20%26%20Cucumber%20Rice%20Bowl" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Tuna&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Tuna" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Tuna" target="_blank" rel="noopener">Amazon.com &rarr;</a>
             </div>
           </div>
           
@@ -728,6 +750,29 @@
             <div class="review-list" id="review-list"></div>
           </div>
         </section>
+      </div>
+      
+      
+      <div class="top-protein-section">
+        <h2 class="sec-heading">Top Rated Tuna Recipes</h2>
+        <div class="top-protein-list">
+          
+          <a class="top-protein-item" href="/recipes/78-portuguese-tuna-67.html">
+            <span class="top-protein-title">Portuguese Sheet-Pan Tuna with Roasted Cabbage & Potatoes</span>
+            <span class="top-protein-rating">★ 5.0</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/21-tongan-tuna-10.html">
+            <span class="top-protein-title">Tongan Blender Tuna with Roasted Carrots & Cabbage</span>
+            <span class="top-protein-rating">★ 4.9</span>
+          </a>
+          
+          <a class="top-protein-item" href="/recipes/40-trinidadian-tuna-29.html">
+            <span class="top-protein-title">Trinidadian Wok-Seared Tuna with Roasted Avocado & Garlic</span>
+            <span class="top-protein-rating">★ 4.8</span>
+          </a>
+          
+        </div>
       </div>
       
     </article>
