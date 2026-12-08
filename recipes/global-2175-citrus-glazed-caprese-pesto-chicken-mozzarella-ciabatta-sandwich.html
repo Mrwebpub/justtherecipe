@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citrus-Glazed Caprese Pesto Chicken & Mozzarella Ciabatta Sandwich — JustTheRecipe</title>
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --accent: #B45309;
+      --accent-soft: #FEF3C7;
+      --instacart: #003D29;
+      --safeway: #C8102E;
+      --walmart: #0071DC;
+      --amazon: #232F3E;
+      --diet: #065F46;
+      --diet-soft: #ECFDF5;
+      --region: #4338CA;
+      --region-soft: #EEF2FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+    .back-btn:hover { border-color: var(--ink); background: #F9FAFB; }
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .recipe-info-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .top-left-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    .detail-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 27px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    .cuisine-pill { background: #EEF2FF; border-color: #4338CA; color: #3730A3; }
+    .country-pill { background: #F5F3FF; border-color: #6D28D9; color: #5B21B6; }
+    .featured-badge-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .recipe-title-block h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(22px, 3.2vw, 31px);
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+    .scaling-units-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0 14px;
+      margin: 8px 0 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .scaling-col-left, .scaling-col-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .time-chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0 11px;
+      height: 27px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .two-col-core {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+    }
+    .sec-heading {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .ing-checklist { list-style: none; padding: 0; margin: 0; }
+    .ing-checklist li {
+      padding: 7px 6px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.5px;
+    }
+    .equip-section {
+      background: #EFF6FF;
+      border: 1px solid #1E3A8A;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .equip-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 14px;
+      row-gap: 5px;
+    }
+    .equip-item {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .equip-item a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    .step-checklist { padding-left: 20px; margin: 0; }
+    .step-checklist li { margin-bottom: 12px; font-size: 15px; }
+    .nutrition-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+    }
+    .nutrition-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 4px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .nutrition-cal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .nutrition-grid { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+    .nut-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    @media (max-width: 768px) {
+      .two-col-core { grid-template-columns: 1fr; }
+      .scaling-units-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-btn">&larr; Back to Recipes</a>
+    <article class="detail-card">
+      <div class="recipe-info-row">
+        <div class="top-left-group">
+          <span class="detail-meta-pill cuisine-pill">European Recipes</span>
+          <span class="detail-meta-pill country-pill">None</span>
+        </div>
+        <div class="info-col-rec">
+          
+        </div>
+      </div>
+      <div class="recipe-title-block">
+        <h1>Citrus-Glazed Caprese Pesto Chicken & Mozzarella Ciabatta Sandwich</h1>
+      </div>
+      <div class="scaling-units-row">
+        <div class="scaling-col-left">
+          <span class="time-chip">Prep: 5 min</span>
+          <span class="time-chip">Cook: 10 min</span>
+          <span class="time-chip">Total: 15 min</span>
+        </div>
+        <div class="scaling-col-right">
+          <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Servings:</span>
+          <span class="serving-pill-match" style="border: 1px solid var(--ink); background: var(--ink); color: #FFF; border-radius: 999px; padding: 0 11px; height: 27px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center;">2</span>
+          <span class="card-cost-chip" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $4.67/serving</span>
+        </div>
+      </div>
+      <div class="two-col-core">
+        <section>
+          <h2 class="sec-heading">Ingredients</h2>
+          <ul class="ing-checklist">
+            
+              <li>2 cooked grilled chicken breasts, sliced</li>
+            
+              <li>2 ciabatta rolls, halved</li>
+            
+              <li>2 tbsp basil pesto</li>
+            
+              <li>4 oz fresh mozzarella & tomato slices</li>
+            
+              <li> Fresh basil leaves</li>
+            
+              <li> Kosher salt & freshly cracked black pepper</li>
+            
+          </ul>
+          <div class="equip-section">
+            <h3 class="sec-heading">Equipment Used</h3>
+            <div class="equip-grid-2col">
+              
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=name=12-Inch+Cast+Iron+Skillet&query=Lodge+12+Inch+Cast+Iron+Skillet&keywords=%5B%27skillet%27%2C+%27sear%27%2C+%27saut%C3%A9%27%5D" target="_blank">{'name': '12-Inch Cast Iron Skillet', 'query': 'Lodge 12 Inch Cast Iron Skillet', 'keywords': ['skillet', 'sear', 'sauté']}</a></div>
+              
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2 class="sec-heading">Instructions</h2>
+          <ol class="step-checklist">
+            
+              <li><strong>Prep &amp; season:</strong> Prepare ingredients and season evenly with kosher salt and freshly cracked black pepper.</li>
+            
+              <li><strong>Cook &amp; finish:</strong> Layer basil pesto, sliced chicken, fresh mozzarella, and ripe tomato on toasted ciabatta rolls and press until melty.</li>
+            
+          </ol>
+        </section>
+      </div>
+      <div class="nutrition-box">
+        <div class="nutrition-header">
+          <strong style="font-size: 16px;">Nutrition Facts</strong>
+          <span style="font-size: 12px; color: var(--muted);">Per serving</span>
+        </div>
+        <div class="nutrition-cal-row">
+          <span>Calories</span>
+          <span>None</span>
+        </div>
+        <div class="nutrition-grid">
+          <div class="nut-row"><span>Total Fat</span><span></span></div>
+          <div class="nut-row"><span>Carbs</span><span></span></div>
+          <div class="nut-row"><span>Fiber</span><span></span></div>
+          <div class="nut-row"><span>Protein</span><span></span></div>
+          <div class="nut-row"><span>Sodium</span><span></span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
