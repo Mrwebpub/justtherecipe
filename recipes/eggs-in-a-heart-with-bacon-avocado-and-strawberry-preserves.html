@@ -412,12 +412,12 @@
     }
     .shop-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .shop-btn {
-      flex: 1 1 auto;
+      flex: 0 0 auto;
       text-align: center;
       color: #FFF;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
@@ -679,6 +679,7 @@
             <div class="notes-head">
               <span class="notes-title">📝 MY COOKING NOTES <span id="notes-sync-label">(LOG IN TO SYNC)</span></span>
               <button type="button" class="mini-btn" id="save-note-btn">Save Note</button>
+              <button type="button" class="mini-btn" id="delete-note-btn" style="display:none;">Delete</button>
             </div>
             <textarea id="note-text" placeholder="Add personal tweaks (e.g., extra garlic, 2 mins less bake time)..." aria-label="My cooking notes"></textarea>
             <div class="notes-status" id="notes-status"></div>
