@@ -9,7 +9,7 @@
 // for server-side use and must never ship to the browser.
 // This is a classic script (not an ES module): values are attached
 // to `window` so a plain <script src="js/supabase-config.js"> works.
-const SUPABASE_URL = 'PASTE_SUPABASE_URL_HERE';
-const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_URL = 'https://klvkgdwlzpeaugxxflhy.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsdmtnZHdsenBlYXVneHhmbGh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2OTgzNDQsImV4cCI6MjExMjI3NDM0NH0.JnLh23WN-K7Ah3BPt8o8BDF_JJ8Kt6Ysq0RtL116j10';
 window.SUPABASE_URL = SUPABASE_URL;
 window.SUPABASE_ANON_KEY = SUPABASE_ANON_KEY;
