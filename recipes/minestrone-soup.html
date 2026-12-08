@@ -202,6 +202,43 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      margin: -40px -20px 28px;
+      padding: 14px 20px;
+    }
+    .site-header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .site-brand {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
+    .site-nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .site-nav a:hover { color: var(--accent); }
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin: 40px -20px -40px;
+      padding: 24px 20px;
+    }
+    .site-footer-inner { max-width: 800px; margin: 0 auto; }
+    .site-footer-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .site-footer-nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .site-footer-nav a:hover { color: var(--accent); }
+    .site-footer-note { color: var(--muted); font-size: 12.5px; margin: 16px 0 0; }
     @media (max-width: 768px) {
       .two-col-core { grid-template-columns: 1fr; }
       .scaling-units-row { grid-template-columns: 1fr; }
@@ -209,6 +246,17 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand">JustTheRecipe</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/fridge.html">Fridge Matcher</a>
+        <a href="/kitchen.html">My Kitchen</a>
+        <a href="/submit.html">Submit Recipe</a>
+        <a href="/account.html">Account</a>
+      </nav>
+    </div>
+  </header>
   <div class="container">
     <a href="/" class="back-btn">&larr; Back to Recipes</a>
     <article class="detail-card">
@@ -327,5 +375,22 @@
       </div>
     </article>
   </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <nav class="site-footer-nav" aria-label="Footer">
+        <a href="/">Recipes Directory</a>
+        <a href="/fridge.html">Fridge Matcher</a>
+        <a href="/kitchen.html">My Kitchen</a>
+        <a href="/grocery.html">Grocery &amp; Pantry</a>
+        <a href="/creators.html">Top Cooks</a>
+        <a href="/heart-healthy.html">Heart Healthy Hub</a>
+        <a href="/quick.html">20-Minute Dinners</a>
+        <a href="/submit.html">Submit a Recipe</a>
+        <a href="/account.html">Account</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <p class="site-footer-note">JustTheRecipe — No-BS Recipes</p>
+    </div>
+  </footer>
 </body>
 </html>
