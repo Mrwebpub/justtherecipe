@@ -219,8 +219,46 @@
     .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
     .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
     .top-protein-credit a { color: var(--muted); }
+    .pairing-section { margin-top: 24px; }
+    .pairing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pairing-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 16px 18px;
+    }
+    .pairing-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pairing-name {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .pairing-reason { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+    .pairing-bottle { font-size: 13.5px; margin: 0 0 10px; }
+    .pairing-alts { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    .pairing-shop {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      border: 1.5px dashed var(--accent);
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    .pairing-shop-soon { color: var(--muted); border-color: var(--border); }
+    .pairing-fine { font-size: 11px; color: var(--muted); margin: 12px 0 0; }
     @media (max-width: 768px) {
       .top-protein-grid { grid-template-columns: 1fr; }
+      .pairing-grid { grid-template-columns: 1fr; }
     }
     header {
       position: sticky;
@@ -585,7 +623,7 @@
     }
     .no-reviews { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
     @media print {
-      header, .top-bar, footer, .notes-card, .reviews-card, .order-section { display: none !important; }
+      header, .top-bar, footer, .notes-card, .reviews-card, .order-section, .pairing-section { display: none !important; }
       body { padding: 0; }
     }
     @media (max-width: 768px) {
@@ -634,6 +672,10 @@
         <h1>Crispy Short Ribs Stuffing and Wild Rice</h1>
       </div>
       
+      
+      <div class="diet-row">
+        <span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🥬 Vegetarian</span><span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🌱 Vegan</span><span class="diet-pill" style="background: #FEF3C7; color: #92400E;">🥛 Dairy-Free</span>
+      </div>
       
       <div class="scaling-units-row">
         <div class="scaling-col-left">
@@ -762,6 +804,7 @@
       </div>
       
       
+      
     </article>
   </div>
   <footer>
@@ -786,6 +829,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/js/supabase-config.js"></script>
   <script>window.JTR_RECIPE = {"id": "rec-crispy-short-ribs-stuffing-and-wild-rice-2178", "rating": null, "ratingCount": null, "slug": "crispy-short-ribs-stuffing-and-wild-rice-2178", "title": "Crispy Short Ribs Stuffing and Wild Rice"};</script>
+  <script src="/js/favorites-sync.js"></script>
   <script src="/js/recipe-detail.js"></script>
 </body>
 </html>
