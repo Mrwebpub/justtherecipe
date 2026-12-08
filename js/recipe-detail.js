@@ -62,6 +62,18 @@
     btn.textContent = (session && session.user) ? '👤 My account' : '👤 Log in';
   }
 
+  // ---------- Recently Viewed (localStorage, shown on the homepage) ----------
+  var RECENT_KEY = 'jtr_recent';
+  function recordRecentView() {
+    if (!SLUG || !RECIPE.title) return;
+    var list = [];
+    try { var v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); if (Array.isArray(v)) list = v; }
+    catch (e) { list = []; }
+    list = list.filter(function (r) { return r && r.slug !== SLUG; });
+    list.unshift({ slug: SLUG, title: RECIPE.title });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4))); } catch (e) {}
+  }
+
   // ---------- Favorites (localStorage, shared with My Kitchen) ----------
   var FAV_KEY = 'jtr_favorites';
   function getFavs() {
@@ -154,15 +166,28 @@
     if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
     var cookBtn = $('cook-mode-btn');
     var wakeLock = null;
+    function requestWakeLock() {
+      if (!navigator.wakeLock || !navigator.wakeLock.request) return;
+      navigator.wakeLock.request('screen').then(function (s) {
+        wakeLock = s;
+        s.addEventListener('release', function () { if (wakeLock === s) wakeLock = null; });
+      }).catch(function () {});
+    }
     if (cookBtn) cookBtn.addEventListener('click', function () {
       var on = document.body.classList.toggle('cook-mode');
       cookBtn.classList.toggle('active', on);
       cookBtn.textContent = on ? '☀️ Cooking…' : '☀️ Cook Mode';
-      if (on && navigator.wakeLock && navigator.wakeLock.request) {
-        navigator.wakeLock.request('screen').then(function (s) { wakeLock = s; }).catch(function () {});
-      } else if (!on && wakeLock) {
+      if (on) {
+        requestWakeLock();
+      } else if (wakeLock) {
         try { wakeLock.release(); } catch (e) {}
         wakeLock = null;
+      }
+    });
+    // The lock drops when the tab is hidden; re-acquire when coming back.
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && document.body.classList.contains('cook-mode') && !wakeLock) {
+        requestWakeLock();
       }
     });
     var steps = document.querySelectorAll('#step-list li');
@@ -459,6 +484,7 @@
     syncReviewForm();
   }
   function boot() {
+    recordRecentView();
     initFavorites();
     initScaler();
     initActions();
