@@ -187,6 +187,9 @@
   // ---------- Cooking notes ----------
   var NOTE_KEY = 'jtr_note_' + SLUG;
   function noteStatus(msg) { var el = $('notes-status'); if (el) el.textContent = msg; }
+  // Shows/hides the note Delete button; assigned by initNotes once the
+  // button exists. No-op until then so loadNote can call it safely.
+  var refreshDeleteBtn = function () {};
   function setNotesLabel(synced) {
     var el = $('notes-sync-label');
     if (el) el.textContent = synced ? '(SYNCED)' : '(LOG IN TO SYNC)';
@@ -199,6 +202,7 @@
     if (!supabaseClient || !currentUser) {
       if (local) ta.value = local;
       setNotesLabel(false);
+      refreshDeleteBtn();
       return;
     }
     supabaseClient.from('cooking_notes').select('body').eq('user_id', currentUser.id).eq('recipe_slug', SLUG).maybeSingle()
@@ -213,7 +217,8 @@
         } else {
           setNotesLabel(true);
         }
-      }, function () { if (local) ta.value = local; setNotesLabel(false); });
+        refreshDeleteBtn();
+      }, function () { if (local) ta.value = local; setNotesLabel(false); refreshDeleteBtn(); });
   }
   function saveNoteToCloud(body, silent) {
     if (!supabaseClient || !currentUser) return;
@@ -232,6 +237,44 @@
     var btn = $('save-note-btn');
     var ta = $('note-text');
     if (!btn || !ta || !SLUG) return;
+    // Delete button: built here so the 7,225 pages need no change. If a
+    // future rebuild puts one in the markup, reuse it instead of doubling up.
+    var del = $('delete-note-btn');
+    if (!del) {
+      del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'mini-btn';
+      del.id = 'delete-note-btn';
+      del.textContent = 'Delete';
+      btn.parentNode.insertBefore(del, btn.nextSibling);
+    }
+    refreshDeleteBtn = function () {
+      del.style.display = ta.value.trim() ? '' : 'none';
+    };
+    ta.addEventListener('input', refreshDeleteBtn);
+    del.addEventListener('click', function () {
+      ta.value = '';
+      refreshDeleteBtn();
+      if (supabaseClient && currentUser) {
+        supabaseClient.from('cooking_notes').delete().eq('user_id', currentUser.id).eq('recipe_slug', SLUG)
+          .then(function (res) {
+            if (!res.error) {
+              try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
+              noteStatus('Note deleted ✓');
+            } else {
+              // Fall back to the proven clear path: save an empty note.
+              saveNoteToCloud('', true);
+              noteStatus('Note deleted ✓');
+            }
+          }, function () {
+            saveNoteToCloud('', true);
+            noteStatus('Note deleted ✓');
+          });
+      } else {
+        try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
+        noteStatus('Note deleted.');
+      }
+    });
     btn.addEventListener('click', function () {
       var body = ta.value;
       if (supabaseClient && currentUser) {
@@ -241,6 +284,7 @@
         setNotesLabel(false);
         noteStatus('Saved on this device — log in to sync it.');
       }
+      refreshDeleteBtn();
     });
   }
 
