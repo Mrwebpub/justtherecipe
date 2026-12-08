@@ -1444,7 +1444,56 @@
       heart: `<svg class="pill-svg" viewBox="0 0 24 24" fill="#BE123C" stroke="#BE123C" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.3-9.1C1.3 8 3.6 4.5 7.2 4.5c2.1 0 3.8 1.1 4.8 2.7 1-1.6 2.7-2.7 4.8-2.7 3.6 0 5.9 3.5 4.5 6.9-1.8 4.4-9.3 9.1-9.3 9.1Z"/></svg>`
     };
     function getPillIcon(cat, name) { if (cat === "time") return name === "Slow Cooking" ? STATIC_ICONS.crockpot : STATIC_ICONS.clock; if (name === "Heart Healthy") return STATIC_ICONS.heart; return STATIC_ICONS.all; }
-    const CRAVING_OPTIONS = [{id:"All",label:"All"},{id:"Plant-Based",label:"Plant-Based"},{id:"Seafood",label:"Seafood"},{id:"Chicken",label:"Chicken"},{id:"Beef",label:"Beef"},{id:"Pork",label:"Pork"},{id:"Eggs",label:"Eggs"},{id:"Pasta",label:"Pasta"}];
+    const CRAVING_OPTIONS = [{id:"All",label:"All"},{id:"Pasta & Noodles",label:"Pasta & Noodles"},{id:"Tacos & Handhelds",label:"Tacos & Handhelds"},{id:"Cozy & Comforting",label:"Cozy & Comforting"},{id:"Light & Fresh",label:"Light & Fresh"},{id:"Crispy & Savory",label:"Crispy & Savory"},{id:"Ready To Heat",label:"Ready To Heat"},{id:"One-Pan & Skillet",label:"One-Pan & Skillet"},{id:"Bowls & Grains",label:"Bowls & Grains"},{id:"Seafood & Coastal",label:"Seafood & Coastal"},{id:"Hearty Stews & Soups",label:"Hearty Stews & Soups"},{id:"Spicy & Bold",label:"Spicy & Bold"},{id:"Garlic & Herb",label:"Garlic & Herb"},{id:"High-Protein Fuel",label:"High-Protein Fuel"},{id:"20-Minute Weeknight",label:"20-Minute Weeknight"},{id:"Plant-Powered",label:"Plant-Powered"},{id:"Sheet-Pan Easy",label:"Sheet-Pan Easy"},{id:"Family Favorites",label:"Family Favorites"}];
+    // Mood pills are not data values: each one is defined by a real rule over
+    // the recipe (title, ingredients, equipment, steps, protein, diets, time,
+    // rating) so every mood returns hundreds of recipes instead of a handful.
+    // A recipe also matches if its stored craving equals the mood.
+    function dishText(r) {
+      if (r._dishText != null) return r._dishText;
+      let ings = r.ingredients;
+      if (typeof ings === "string") { try { ings = JSON.parse(ings); } catch (e) { ings = []; } }
+      if (!Array.isArray(ings)) ings = [];
+      const parts = ings.map(x => {
+        if (typeof x === "string") return x;
+        if (x && typeof x === "object") return x.unit || x.name || x.text || x.ingredient || JSON.stringify(x);
+        return String(x);
+      });
+      r._dishText = ((r.title || "") + " " + parts.join(" ")).toLowerCase();
+      return r._dishText;
+    }
+    function allText(r) {
+      if (r._allText != null) return r._allText;
+      const extra = [r.equipment, r.steps].map(v => typeof v === "string" ? v : JSON.stringify(v || "")).join(" ");
+      r._allText = dishText(r) + " " + extra.toLowerCase();
+      return r._allText;
+    }
+    function hasAny(text, words) { return words.some(w => text.includes(w)); }
+    const SEAFOOD_PROTEINS = ["Salmon","Shrimp","Tuna","Cod","Halibut","Scallops","Crab & Lobster","Clams & Mussels"];
+    const CRAVING_RULES = {
+      "Pasta & Noodles": r => hasAny(dishText(r), ["pasta","noodle","spaghetti","linguine","penne","fettuccine","macaroni","ramen","udon","lasagna"]),
+      "Tacos & Handhelds": r => hasAny(dishText(r), ["taco","burrito","wrap","sandwich","burger","quesadilla","slider"]),
+      "Cozy & Comforting": r => hasAny(dishText(r), ["casserole","pot pie","mac and cheese","meatloaf","mashed potato","gratin","baked ziti","shepherd","slow cooker","crock pot","creamy","cheesy","baked"]),
+      "Light & Fresh": r => hasAny((r.title || "").toLowerCase(), ["salad","fresh","citrus","cucumber","greens","spring roll","light"]),
+      "Crispy & Savory": r => hasAny(dishText(r), ["crispy","fried","roasted","crunchy","crusted"]),
+      "Ready To Heat": r => (r.totalMinutes || 999) <= 15,
+      "One-Pan & Skillet": r => hasAny(dishText(r), ["skillet","one-pan","one pan","one-pot","one pot","sheet pan"]),
+      "Bowls & Grains": r => hasAny(dishText(r), ["bowl","rice","quinoa","grain","couscous","farro"]),
+      "Seafood & Coastal": r => r.craving === "Seafood" || SEAFOOD_PROTEINS.includes(r.protein),
+      "Hearty Stews & Soups": r => hasAny(dishText(r), ["soup","stew","chili","chowder","bisque","gumbo"]),
+      "Spicy & Bold": r => hasAny(dishText(r), ["spicy","chili","jalape","cayenne","sriracha","hot sauce","red pepper flake","curry","chipotle","habanero"]),
+      "Garlic & Herb": r => hasAny(dishText(r), ["garlic"]) && hasAny(dishText(r), ["herb","basil","parsley","thyme","rosemary","oregano","cilantro","dill"]),
+      "High-Protein Fuel": r => (r.diets || []).includes("High-Protein"),
+      "20-Minute Weeknight": r => (r.totalMinutes || 999) <= 20,
+      "Plant-Powered": r => r.craving === "Plant-Based" || (r.diets || []).includes("Vegan") || (r.diets || []).includes("Vegetarian"),
+      "Sheet-Pan Easy": r => allText(r).includes("sheet pan"),
+      "Family Favorites": r => (r.rating || 0) >= 4.7 || r.cooked === true
+    };
+    function cravingMatches(r, c) {
+      if (c === "All") return true;
+      if (CRAVING_RULES[c]) return CRAVING_RULES[c](r) || r.craving === c;
+      return r.craving === c;
+    }
     const CUISINE_REGIONS = {"North American":["American","Mexican","Canadian","Cajun & Creole","Tex-Mex"],"European":["Italian","French","Spanish","Greek","German","British","Irish","Portuguese","Polish","Swedish"],"East Asian":["Japanese","Korean","Chinese","Taiwanese"],"Southeast Asian":["Thai","Vietnamese","Filipino","Indonesian","Malaysian","Singaporean"],"South Asian":["Indian","Pakistani","Bangladeshi","Sri Lankan","Nepali"],"Middle Eastern":["Lebanese","Turkish","Persian","Israeli","Syrian","Jordanian"],"Latin American":["Peruvian","Brazilian","Argentine","Colombian","Chilean","Venezuelan"],"Caribbean":["Jamaican","Cuban","Puerto Rican","Dominican","Trinidadian"],"African":["Moroccan","Ethiopian","Nigerian","Ghanaian","South African","Egyptian"],"Central Asian":["Uzbek","Kazakh","Kyrgyz","Tajik","Turkmen"],"Oceanian":["Australian","New Zealand","Fijian","Samoan","Tongan","Papua New Guinean"]};
     const COUNTRY_FLAGS = {"American":"🇺🇸","Mexican":"🇲🇽","Canadian":"🇨🇦","Italian":"🇮🇹","French":"🇫🇷","Spanish":"🇪🇸","Greek":"🇬🇷","Japanese":"🇯🇵","Korean":"🇰🇷","Chinese":"🇨🇳","Thai":"🇹🇭","Vietnamese":"🇻🇳","Indian":"🇮🇳","Lebanese":"🇱🇧","Moroccan":"🇲🇦","Australian":"🇦🇺","Uzbek":"🇺🇿"};
     const PROTEINS = ["All","Chicken","Beef","Pork","Turkey","Lamb","Duck","Bison","Venison","Salmon","Shrimp","Tuna","Cod","Halibut","Crab & Lobster","Scallops","Clams & Mussels","Eggs","Tofu & Tempeh","Beans & Lentils"];
@@ -1509,7 +1558,7 @@
       document.getElementById("search-section-wrap").style.display = visibleFilterControls.Search ? "flex" : "none";
     }
     function renderRecipes() {
-      const list = RECIPE_INDEX.filter(r => (state.craving==="All"||r.craving===state.craving) && (state.region==="All"||r.region===state.region) && (state.country==="All"||r.country===state.country) && (state.protein==="All"||r.protein===state.protein) && (state.veggie==="All"||r.veggies.includes(state.veggie)) && (state.diet==="All"||r.diets.includes(state.diet)) && (!state.search || r.title.toLowerCase().includes(state.search.toLowerCase())));
+      const list = RECIPE_INDEX.filter(r => (cravingMatches(r, state.craving)) && (state.region==="All"||r.region===state.region) && (state.country==="All"||r.country===state.country) && (state.protein==="All"||r.protein===state.protein) && (state.veggie==="All"||r.veggies.includes(state.veggie)) && (state.diet==="All"||r.diets.includes(state.diet)) && (!state.search || r.title.toLowerCase().includes(state.search.toLowerCase())));
 
       const totalPages = Math.ceil(list.length / state.perPage);
       const start = (state.page - 1) * state.perPage;
