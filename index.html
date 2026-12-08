@@ -661,6 +661,31 @@
       object-fit: cover;
       display: block;
     }
+    /* by-nd photos must be shown whole and unaltered: no cropping. */
+    .card-photo-header img.photo-bynd {
+      object-fit: contain;
+      background: #111827;
+    }
+    /* Small attribution line required by the Creative Commons license.
+       Sits at the bottom edge of the photo; the bottom-row pills lift
+       up when a credit is present so nothing overlaps. */
+    .card-photo-credit {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      font-size: 8.5px;
+      line-height: 1.4;
+      padding: 1px 6px 2px;
+      background: rgba(17, 24, 39, 0.62);
+      color: #F9FAFB;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 3;
+    }
+    .card-photo-credit a { color: #FDE68A; text-decoration: underline; }
+    .card-photo-header.has-photo-credit .card-photo-bottom-row { bottom: 20px; }
     .card-photo-badges {
       position: absolute;
       top: 8px;
@@ -1394,6 +1419,7 @@
     const TIME_FILTERS = [{id:"All",label:"All"},{id:"4",label:"4 min or less"},{id:"10",label:"10 min"},{id:"20",label:"20 min"},{id:"30",label:"30 min"},{id:"45",label:"45 min"},{id:"60",label:"1 hr"},{id:"slow",label:"Slow Cooking"}];
     
     let RECIPE_INDEX = [];
+    let PHOTO_MAP = {};
     let state = { craving: "All", region: "All", country: "All", protein: "All", veggie: "All", diet: "All", method: "All", time: "All", search: "", page: 1, perPage: 9 };
     let showCardPhotos = true, isFilterStackOpen = true, filterStackMode = "idea3", isLoggedIn = false;
     let visibleFilterControls = { Cuisine: true, Protein: true, Veggies: false, Diet: true, Method: false, Time: false, Search: true };
@@ -1404,6 +1430,29 @@
     function getDishFallbackSvg(r) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#FEF3C7"/><circle cx="320" cy="175" r="105" fill="#FFF" stroke="#E5E7EB" stroke-width="4"/><ellipse cx="300" cy="172" rx="44" ry="26" fill="#D97706" opacity="0.88"/><circle cx="352" cy="160" r="22" fill="#059669" opacity="0.85"/><text x="320" y="318" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#78350F">${escapeHtml(r.title.slice(0,30))}</text></svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+    // Free photos: photo-map.json maps recipe id -> { image_url, title,
+    // license, creator, source_url }. Loaded alongside recipes.json;
+    // when it is missing or has no entry for a recipe, the SVG
+    // placeholder above is used instead — the grid never breaks.
+    function photoForRecipe(r) {
+      const p = PHOTO_MAP && PHOTO_MAP[r.id];
+      return (p && p.image_url) ? p : null;
+    }
+    function photoLicenseLabel(lic) {
+      const labels = { 'by': 'CC BY', 'by-sa': 'CC BY-SA', 'by-nd': 'CC BY-ND' };
+      return labels[lic] || ('CC ' + String(lic || '').toUpperCase());
+    }
+    function photoCreditHtml(p) {
+      return `<a href="${escapeHtml(p.source_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Photo: ${escapeHtml(p.creator)} (${photoLicenseLabel(p.license)})</a>`;
+    }
+    function cardPhotoHtml(r) {
+      const p = photoForRecipe(r);
+      if (!p) return `<img src="${getDishFallbackSvg(r)}" alt="${escapeHtml(r.title)}"/>`;
+      const bynd = p.license === 'by-nd' ? ' class="photo-bynd"' : '';
+      const fallback = getDishFallbackSvg(r);
+      return `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title || r.title)}"${bynd} loading="lazy" data-fallback="${fallback}" onerror="this.onerror=null;this.src=this.dataset.fallback;"/>` +
+        `<div class="card-photo-credit">${photoCreditHtml(p)}</div>`;
     }
     function renderCravingRow() { document.getElementById("craving-strip").innerHTML = CRAVING_OPTIONS.map(c => `<button type="button" class="craving-btn ${state.craving === c.id ? "active" : ""}" onclick="state.craving='${c.id}';renderAll();">${escapeHtml(c.label)}</button>`).join(""); }
     function renderFilterStack() {
@@ -1437,8 +1486,8 @@
 
       document.getElementById("recipe-grid").innerHTML = paginatedList.map(r => `
         <article class="recipe-card-item" onclick="openRecipeDetail('${r.id}')">
-          <div class="card-photo-header">
-            <img src="${getDishFallbackSvg(r)}" alt="${escapeHtml(r.title)}"/>
+          <div class="card-photo-header${photoForRecipe(r) ? ' has-photo-credit' : ''}">
+            ${cardPhotoHtml(r)}
             <div class="card-photo-badges">
               ${favoriteRecipeIds.has(r.id) ? `<span class="card-photo-pill fav-top-pill">❤️ Favorite</span>` : `<span></span>`}
               ${r.recommended ? `<span class="card-photo-pill rec-top-pill">★★★★★&nbsp;&nbsp;👑</span>` : `<span class="card-photo-pill rating-top-pill">★ ${r.rating} (${r.ratingCount})</span>`}
@@ -1509,6 +1558,26 @@
       if (!Array.isArray(r.veggies)) r.veggies = [];
       return r;
     }
+    // Load the free-photo map in the background, with the same base-path
+    // fallback logic as the recipes loader. A slow or missing map never
+    // blocks the grid: cards render with SVG placeholders first, then
+    // re-render with photos once the map lands.
+    async function loadPhotoMap() {
+      const candidates = ['js/photo-map.json', '/deploy_me/js/photo-map.json', './photo-map.json'];
+      for (const url of candidates) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) continue;
+          const data = await response.json();
+          if (data && typeof data === 'object' && Object.keys(data).length) {
+            PHOTO_MAP = data;
+            renderRecipes();
+            return;
+          }
+        } catch (e) { /* try the next location */ }
+      }
+      console.warn('Photo map not available; using SVG placeholders.');
+    }
     async function initSite() {
       // The data file lives at deploy_me/js/recipes.json in the repo; the page
       // is served from both the site root and /deploy_me/, so try each
@@ -1532,6 +1601,9 @@
       }
       RECIPE_INDEX = loaded.map(normalizeRecipe).filter(Boolean);
       renderAll();
+      // Photos load after the grid so a slow or missing photo map never
+      // delays the page; cards re-render with photos when it lands.
+      loadPhotoMap();
     }
 
     function renderAll() { renderCravingRow(); renderFilterStack(); renderRecipes(); renderBrowseCategory(); }
