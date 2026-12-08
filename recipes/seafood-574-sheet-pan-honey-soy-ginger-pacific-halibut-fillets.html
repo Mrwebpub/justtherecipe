@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -769,22 +771,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Halibut Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/42-kazakh-halibut-31.html">
-            <span class="top-protein-title">Kazakh 60-Minute Roasted Halibut with Roasted Mushrooms & Carrots</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/42-kazakh-halibut-31.html">
+              
+              <img src="https://live.staticflickr.com/2542/3931179257_6e6de2be31_b.jpg" alt="Halibut and Wild Mushrooms - Nobu - Athens" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Kazakh 60-Minute Roasted Halibut with Roasted Mushrooms & Carrots</div>
+                <div class="top-protein-rating">★ 5.0 (101)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/47604303@N00/3931179257" target="_blank" rel="noopener">Photo: seligmanwaite (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/61-argentine-halibut-50.html">
-            <span class="top-protein-title">Argentine Char-Grilled Halibut with Roasted Cucumber & Avocado</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/61-argentine-halibut-50.html">
+              
+              <img src="https://live.staticflickr.com/681/21116000015_9a1f14a766_b.jpg" alt="Halibut Ceviche" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Argentine Char-Grilled Halibut with Roasted Cucumber & Avocado</div>
+                <div class="top-protein-rating">★ 4.9 (84)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/10331107@N08/21116000015" target="_blank" rel="noopener">Photo: Christine Jump (CC BY-ND)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/9-aussie-grilled-barramundi-asparagus.html">
-            <span class="top-protein-title">Aussie Char-Grilled Barramundi & Lemon Asparagus</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/9-aussie-grilled-barramundi-asparagus.html">
+              
+              <img src="https://live.staticflickr.com/7026/6477974999_aafc7940bc_b.jpg" alt="2011-10 Jellyfish and cucumber salad" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Aussie Char-Grilled Barramundi & Lemon Asparagus</div>
+                <div class="top-protein-rating">★ 4.9 (74)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/71266843@N03/6477974999" target="_blank" rel="noopener">Photo: C John Thompson (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

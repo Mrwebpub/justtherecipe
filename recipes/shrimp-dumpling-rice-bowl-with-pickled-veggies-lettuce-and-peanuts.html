@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -772,22 +774,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Shrimp Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/58-singaporean-shrimp-47.html">
-            <span class="top-protein-title">Singaporean Slow-Cooker Shrimp with Roasted Butternut Squash & Spinach</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/58-singaporean-shrimp-47.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Stir-fried_shrimp_with_garlic_and_vinegar_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Stir-fried shrimp with garlic and vinegar - panoramio.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Singaporean Slow-Cooker Shrimp with Roasted Butternut Squash & Spinach</div>
+                <div class="top-protein-rating">★ 5.0 (63)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Stir-fried_shrimp_with_garlic_and_vinegar_-_panoramio.jpg" target="_blank" rel="noopener">Photo: Jiaqian AirplaneFan (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/5-mexican-street-shrimp-tacos.html">
-            <span class="top-protein-title">Mexican Zesty Cilantro-Lime Shrimp Tacos with Avocado Crema</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/5-mexican-street-shrimp-tacos.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Shrimp_tacos_at_Casa_Del_Sol_-_2021-08-24_-_Sarah_Stierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Shrimp tacos at Casa Del Sol - 2021-08-24 - Sarah Stierch.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Mexican Zesty Cilantro-Lime Shrimp Tacos with Avocado Crema</div>
+                <div class="top-protein-rating">★ 4.9 (193)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Shrimp_tacos_at_Casa_Del_Sol_-_2021-08-24_-_Sarah_Stierch.jpg" target="_blank" rel="noopener">Photo: Missvain (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/77-mexican-shrimp-66.html">
-            <span class="top-protein-title">Mexican 20-Minute Skillet Shrimp with Roasted Kale & Eggplant</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/77-mexican-shrimp-66.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Sauteed_Shrimp_w_Sundried_Tomatoes_%2810500414914%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Sauteed Shrimp w Sundried Tomatoes (10500414914).jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Mexican 20-Minute Skillet Shrimp with Roasted Kale & Eggplant</div>
+                <div class="top-protein-rating">★ 4.9 (46)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Sauteed_Shrimp_w_Sundried_Tomatoes_%2810500414914%29.jpg" target="_blank" rel="noopener">Photo: Michele Frazier from USA (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

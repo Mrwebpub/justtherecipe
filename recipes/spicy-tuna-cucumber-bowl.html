@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -777,22 +779,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Tuna Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/78-portuguese-tuna-67.html">
-            <span class="top-protein-title">Portuguese Sheet-Pan Tuna with Roasted Cabbage & Potatoes</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/78-portuguese-tuna-67.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Pan_Seared_Tuna_8-4-09_--_IMG_4347.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Pan Seared Tuna 8-4-09 -- IMG 4347.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Portuguese Sheet-Pan Tuna with Roasted Cabbage & Potatoes</div>
+                <div class="top-protein-rating">★ 5.0 (53)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Pan_Seared_Tuna_8-4-09_--_IMG_4347.jpg" target="_blank" rel="noopener">Photo: Steven Depolo (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/21-tongan-tuna-10.html">
-            <span class="top-protein-title">Tongan Blender Tuna with Roasted Carrots & Cabbage</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/21-tongan-tuna-10.html">
+              
+              <img src="https://live.staticflickr.com/2680/4373650620_c90196e00b_b.jpg" alt="seared tuna steak" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Tongan Blender Tuna with Roasted Carrots & Cabbage</div>
+                <div class="top-protein-rating">★ 4.9 (104)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/14843496@N02/4373650620" target="_blank" rel="noopener">Photo: mesaba (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/40-trinidadian-tuna-29.html">
-            <span class="top-protein-title">Trinidadian Wok-Seared Tuna with Roasted Avocado & Garlic</span>
-            <span class="top-protein-rating">★ 4.8</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/40-trinidadian-tuna-29.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Tuna_steak_and_avocado%2C_with_diced_tomatoes_and_corn%2C_olive_oil%2C_and_black_pepper_-_Massachusetts.jpg" alt="Tuna steak and avocado, with diced tomatoes and corn, olive oil, and black pepper - Massachusetts" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Trinidadian Wok-Seared Tuna with Roasted Avocado & Garlic</div>
+                <div class="top-protein-rating">★ 4.8 (87)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/w/index.php?curid=166078301" target="_blank" rel="noopener">Photo: Daderot (CC0)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

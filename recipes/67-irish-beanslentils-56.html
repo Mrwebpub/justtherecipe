@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -781,22 +783,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Beans & Lentils Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/86-uzbek-beanslentils-75.html">
-            <span class="top-protein-title">Uzbek 60-Minute Roasted Beans & Lentils with Roasted Celery & Tomatoes</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/86-uzbek-beanslentils-75.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Catalan_lentil_soup.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Catalan lentil soup.JPG" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Uzbek 60-Minute Roasted Beans & Lentils with Roasted Celery & Tomatoes</div>
+                <div class="top-protein-rating">★ 5.0 (109)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Catalan_lentil_soup.JPG" target="_blank" rel="noopener">Photo: Xufanc (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/2-chief-box-quinoa-chickpea-bowl.html">
-            <span class="top-protein-title">Chief's Kitchen Box: 2-Minute Microwave Herbed Quinoa, Chickpea & Spinach Power Bowl</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/2-chief-box-quinoa-chickpea-bowl.html">
+              
+              <img src="https://live.staticflickr.com/5540/10849981695_a3f3924cfd.jpg" alt="Quinoa, spinach, chickpeas and onions, with garlic and ginger for taste. #vegan" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Chief's Kitchen Box: 2-Minute Microwave Herbed Quinoa, Chickpea & Spinach Power Bowl</div>
+                <div class="top-protein-rating">★ 5.0 (89)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/78601704@N00/10849981695" target="_blank" rel="noopener">Photo: Gauravonomics (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/lentil-soup.html">
-            <span class="top-protein-title">Lentil Soup</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/lentil-soup.html">
+              
+              <img src="https://live.staticflickr.com/3444/3210281474_f3950cb1c0_b.jpg" alt="Red Lentil Soup - Creamy" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Lentil Soup</div>
+                <div class="top-protein-rating">★ 5.0 (1)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/8286199@N08/3210281474" target="_blank" rel="noopener">Photo: bobjudge (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

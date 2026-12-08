@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -742,22 +744,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Pork Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/70-nepali-pork-59.html">
-            <span class="top-protein-title">Nepali Instant Pot Pork with Roasted Zucchini & Asparagus</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/70-nepali-pork-59.html">
+              
+              <img src="https://live.staticflickr.com/7376/28197982366_80c891f99d_b.jpg" alt="Dinner from the grill tonight: spicy grilled pork chops with grilled zucchini, peppers, and asparagus. #Protein #paleo #instayum #foodphotography #healthy #Note3 #homemade #homecooking #SundayNightCooking #foodporn #pork #veggies #grilling #summergrilli" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Nepali Instant Pot Pork with Roasted Zucchini & Asparagus</div>
+                <div class="top-protein-rating">★ 5.0 (147)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/94643613@N00/28197982366" target="_blank" rel="noopener">Photo: BruceMatsunaga (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/13-chinese-pork-2.html">
-            <span class="top-protein-title">Chinese Crispy Air-Fryer Pork with Roasted Tomatoes & Zucchini</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/13-chinese-pork-2.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Crispy_roasted_pork_belly_-_San_Francisco%2C_CA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Crispy roasted pork belly - San Francisco, CA.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Chinese Crispy Air-Fryer Pork with Roasted Tomatoes & Zucchini</div>
+                <div class="top-protein-rating">★ 4.9 (48)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Crispy_roasted_pork_belly_-_San_Francisco%2C_CA.jpg" target="_blank" rel="noopener">Photo: Daderot (CC0)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/32-samoan-pork-21.html">
-            <span class="top-protein-title">Samoan Blender Pork with Roasted Butternut Squash & Spinach</span>
-            <span class="top-protein-rating">★ 4.8</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/32-samoan-pork-21.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Pork_chop_at_home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Pork chop at home.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Samoan Blender Pork with Roasted Butternut Squash & Spinach</div>
+                <div class="top-protein-rating">★ 4.8 (181)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Pork_chop_at_home.jpg" target="_blank" rel="noopener">Photo: Peachyeung316 (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

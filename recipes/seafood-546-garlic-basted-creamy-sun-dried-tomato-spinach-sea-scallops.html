@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -765,22 +767,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Scallops Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/82-jordanian-scallops-71.html">
-            <span class="top-protein-title">Jordanian One-Pot Dutch Oven Scallops with Roasted Eggplant & Cucumber</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/82-jordanian-scallops-71.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Pan_Seared_Scallops_from_the_Elora_Mill_Hotel_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="File:Pan Seared Scallops from the Elora Mill Hotel Restaurant.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Jordanian One-Pot Dutch Oven Scallops with Roasted Eggplant & Cucumber</div>
+                <div class="top-protein-rating">★ 5.0 (81)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Pan_Seared_Scallops_from_the_Elora_Mill_Hotel_Restaurant.jpg" target="_blank" rel="noopener">Photo: Gogerr (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/25-filipino-scallops-14.html">
-            <span class="top-protein-title">Filipino Slow-Cooker Scallops with Roasted Kale & Eggplant</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/25-filipino-scallops-14.html">
+              
+              <img src="https://live.staticflickr.com/3400/3646085371_a2920d0703_b.jpg" alt="Scallops entree - Guillaume at Bennelong" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Filipino Slow-Cooker Scallops with Roasted Kale & Eggplant</div>
+                <div class="top-protein-rating">★ 4.9 (132)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/10559879@N00/3646085371" target="_blank" rel="noopener">Photo: avlxyz (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/44-cajuncreole-scallops-33.html">
-            <span class="top-protein-title">Cajun & Creole 20-Minute Skillet Scallops with Roasted Zucchini & Asparagus</span>
-            <span class="top-protein-rating">★ 4.8</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/44-cajuncreole-scallops-33.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Seared_Scallops_%2814620330273%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Seared Scallops (14620330273).jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Cajun & Creole 20-Minute Skillet Scallops with Roasted Zucchini & Asparagus</div>
+                <div class="top-protein-rating">★ 4.8 (115)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Seared_Scallops_%2814620330273%29.jpg" target="_blank" rel="noopener">Photo: Ralph Daily (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

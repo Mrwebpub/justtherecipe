@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -785,22 +787,58 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Bison Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/74-ghanaian-bison-63.html">
-            <span class="top-protein-title">Ghanaian 10-Minute Bison with Roasted Cauliflower & Green Beans</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/74-ghanaian-bison-63.html">
+              
+              <img src="https://live.staticflickr.com/3009/2314623810_83fc963243.jpg" alt="Coffee-Marinated Bison Short Ribs" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Ghanaian 10-Minute Bison with Roasted Cauliflower & Green Beans</div>
+                <div class="top-protein-rating">★ 5.0 (175)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/22198928@N00/2314623810" target="_blank" rel="noopener">Photo: thebittenword.com (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/17-peruvian-bison-6.html">
-            <span class="top-protein-title">Peruvian Char-Grilled Bison with Roasted Bell Peppers & Cauliflower</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/17-peruvian-bison-6.html">
+              
+              <img src="https://live.staticflickr.com/2132/5737812007_2d35fde8d1_b.jpg" alt="Low carb skillet dinner" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Peruvian Char-Grilled Bison with Roasted Bell Peppers & Cauliflower</div>
+                <div class="top-protein-rating">★ 4.9 (76)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/73451168@N00/5737812007" target="_blank" rel="noopener">Photo: J Wynia (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/55-texmex-bison-44.html">
-            <span class="top-protein-title">Tex-Mex 20-Minute Skillet Bison with Roasted Peas & Celery</span>
-            <span class="top-protein-rating">★ 4.7</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/55-texmex-bison-44.html">
+              
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22360%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23FEF3C7%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22175%22%20r%3D%22105%22%20fill%3D%22%23FFF%22%20stroke%3D%22%23E5E7EB%22%20stroke-width%3D%224%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22172%22%20rx%3D%2244%22%20ry%3D%2226%22%20fill%3D%22%23D97706%22%20opacity%3D%220.88%22%2F%3E%3Ccircle%20cx%3D%22352%22%20cy%3D%22160%22%20r%3D%2222%22%20fill%3D%22%23059669%22%20opacity%3D%220.85%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22318%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%2378350F%22%3ETex-Mex%2020-Minute%20Skillet%20Biso%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Tex-Mex 20-Minute Skillet Bison with Roasted Peas & Celery" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Tex-Mex 20-Minute Skillet Bison with Roasted Peas & Celery</div>
+                <div class="top-protein-rating">★ 4.7 (42)</div>
+              </div>
+            </a>
+            
+          </article>
           
         </div>
       </div>

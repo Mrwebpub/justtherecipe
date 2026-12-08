@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -785,22 +787,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Duck Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/54-newzealand-duck-43.html">
-            <span class="top-protein-title">New Zealand Blender Duck with Roasted Corn & Jalapeños</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/54-newzealand-duck-43.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Roast_duck_fs.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Roast duck fs.JPG" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">New Zealand Blender Duck with Roasted Corn & Jalapeños</div>
+                <div class="top-protein-rating">★ 5.0 (35)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Roast_duck_fs.JPG" target="_blank" rel="noopener">Photo: Chensiyuan (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/16-jordanian-duck-5.html">
-            <span class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Jordanian Duck & Mushrooms Bowl</span>
-            <span class="top-protein-rating">★ 4.8</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/16-jordanian-duck-5.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Nanjing_roast_duck_after_adding_sauce_%2820240614083242%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Nanjing roast duck after adding sauce (20240614083242).jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Jordanian Duck & Mushrooms Bowl</div>
+                <div class="top-protein-rating">★ 4.8 (69)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Nanjing_roast_duck_after_adding_sauce_%2820240614083242%29.jpg" target="_blank" rel="noopener">Photo: N509FZ (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/35-japanese-duck-24.html">
-            <span class="top-protein-title">Japanese Crispy Air-Fryer Duck with Roasted Cucumber & Avocado</span>
-            <span class="top-protein-rating">★ 4.7</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/35-japanese-duck-24.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Crisp-skinned_Roast_Duck_-_Little_Beijing_AUD45.80_2-dish_set_%284714469976%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="File:Crisp-skinned Roast Duck - Little Beijing AUD45.80 2-dish set (4714469976).jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Japanese Crispy Air-Fryer Duck with Roasted Cucumber & Avocado</div>
+                <div class="top-protein-rating">★ 4.7 (52)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Crisp-skinned_Roast_Duck_-_Little_Beijing_AUD45.80_2-dish_set_%284714469976%29.jpg" target="_blank" rel="noopener">Photo: Alpha from Melbourne, Australia (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

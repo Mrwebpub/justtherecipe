@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -785,22 +787,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Bison Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/74-ghanaian-bison-63.html">
-            <span class="top-protein-title">Ghanaian 10-Minute Bison with Roasted Cauliflower & Green Beans</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/74-ghanaian-bison-63.html">
+              
+              <img src="https://live.staticflickr.com/3009/2314623810_83fc963243.jpg" alt="Coffee-Marinated Bison Short Ribs" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Ghanaian 10-Minute Bison with Roasted Cauliflower & Green Beans</div>
+                <div class="top-protein-rating">★ 5.0 (175)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/22198928@N00/2314623810" target="_blank" rel="noopener">Photo: thebittenword.com (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/17-peruvian-bison-6.html">
-            <span class="top-protein-title">Peruvian Char-Grilled Bison with Roasted Bell Peppers & Cauliflower</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/17-peruvian-bison-6.html">
+              
+              <img src="https://live.staticflickr.com/2132/5737812007_2d35fde8d1_b.jpg" alt="Low carb skillet dinner" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Peruvian Char-Grilled Bison with Roasted Bell Peppers & Cauliflower</div>
+                <div class="top-protein-rating">★ 4.9 (76)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/73451168@N00/5737812007" target="_blank" rel="noopener">Photo: J Wynia (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/36-vietnamese-bison-25.html">
-            <span class="top-protein-title">Vietnamese Slow-Cooker Bison with Roasted Artichokes & Sweet Potato</span>
-            <span class="top-protein-rating">★ 4.8</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/36-vietnamese-bison-25.html">
+              
+              <img src="https://live.staticflickr.com/3644/3464841961_d30d45da33_b.jpg" alt="roasted potatoes" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Vietnamese Slow-Cooker Bison with Roasted Artichokes & Sweet Potato</div>
+                <div class="top-protein-rating">★ 4.8 (59)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/21001756@N06/3464841961" target="_blank" rel="noopener">Photo: Stacy Spensley (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

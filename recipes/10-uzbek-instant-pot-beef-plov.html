@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -775,22 +777,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Beef Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/50-colombian-beef-39.html">
-            <span class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Colombian Beef & Brussels Sprouts Bowl</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/50-colombian-beef-39.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/New_York_steak_in_bourbon_sauce%2C_with_Brussels_sprouts_and_roasted_potatoes_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="New York steak in bourbon sauce, with Brussels sprouts and roasted potatoes - Massachusetts.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Chief's Kitchen Box: 3-Minute Microwave Colombian Beef & Brussels Sprouts Bowl</div>
+                <div class="top-protein-rating">★ 5.0 (157)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:New_York_steak_in_bourbon_sauce%2C_with_Brussels_sprouts_and_roasted_potatoes_-_Massachusetts.jpg" target="_blank" rel="noopener">Photo: Daderot (CC0)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/69-malaysian-beef-58.html">
-            <span class="top-protein-title">Malaysian Slow-Cooker Beef with Roasted Bell Peppers & Cauliflower</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/69-malaysian-beef-58.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Beef_stew_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="Beef stew 2.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Malaysian Slow-Cooker Beef with Roasted Bell Peppers & Cauliflower</div>
+                <div class="top-protein-rating">★ 4.9 (140)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Beef_stew_2.jpg" target="_blank" rel="noopener">Photo: 3steph14 (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/3-korean-beef-broccoli-skillet.html">
-            <span class="top-protein-title">Korean 15-Minute Sweet & Savory Ground Beef & Broccoli Bowl</span>
-            <span class="top-protein-rating">★ 4.8</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/3-korean-beef-broccoli-skillet.html">
+              
+              <img src="https://live.staticflickr.com/8507/8496987940_986295b1a3_b.jpg" alt="Beef & Broccoli" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Korean 15-Minute Sweet & Savory Ground Beef & Broccoli Bowl</div>
+                <div class="top-protein-rating">★ 4.8 (164)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/24532534@N02/8496987940" target="_blank" rel="noopener">Photo: moonlightbulb (CC BY)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>

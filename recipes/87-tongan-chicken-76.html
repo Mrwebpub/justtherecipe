@@ -205,21 +205,23 @@
       font-size: 13.5px;
     }
     .top-protein-section { margin-top: 24px; }
-    .top-protein-list { display: flex; flex-direction: column; }
-    .top-protein-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 14px;
+    .top-protein-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .top-protein-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
     }
-    .top-protein-item:last-child { border-bottom: none; }
-    .top-protein-title { font-weight: 600; }
-    .top-protein-rating { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
+    .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .top-protein-card-body { padding: 10px 12px 12px; }
+    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
+    .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
+    .top-protein-credit a { color: var(--muted); }
+    @media (max-width: 768px) {
+      .top-protein-grid { grid-template-columns: 1fr; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -785,22 +787,64 @@
       
       <div class="top-protein-section">
         <h2 class="sec-heading">Top Rated Chicken Recipes</h2>
-        <div class="top-protein-list">
+        <div class="top-protein-grid">
           
-          <a class="top-protein-item" href="/recipes/30-ethiopian-chicken-19.html">
-            <span class="top-protein-title">Ethiopian 10-Minute Chicken with Roasted Eggplant & Cucumber</span>
-            <span class="top-protein-rating">★ 5.0</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/30-ethiopian-chicken-19.html">
+              
+              <img src="https://live.staticflickr.com/3067/3060369629_f24c6319ed_b.jpg" alt="Pilic Char-grilled Spatchcock - Ottoman Cuisine AUD31" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Ethiopian 10-Minute Chicken with Roasted Eggplant & Cucumber</div>
+                <div class="top-protein-rating">★ 5.0 (167)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://www.flickr.com/photos/10559879@N00/3060369629" target="_blank" rel="noopener">Photo: avlxyz (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/2-tuscan-chicken-spinach-pasta.html">
-            <span class="top-protein-title">Italian One-Pan Creamy Tuscan Garlic Chicken & Spinach Penne</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/2-tuscan-chicken-spinach-pasta.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Crispy_Chicken_%26_Creamy_Greens_Penne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="File:Crispy Chicken & Creamy Greens Penne.jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Italian One-Pan Creamy Tuscan Garlic Chicken & Spinach Penne</div>
+                <div class="top-protein-rating">★ 4.9 (215)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Crispy_Chicken_%26_Creamy_Greens_Penne.jpg" target="_blank" rel="noopener">Photo: Sannidhishetty (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
-          <a class="top-protein-item" href="/recipes/6-greek-lemon-herb-chicken-sheetpan.html">
-            <span class="top-protein-title">Greek Sheet-Pan Lemon Oregano Chicken, Zucchini & Bell Peppers</span>
-            <span class="top-protein-rating">★ 4.9</span>
-          </a>
+          <article class="top-protein-card">
+            <a href="/recipes/6-greek-lemon-herb-chicken-sheetpan.html">
+              
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Lemon_%26_Garlic_Roasted_Chicken_%288733072162%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original" alt="File:Lemon & Garlic Roasted Chicken (8733072162).jpg" loading="lazy">
+              
+              <div class="top-protein-card-body">
+                <div class="top-protein-title">Greek Sheet-Pan Lemon Oregano Chicken, Zucchini & Bell Peppers</div>
+                <div class="top-protein-rating">★ 4.9 (178)</div>
+              </div>
+            </a>
+            
+            <div class="top-protein-credit">
+              
+              <a href="https://commons.wikimedia.org/wiki/File:Lemon_%26_Garlic_Roasted_Chicken_%288733072162%29.jpg" target="_blank" rel="noopener">Photo: Cajsa Lilliehook from Portland (CC BY-SA)</a>
+              
+            </div>
+            
+          </article>
           
         </div>
       </div>
