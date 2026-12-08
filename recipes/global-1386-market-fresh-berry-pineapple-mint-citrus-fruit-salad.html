@@ -202,76 +202,425 @@
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
     }
-    .site-header {
-      background: var(--surface);
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       margin: -40px -20px 28px;
-      padding: 14px 20px;
+      padding: 12px 20px;
+      overflow: hidden;
     }
-    .site-header-inner {
+    .header-inner {
       max-width: 800px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+    .brand-link {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+    }
+    .brand-title {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .brand-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      flex: 0 0 auto;
+    }
+    .hdr-nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .hdr-nav-pill:hover { background: #F3F4F6; }
+    .hdr-nav-pill.active-nav { background: transparent; color: var(--accent); border: none; }
+    .hdr-nav-pill.active-nav:hover { background: #F3F4F6; }
+    footer {
+      margin: 40px -20px -40px;
+      padding: 16px 20px 40px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      max-width: 800px;
+      margin: 0 auto 8px;
+    }
+    .footer-links a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .footer-links a:hover { text-decoration: underline; color: var(--accent); }
+    .footer-note { display: block; max-width: 800px; margin: 0 auto; }
+    /* ---- v4: old-design body sections ---- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
-    .site-brand {
-      font-family: Georgia, serif;
-      font-size: 20px;
+    .top-bar .back-btn { margin-bottom: 0; }
+    .top-actions { display: flex; gap: 8px; }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .action-btn:hover { border-color: var(--ink); background: #F9FAFB; }
+    .method-pill { background: #F3F4F6; border-color: #9CA3AF; color: #374151; }
+    .fav-pill {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+      color: #9A3412;
+      cursor: pointer;
+    }
+    .fav-pill.is-fav { background: #FFEDD5; border-color: #F97316; }
+    .chip-row, .diet-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 10px;
+    }
+    .ing-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #ECFDF5;
+      color: #065F46;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .diet-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .serving-select {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFF;
+      border-radius: 999px;
+      padding: 0 8px;
+      height: 27px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sec-actions { display: flex; gap: 8px; margin-left: auto; }
+    .sec-head-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sec-head-row .sec-heading { margin-bottom: 0; }
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--ink); }
+    .mini-btn.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .no-steps { color: var(--muted); font-size: 14.5px; font-style: italic; }
+    body.cook-mode .step-checklist li { font-size: 18px; line-height: 1.7; }
+    .step-checklist li.step-done { opacity: 0.45; text-decoration: line-through; }
+    body.cook-mode .step-checklist li { cursor: pointer; }
+    .order-section { margin-top: 24px; }
+    .instacart-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--instacart);
+      color: #FFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .instacart-btn:hover { background: #00543A; }
+    .or-shop {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+    .shop-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .shop-btn {
+      flex: 1 1 auto;
+      text-align: center;
+      color: #FFF;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--accent);
       text-decoration: none;
       white-space: nowrap;
     }
-    .site-nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
-    .site-nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
-    .site-nav a:hover { color: var(--accent); }
-    .site-footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      margin: 40px -20px -40px;
-      padding: 24px 20px;
+    .shop-btn.safeway { background: var(--safeway); }
+    .shop-btn.walmart { background: var(--walmart); }
+    .shop-btn.amazon { background: var(--amazon); }
+    .view-at-row {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .site-footer-inner { max-width: 800px; margin: 0 auto; }
-    .site-footer-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    .site-footer-nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 600; }
-    .site-footer-nav a:hover { color: var(--accent); }
-    .site-footer-note { color: var(--muted); font-size: 12.5px; margin: 16px 0 0; }
+    .view-at-row a {
+      display: inline-block;
+      color: #FFF;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .view-at-row a.amazon { background: var(--amazon); }
+    .view-at-row a.bestbuy { background: #003DA5; }
+    .view-at-row a.target { background: #CC0000; }
+    .view-at-row a.walmart { background: var(--walmart); }
+    .notes-card {
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 20px;
+    }
+    .notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .notes-title { font-size: 13px; font-weight: 800; color: #92400E; letter-spacing: 0.03em; }
+    .notes-card textarea {
+      width: 100%;
+      min-height: 64px;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      resize: vertical;
+      background: #FFF;
+    }
+    .notes-status { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+    .reviews-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .reviews-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .reviews-title { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; }
+    .reviews-avg { font-size: 13.5px; font-weight: 700; }
+    .stars-outer { position: relative; display: inline-block; color: #D1D5DB; line-height: 1; }
+    .stars-inner {
+      position: absolute;
+      left: 0;
+      top: 0;
+      overflow: hidden;
+      color: #F59E0B;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .review-form textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      resize: vertical;
+      background: #FFF;
+    }
+    .star-picker { display: flex; gap: 2px; margin-bottom: 8px; }
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: #D1D5DB;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .star-btn.picked { color: #F59E0B; }
+    .review-post-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .review-status { font-size: 12.5px; color: var(--muted); }
+    .post-btn {
+      background: var(--ink);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .review-login-note { font-size: 13.5px; color: var(--muted); }
+    .review-login-note a { color: var(--accent); font-weight: 700; }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFF;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .review-meta { font-size: 13px; margin-bottom: 4px; }
+    .review-date { color: var(--muted); font-size: 12.5px; }
+    .review-body { font-size: 14px; margin: 0; }
+    .review-delete {
+      background: none;
+      border: none;
+      color: #B91C1C;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 0 0 6px;
+    }
+    .no-reviews { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+    @media print {
+      header, .top-bar, footer, .notes-card, .reviews-card, .order-section { display: none !important; }
+      body { padding: 0; }
+    }
     @media (max-width: 768px) {
       .two-col-core { grid-template-columns: 1fr; }
       .scaling-units-row { grid-template-columns: 1fr; }
+      .header-inner { flex-wrap: wrap; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="/" class="site-brand">JustTheRecipe</a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/fridge.html">Fridge Matcher</a>
-        <a href="/kitchen.html">My Kitchen</a>
-        <a href="/submit.html">Submit Recipe</a>
-        <a href="/account.html">Account</a>
-      </nav>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="brand-link">
+        <span class="brand-title">JustTheRecipe</span>
+        <span class="brand-slogan">No life stories. No pop-ups. Free forever.</span>
+      </a>
+      <div class="header-actions">
+        <a href="/" class="hdr-nav-pill active-nav" id="nav-discover" style="text-decoration:none">🍽️ Discover</a>
+        <a href="/fridge.html" class="hdr-nav-pill" id="nav-fridge" style="text-decoration:none">🧊 Fridge Matcher</a>
+        <a href="/kitchen.html" class="hdr-nav-pill" id="nav-kitchen" style="text-decoration:none">🍳 My Kitchen</a>
+        <a href="/submit.html" class="hdr-nav-pill" id="nav-submit" style="text-decoration:none">➕ Submit Recipe</a>
+        <a href="/account.html" class="hdr-nav-pill" id="profile-btn" style="text-decoration:none">👤 Log in</a>
+      </div>
     </div>
   </header>
   <div class="container">
-    <a href="/" class="back-btn">&larr; Back to Recipes</a>
+    <div class="top-bar">
+      <a href="/" class="back-btn">&larr; Back to Recipes</a>
+      <div class="top-actions">
+        <button type="button" class="action-btn" id="copy-link-btn">🔗 Copy Link</button>
+        <button type="button" class="action-btn" id="print-btn">🖨️ Print</button>
+      </div>
+    </div>
     <article class="detail-card">
       <div class="recipe-info-row">
         <div class="top-left-group">
-          <span class="detail-meta-pill cuisine-pill">North American Recipes</span>
-          <span class="detail-meta-pill country-pill">None</span>
+          <span class="detail-meta-pill cuisine-pill">🌐 North American Recipes</span>
+          
+          <button type="button" class="detail-meta-pill fav-pill" id="fav-pill">🤍 Favorite</button>
         </div>
         <div class="info-col-rec">
+          
+            <span class="detail-meta-pill method-pill">Skillet / One-Pan</span>
           
         </div>
       </div>
       <div class="recipe-title-block">
         <h1>Market Fresh Berry, Pineapple & Mint Citrus Fruit Salad</h1>
       </div>
+      
+      
+      <div class="diet-row">
+        <span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🥬 Vegetarian</span><span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🌱 Vegan</span><span class="diet-pill" style="background: #FEF3C7; color: #92400E;">🥛 Dairy-Free</span><span class="diet-pill" style="background: #F1F5F9; color: #475569;">🚫 Egg-Free</span>
+      </div>
+      
       <div class="scaling-units-row">
         <div class="scaling-col-left">
           <span class="time-chip">Prep: 3 min</span>
@@ -280,83 +629,132 @@
         </div>
         <div class="scaling-col-right">
           <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Servings:</span>
-          <span class="serving-pill-match" style="border: 1px solid var(--ink); background: var(--ink); color: #FFF; border-radius: 999px; padding: 0 11px; height: 27px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center;">4</span>
-          <span class="card-cost-chip" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $1.37/serving</span>
+          <select class="serving-select" id="serving-scale" data-base-servings="4" data-cost-per-serving="1.37" aria-label="Scale servings">
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+          </select>
+          <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">4</span>)</span>
+          <span class="card-cost-chip" id="cost-pill" style="background: var(--diet-soft); color: var(--diet); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;">Est. $1.37/serving ($5.48/recipe)</span>
         </div>
       </div>
       <div class="two-col-core">
         <section>
-          <h2 class="sec-heading">Ingredients</h2>
-          <ul class="ing-checklist">
+          <div class="sec-head-row">
+            <h2 class="sec-heading">Ingredients</h2>
+            <div class="sec-actions">
+              <button type="button" class="mini-btn" id="copy-list-btn">📋 Copy List</button>
+              <button type="button" class="mini-btn" id="cook-mode-btn">☀️ Cook Mode</button>
+            </div>
+          </div>
+          <ul class="ing-checklist" id="ingredient-list">
             
-              <li>2 cups fresh strawberries & blueberries</li>
+              <li data-qty="2" data-unit="cups fresh strawberries &amp; blueberries">2 cups fresh strawberries & blueberries</li>
             
-              <li>1.5 cups fresh pineapple chunks</li>
+              <li data-qty="1.5" data-unit="cups fresh pineapple chunks">1.5 cups fresh pineapple chunks</li>
             
-              <li>1 orange, zested and juiced</li>
+              <li data-qty="1" data-unit="orange, zested and juiced">1 orange, zested and juiced</li>
             
-              <li>1 tbsp pure honey</li>
+              <li data-qty="1" data-unit="tbsp pure honey">1 tbsp pure honey</li>
             
-              <li>2 tbsp fresh mint, finely ribboned</li>
+              <li data-qty="2" data-unit="tbsp fresh mint, finely ribboned">2 tbsp fresh mint, finely ribboned</li>
             
-              <li> Kosher salt & freshly cracked black pepper</li>
+              <li data-qty="" data-unit="Kosher salt &amp; freshly cracked black pepper">Kosher salt & freshly cracked black pepper</li>
             
           </ul>
+          <div class="order-section">
+            <h2 class="sec-heading">Order Ingredients</h2>
+            <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
+            <div class="or-shop">-- or shop --</div>
+            <div class="shop-row">
+              <a class="shop-btn safeway" href="https://www.safeway.com/shop/search-results.html?q=Market%20Fresh%20Berry%2C%20Pineapple%20%26%20Mint%20Citrus%20Fruit%20Salad&amp;tab=products" target="_blank" rel="noopener">Safeway.com &rarr;</a>
+              <a class="shop-btn walmart" href="https://www.walmart.com/search?q=Market%20Fresh%20Berry%2C%20Pineapple%20%26%20Mint%20Citrus%20Fruit%20Salad" target="_blank" rel="noopener">Walmart.com &rarr;</a>
+              <a class="shop-btn amazon" href="https://www.amazon.com/s?k=Market%20Fresh%20Berry%2C%20Pineapple%20%26%20Mint%20Citrus%20Fruit%20Salad" target="_blank" rel="noopener">Amazon.com &rarr;</a>
+            </div>
+          </div>
+          
           <div class="equip-section">
             <h3 class="sec-heading">Equipment Used</h3>
             <div class="equip-grid-2col">
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=name=12-Inch+Cast+Iron+Skillet&query=Lodge+12+Inch+Cast+Iron+Skillet&keywords=%5B%27skillet%27%2C+%27sear%27%2C+%27saut%C3%A9%27%5D" target="_blank">{'name': '12-Inch Cast Iron Skillet', 'query': 'Lodge 12 Inch Cast Iron Skillet', 'keywords': ['skillet', 'sear', 'sauté']}</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Lodge%2012%20Inch%20Cast%20Iron%20Skillet" target="_blank" rel="noopener">12-Inch Cast Iron Skillet</a></div>
               
             </div>
+            <div class="view-at-row">View at
+              <a class="amazon" href="https://www.amazon.com/s?k=Lodge%2012%20Inch%20Cast%20Iron%20Skillet" target="_blank" rel="noopener">Amazon</a>
+              <a class="bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=Lodge%2012%20Inch%20Cast%20Iron%20Skillet" target="_blank" rel="noopener">Best Buy</a>
+              <a class="target" href="https://www.target.com/s?searchTerm=Lodge%2012%20Inch%20Cast%20Iron%20Skillet" target="_blank" rel="noopener">Target</a>
+              <a class="walmart" href="https://www.walmart.com/search?q=Lodge%2012%20Inch%20Cast%20Iron%20Skillet" target="_blank" rel="noopener">Walmart</a>
+            </div>
           </div>
+          
         </section>
         <section>
           <h2 class="sec-heading">Instructions</h2>
-          <ol class="step-checklist">
+          
+          <ol class="step-checklist" id="step-list">
             
               <li><strong>Prep &amp; season:</strong> Prepare ingredients and season evenly with kosher salt and freshly cracked black pepper.</li>
             
               <li><strong>Cook &amp; finish:</strong> Toss fresh berries and sweet pineapple with orange juice, honey, and fresh mint leaves.</li>
             
           </ol>
+          
+          <div class="notes-card">
+            <div class="notes-head">
+              <span class="notes-title">📝 MY COOKING NOTES <span id="notes-sync-label">(LOG IN TO SYNC)</span></span>
+              <button type="button" class="mini-btn" id="save-note-btn">Save Note</button>
+            </div>
+            <textarea id="note-text" placeholder="Add personal tweaks (e.g., extra garlic, 2 mins less bake time)..." aria-label="My cooking notes"></textarea>
+            <div class="notes-status" id="notes-status"></div>
+          </div>
+          <div class="reviews-card" id="reviews-card">
+            <div class="reviews-head">
+              <span class="reviews-title">★ RATE &amp; REVIEW</span>
+              <span class="reviews-avg" id="reviews-avg"></span>
+            </div>
+            <div class="review-form" id="review-form" style="display:none;">
+              <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Your star rating">
+                <button type="button" class="star-btn" data-stars="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-stars="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-stars="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-stars="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-stars="5" aria-label="5 stars">★</button>
+              </div>
+              <textarea id="review-input" placeholder="Share a quick 2-line cooking tip or review..." aria-label="Your review"></textarea>
+              <div class="review-post-row">
+                <span class="review-status" id="review-status"></span>
+                <button type="button" class="post-btn" id="review-post-btn">Post</button>
+              </div>
+            </div>
+            <p class="review-login-note" id="review-login-note" style="display:none;"><a href="/account.html">Log in</a> to leave a rating &amp; review.</p>
+            <div class="review-list" id="review-list"></div>
+          </div>
         </section>
       </div>
-      <div class="nutrition-box">
-        <div class="nutrition-header">
-          <strong style="font-size: 16px;">Nutrition Facts</strong>
-          <span style="font-size: 12px; color: var(--muted);">Per serving</span>
-        </div>
-        <div class="nutrition-cal-row">
-          <span>Calories</span>
-          <span>None</span>
-        </div>
-        <div class="nutrition-grid">
-          <div class="nut-row"><span>Total Fat</span><span></span></div>
-          <div class="nut-row"><span>Carbs</span><span></span></div>
-          <div class="nut-row"><span>Fiber</span><span></span></div>
-          <div class="nut-row"><span>Protein</span><span></span></div>
-          <div class="nut-row"><span>Sodium</span><span></span></div>
-        </div>
-      </div>
+      
     </article>
   </div>
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <nav class="site-footer-nav" aria-label="Footer">
-        <a href="/">Recipes Directory</a>
-        <a href="/fridge.html">Fridge Matcher</a>
-        <a href="/kitchen.html">My Kitchen</a>
-        <a href="/grocery.html">Grocery &amp; Pantry</a>
-        <a href="/creators.html">Top Cooks</a>
-        <a href="/heart-healthy.html">Heart Healthy Hub</a>
-        <a href="/quick.html">20-Minute Dinners</a>
-        <a href="/submit.html">Submit a Recipe</a>
-        <a href="/account.html">Account</a>
-        <a href="/about.html">About</a>
-      </nav>
-      <p class="site-footer-note">JustTheRecipe — No-BS Recipes</p>
+  <footer>
+    <div class="footer-links">
+      <a href="/">Recipes Directory</a>
+      <a href="/fridge.html">Fridge Matcher</a>
+      <a href="/kitchen.html">My Kitchen &amp; Meal Planner</a>
+      <a href="/grocery.html">Grocery Price Compare &amp; Pantry</a>
+      <a href="/creators.html">Top Cooks &amp; Creators</a>
+      <a href="/heart-healthy.html">Heart Healthy Hub</a>
+      <a href="/quick.html">20-Minute Dinners Hub</a>
+      <a href="/submit.html">Submit a Recipe</a>
+      <a href="/account.html">Account &amp; Data Backup</a>
+      <a href="/about.html">About &amp; Editorial Standards</a>
+      <a href="/about.html#disclosure">Affiliate Disclosure &amp; Privacy</a>
+      <a href="/deploy_me/js/recipes.json" download>Export recipes.json</a>
     </div>
+    <span class="footer-note">Reader-supported: We earn a small commission on equipment and grocery links at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</span>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-config.js"></script>
+  <script>window.JTR_RECIPE = {"id": "global-1386-market-fresh-berry-pineapple-mint-citrus-fruit-salad", "rating": null, "ratingCount": null, "slug": "global-1386-market-fresh-berry-pineapple-mint-citrus-fruit-salad", "title": "Market Fresh Berry, Pineapple \u0026 Mint Citrus Fruit Salad"};</script>
+  <script src="/js/recipe-detail.js"></script>
 </body>
 </html>
