@@ -1319,7 +1319,7 @@
   </header>
   <main>
     <div id="main-directory-view">
-      <section class="craving-section"><h1 class="craving-heading">What are you craving?</h1><div class="craving-strip" id="craving-strip"></div></section>
+      <section class="craving-section"><h1 class="craving-heading">What are you craving?</h1><div class="craving-strip expanded-grid" id="craving-strip"></div></section>
       <div class="filter-by-toggle-row">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button type="button" class="filter-by-btn" id="filter-by-btn" onclick="toggleFilterStack()">
@@ -1330,7 +1330,7 @@
         <span id="filter-helper-hint" style="font-size:12px;color:var(--muted);">Check categories to display</span>
       </div>
       <div id="filter-mode-aux-bar"></div>
-      <section class="filter-stack" id="filter-stack">
+      <section class="filter-stack hidden" id="filter-stack">
         <div class="filter-row" id="row-wrap-Cuisine"><span class="filter-label">Cuisine:</span><div class="filter-pills-wrap" id="region-pills"></div></div>
         <div class="filter-row sub-row" id="country-sub-row" style="display:none;"><div class="filter-pills-wrap" id="country-pills"></div></div>
         <div class="filter-row" id="row-wrap-Protein"><span class="filter-label">Protein:</span><div class="filter-pills-wrap" id="protein-pills"></div></div>
@@ -1421,7 +1421,7 @@
     let RECIPE_INDEX = [];
     let PHOTO_MAP = {};
     let state = { craving: "All", region: "All", country: "All", protein: "All", veggie: "All", diet: "All", method: "All", time: "All", search: "", page: 1, perPage: 9 };
-    let showCardPhotos = true, isFilterStackOpen = true, filterStackMode = "idea3", isLoggedIn = false;
+    let showCardPhotos = true, isFilterStackOpen = false, filterStackMode = "idea3", isLoggedIn = false;
     let visibleFilterControls = { Cuisine: true, Protein: true, Veggies: false, Diet: true, Method: false, Time: false, Search: true };
     let favoriteRecipeIds = new Set(), userNotesByRecipe = {}, userReviewsByRecipe = {}, currentDetailRecipe = null, detailMult = 1, detailMetric = false;
     let userPrefs = { defaultServingsMult: 1, unitPreferenceMode: "unset" };
