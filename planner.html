@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Meal Planner — JustTheRecipe</title>
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --accent: #B45309;
+      --accent-soft: #FEF3C7;
+      --diet: #065F46;
+      --diet-soft: #ECFDF5;
+      --region: #4338CA;
+      --region-soft: #EEF2FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header .logo {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hdr-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .hdr-nav-pill {
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hdr-nav-pill:hover { background: #F3F4F6; }
+    .hdr-nav-pill.active-nav { background: transparent; color: var(--accent); border: none; }
+    .hdr-nav-pill.active-nav:hover { background: #F3F4F6; }
+    main { max-width: 1060px; margin: 0 auto; padding: 20px 20px 40px; }
+    .page-hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .page-hero-card h1 { font-family: Georgia, serif; font-size: 26px; margin: 0 0 6px; }
+    .page-hero-card p { margin: 0; color: var(--muted); }
+    .section-title { font-family: Georgia, serif; font-size: 20px; margin: 26px 0 10px; }
+    .save-note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    .empty-note {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field label { font-size: 13px; font-weight: 700; }
+    .form-control {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn {
+      font: inherit;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .btn.danger { color: #BE123C; border-color: #FECDD3; }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+    .mini-result {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mini-result:last-child { border-bottom: none; }
+    .mini-result a { color: var(--ink); font-weight: 700; text-decoration: none; }
+    .mini-result a:hover { color: var(--accent); text-decoration: underline; }
+    .search-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .search-row .form-field { flex: 1 1 260px; }
+    .search-row .day-field { flex: 0 0 150px; }
+    /* Week grid */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .planner-day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .planner-day-card .day-name { font-weight: 800; font-size: 14px; }
+    .planner-day-card .day-empty { font-size: 13.5px; color: var(--muted); }
+    .day-meals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .day-meals li { font-size: 13.5px; display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+    .day-meals a { color: var(--ink); font-weight: 700; text-decoration: none; }
+    .day-meals a:hover { color: var(--accent); text-decoration: underline; }
+    .mini-x {
+      border: none; background: none; color: var(--muted);
+      font-size: 16px; cursor: pointer; padding: 0 2px; line-height: 1;
+    }
+    .mini-x:hover { color: #BE123C; }
+    .week-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 0; }
+    /* Shopping list */
+    .shop-section { margin-top: 8px; }
+    .shop-group { margin-bottom: 20px; }
+    .shop-group h3 { font-size: 15px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; }
+    .shop-group h3 .count { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+    .shop-list { list-style: none; margin: 0; padding: 0; }
+    .shop-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+    }
+    .shop-item:first-child { border-top: 1px solid var(--border); border-radius: 8px 8px 0 0; }
+    .shop-item:last-child { border-radius: 0 0 8px 8px; }
+    .shop-item label { display: flex; align-items: baseline; gap: 8px; cursor: pointer; flex: 1 1 auto; min-width: 0; }
+    .shop-item input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .shop-box {
+      flex: 0 0 auto;
+      width: 17px; height: 17px;
+      border: 1.5px solid var(--muted);
+      border-radius: 4px;
+      display: inline-block;
+      position: relative;
+      top: 2px;
+      background: var(--surface);
+    }
+    .shop-item.checked .shop-box { background: var(--diet); border-color: var(--diet); }
+    .shop-item.checked .shop-box::after {
+      content: "✓";
+      position: absolute; inset: 0;
+      color: #FFF; font-size: 12px; line-height: 15px; text-align: center;
+    }
+    .shop-item.checked .shop-label { text-decoration: line-through; color: var(--muted); }
+    .shop-label { min-width: 0; }
+    .shop-from { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .mini-move {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 999px; font-size: 11.5px; padding: 3px 9px;
+      cursor: pointer; color: var(--muted); white-space: nowrap;
+    }
+    .mini-move:hover { border-color: var(--ink); color: var(--ink); }
+    .pairing-tag {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+      background: var(--region-soft); color: var(--region);
+    }
+    footer { border-top: 1px solid var(--border); padding: 20px 24px 28px; font-size: 13px; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    /* Print view: plain text only. Built from the same items as the
+       on-screen list (one source of truth — see planner.js). */
+    #print-view { display: none; }
+    @media print {
+      body { background: #FFF; }
+      body > *:not(#print-view) { display: none !important; }
+      #print-view { display: block !important; color: #000; padding: 12px 24px; font-size: 13px; }
+      #print-view h1 { font-size: 18px; margin: 0 0 4px; }
+      #print-view h2 { font-size: 14px; margin: 16px 0 4px; }
+      #print-view p { margin: 0 0 8px; }
+      #print-view pre { font: inherit; margin: 0; white-space: pre-wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">JustTheRecipe</a>
+    <nav class="hdr-nav">
+      <a href="index.html" class="hdr-nav-pill" id="nav-discover">🍽️ Discover</a>
+      <a href="fridge.html" class="hdr-nav-pill" id="nav-fridge">🧊 Fridge Matcher</a>
+      <a href="kitchen.html" class="hdr-nav-pill" id="nav-kitchen">🍳 My Kitchen</a>
+      <a href="planner.html" class="hdr-nav-pill active-nav" id="nav-planner">📅 Planner</a>
+      <a href="submit.html" class="hdr-nav-pill" id="nav-submit">➕ Submit Recipe</a>
+      <a href="account.html" class="hdr-nav-pill" id="profile-btn">👤 Log in</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-hero-card">
+      <h1>Weekly Meal Planner</h1>
+      <p>Plan a week of recipes, then get one shopping list — to buy, pantry, and drinks to pair with the week.</p>
+      <p class="save-note" id="sync-note">Saved in this browser.</p>
+    </div>
+
+    <h2 class="section-title">This week</h2>
+    <p class="save-note" id="week-summary">Your week is empty — search below to add a recipe.</p>
+    <div id="week-grid" class="planner-grid"></div>
+    <div class="week-actions">
+      <button type="button" class="btn" id="load-sample">Load sample week (7 soups)</button>
+      <button type="button" class="btn danger" id="clear-week">Clear week</button>
+    </div>
+
+    <h2 class="section-title">Add a recipe</h2>
+    <div class="page-hero-card">
+      <div class="search-row">
+        <div class="form-field">
+          <label for="plan-search">Search recipes by title</label>
+          <input type="text" id="plan-search" class="form-control" placeholder="e.g. Tuscan chicken" autocomplete="off">
+        </div>
+        <div class="form-field day-field">
+          <label for="plan-day">Day</label>
+          <select id="plan-day" class="form-control">
+            <option value="mon">Monday</option>
+            <option value="tue">Tuesday</option>
+            <option value="wed">Wednesday</option>
+            <option value="thu">Thursday</option>
+            <option value="fri">Friday</option>
+            <option value="sat">Saturday</option>
+            <option value="sun">Sunday</option>
+          </select>
+        </div>
+      </div>
+      <div id="plan-search-results"></div>
+      <p class="save-note" id="data-status">Loading recipes…</p>
+    </div>
+
+    <h2 class="section-title">Shopping list</h2>
+    <p class="save-note" id="shop-count">Add recipes to your week, then generate the list.</p>
+    <div class="week-actions" style="margin-bottom:14px">
+      <button type="button" class="btn primary" id="generate-list">Generate shopping list</button>
+      <button type="button" class="btn" id="print-list">🖨️ Print list</button>
+    </div>
+    <div id="shopping-section" class="shop-section">
+      <div class="shop-group">
+        <h3>To Buy <span class="count" id="tobuy-count"></span></h3>
+        <ul class="shop-list" id="tobuy-list"></ul>
+      </div>
+      <div class="shop-group">
+        <h3>Pantry <span class="count" id="pantry-count"></span></h3>
+        <ul class="shop-list" id="pantry-list"></ul>
+        <p class="save-note">Pantry staples you may already have — salt, oil, spices, stock, canned goods and the like. Tap → to move any item between Pantry and To Buy.</p>
+      </div>
+      <div class="shop-group">
+        <h3>Pairings <span class="pairing-tag">2 hot · 2 cold · 2 non-alcoholic · 2 alcoholic</span></h3>
+        <ul class="shop-list" id="pairing-list"></ul>
+        <p class="save-note" id="pairing-note"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Recipes Directory</a>
+      <a href="fridge.html">Fridge Matcher</a>
+      <a href="kitchen.html">My Kitchen &amp; Meal Planner</a>
+      <a href="planner.html">Weekly Meal Planner</a>
+      <a href="grocery.html">Grocery Price Compare &amp; Pantry</a>
+      <a href="creators.html">Top Cooks &amp; Creators</a>
+      <a href="heart-healthy.html">Heart Healthy Hub</a>
+      <a href="quick.html">20-Minute Dinners Hub</a>
+      <a href="submit.html">Submit a Recipe</a>
+      <a href="account.html">Account &amp; Data Backup</a>
+      <a href="about.html">About &amp; Editorial Standards</a>
+      <a href="about.html#disclosure">Affiliate Disclosure &amp; Privacy</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="/deploy_me/js/recipes.json" download>Export recipes.json</a>
+    </div>
+    <span>Reader-supported: We earn a small commission on equipment and grocery links at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</span>
+  </footer>
+
+  <!-- Print view: populated from the same list data as the screen list. -->
+  <div id="print-view" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="planner.js"></script>
+</body>
+</html>

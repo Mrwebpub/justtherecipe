@@ -599,6 +599,9 @@
     .method-pill { background: #F8FAFC; border-color: #475569; color: #334155; }
     .method-pill:hover { background: #F1F5F9; }
     .method-pill.active { background: #334155; border-color: #334155; color: #FFFFFF; }
+    .allergen-pill { background: #FEF2F2; border-color: #DC2626; color: #991B1B; }
+    .allergen-pill:hover { background: #FEE2E2; }
+    .allergen-pill.active { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
     .search-section {
       display: flex;
       gap: 10px;
@@ -758,6 +761,7 @@
       font-weight: 700;
       color: var(--muted);
       text-align: right;
+      white-space: nowrap;
     }
     .card-details-grid {
       display: grid;
@@ -811,6 +815,7 @@
       background: #FFF1F2;
       color: #BE123C;
       border: 1px solid #FECDD3;
+      white-space: nowrap;
     }
     .card-title {
       font-family: Georgia, serif;
@@ -820,11 +825,11 @@
       margin: 0;
       color: var(--ink);
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 3.75em;
-      height: 3.75em;
+      min-height: 2.5em;
+      height: 2.5em;
     }
     .card-cost-chip {
       background: var(--diet-soft);
@@ -835,15 +840,21 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    /* v7: footer row is 3 evenly spaced cells — diet | spice peppers | time. */
     .card-footer-row {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 6px;
       margin-top: auto;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
     }
+    .card-footer-cell-left { display: flex; justify-content: flex-start; min-width: 0; }
+    .card-footer-cell-mid { display: flex; justify-content: center; }
+    .card-footer-cell-right { display: flex; justify-content: flex-end; min-width: 0; }
+    .card-spice-peppers { display: inline-flex; align-items: center; gap: 1px; line-height: 0; }
+    .card-spice-peppers svg { display: block; }
     .card-country-pill {
       font-size: 10.5px;
       font-weight: 700;
@@ -1373,6 +1384,9 @@
         <div class="filter-row" id="row-wrap-Diet"><span class="filter-label">Diet:</span><div class="filter-pills-wrap" id="diet-pills"></div></div>
         <div class="filter-row" id="row-wrap-Method"><span class="filter-label">Method:</span><div class="filter-pills-wrap" id="method-pills"></div></div>
         <div class="filter-row" id="row-wrap-Time"><span class="filter-label">Time:</span><div class="filter-pills-wrap" id="time-pills"></div></div>
+        <div class="filter-row" id="row-wrap-Season"><span class="filter-label">Season:</span><div class="filter-pills-wrap" id="season-pills"></div></div>
+        <div class="filter-row" id="row-wrap-Holiday"><span class="filter-label">Holiday:</span><div class="filter-pills-wrap" id="holiday-pills"></div></div>
+        <div class="filter-row" id="row-wrap-Allergens"><span class="filter-label">Exclude:</span><div class="filter-pills-wrap" id="allergen-pills"></div></div>
       </section>
       <section class="search-section" id="search-section-wrap">
         <div class="search-input-wrap"><span class="search-icon">&#128269;</span><input type="text" id="search-box" class="search-input" placeholder="Search ingredients, dish names, or flavors..." oninput="onSearchInput()" /></div>
@@ -1409,6 +1423,9 @@
       <a href="creators.html">Top Cooks &amp; Creators</a>
       <a href="heart-healthy.html">Heart Healthy Hub</a>
       <a href="quick.html">20-Minute Dinners Hub</a>
+      <a href="desserts.html">Desserts Hub</a>
+      <a href="seasons.html">Seasons Hub</a>
+      <a href="holidays.html">Holidays Hub</a>
       <a href="submit.html">Submit a Recipe</a>
       <a href="account.html">Account &amp; Data Backup</a>
       <a href="about.html">About &amp; Editorial Standards</a>
@@ -1437,6 +1454,10 @@
     </div>
   </div>
   <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-config.js"></script>
+  <script src="/js/favorites-sync.js"></script>
+  <script src="/js/allergen-settings.js"></script>
 <script>
     function svgIcon(inner) { return `<svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`; }
     const STATIC_ICONS = {
@@ -1446,7 +1467,7 @@
       heart: `<svg class="pill-svg" viewBox="0 0 24 24" fill="#BE123C" stroke="#BE123C" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.3-9.1C1.3 8 3.6 4.5 7.2 4.5c2.1 0 3.8 1.1 4.8 2.7 1-1.6 2.7-2.7 4.8-2.7 3.6 0 5.9 3.5 4.5 6.9-1.8 4.4-9.3 9.1-9.3 9.1Z"/></svg>`
     };
     function getPillIcon(cat, name) { if (cat === "time") return name === "Slow Cooking" ? STATIC_ICONS.crockpot : STATIC_ICONS.clock; if (name === "Heart Healthy") return STATIC_ICONS.heart; return STATIC_ICONS.all; }
-    const CRAVING_OPTIONS = [{id:"All",label:"All"},{id:"Pasta & Noodles",label:"Pasta & Noodles"},{id:"Tacos & Handhelds",label:"Tacos & Handhelds"},{id:"Cozy & Comforting",label:"Cozy & Comforting"},{id:"Light & Fresh",label:"Light & Fresh"},{id:"Crispy & Savory",label:"Crispy & Savory"},{id:"Ready To Heat",label:"Ready To Heat"},{id:"One-Pan & Skillet",label:"One-Pan & Skillet"},{id:"Bowls & Grains",label:"Bowls & Grains"},{id:"Seafood & Coastal",label:"Seafood & Coastal"},{id:"Hearty Stews & Soups",label:"Hearty Stews & Soups"},{id:"Spicy & Bold",label:"Spicy & Bold"},{id:"Garlic & Herb",label:"Garlic & Herb"},{id:"High-Protein Fuel",label:"High-Protein Fuel"},{id:"20-Minute Weeknight",label:"20-Minute Weeknight"},{id:"Plant-Powered",label:"Plant-Powered"},{id:"Sheet-Pan Easy",label:"Sheet-Pan Easy"},{id:"Family Favorites",label:"Family Favorites"}];
+    const CRAVING_OPTIONS = [{id:"All",label:"All"},{id:"Pasta & Noodles",label:"Pasta & Noodles"},{id:"Tacos & Handhelds",label:"Tacos & Handhelds"},{id:"Cozy & Comforting",label:"Cozy & Comforting"},{id:"Light & Fresh",label:"Light & Fresh"},{id:"Crispy & Savory",label:"Crispy & Savory"},{id:"Ready To Heat",label:"Ready To Heat"},{id:"One-Pan & Skillet",label:"One-Pan & Skillet"},{id:"Bowls & Grains",label:"Bowls & Grains"},{id:"Seafood & Coastal",label:"Seafood & Coastal"},{id:"Hearty Stews & Soups",label:"Hearty Stews & Soups"},{id:"Spicy & Bold",label:"Spicy & Bold"},{id:"Garlic & Herb",label:"Garlic & Herb"},{id:"High-Protein Fuel",label:"High-Protein Fuel"},{id:"20-Minute Weeknight",label:"20-Minute Weeknight"},{id:"Plant-Powered",label:"Plant-Powered"},{id:"Sheet-Pan Easy",label:"Sheet-Pan Easy"},{id:"Family Favorites",label:"Family Favorites"},{id:"Sweet Tooth",label:"Sweet Tooth"}];
     // Mood pills are not data values: each one is defined by a real rule over
     // the recipe (title, ingredients, equipment, steps, protein, diets, time,
     // rating) so every mood returns hundreds of recipes instead of a handful.
@@ -1471,6 +1492,11 @@
       return r._allText;
     }
     function hasAny(text, words) { return words.some(w => text.includes(w)); }
+    // Whole-word sweet match (unlike hasAny's substring match): "pie" must
+    // not match "pieces", "flan" must not match "flank steak", "tart"
+    // must not match "tartar sauce".
+    function hasSweetWord(text) { return /\b(?:cake|cookie|brownie|pie|chocolate|ice cream|cupcake|cheesecake|pudding|mousse|tart|fudge|donut|doughnut|caramel|marshmallow|sorbet|gelato|macaron|meringue|baklava|churro|shortcake|custard|flan)\b/.test(text); }
+    const MEAT_SEAFOOD_PROTEINS = ["Beef","Pork","Chicken","Turkey","Lamb","Duck","Bison","Venison","Salmon","Shrimp","Tuna","Cod","Halibut","Crab & Lobster","Scallops","Clams & Mussels"];
     const SEAFOOD_PROTEINS = ["Salmon","Shrimp","Tuna","Cod","Halibut","Scallops","Crab & Lobster","Clams & Mussels"];
     const CRAVING_RULES = {
       "Pasta & Noodles": r => hasAny(dishText(r), ["pasta","noodle","spaghetti","linguine","penne","fettuccine","macaroni","ramen","udon","lasagna"]),
@@ -1489,7 +1515,8 @@
       "20-Minute Weeknight": r => (r.totalMinutes || 999) <= 20,
       "Plant-Powered": r => r.craving === "Plant-Based" || (r.diets || []).includes("Vegan") || (r.diets || []).includes("Vegetarian"),
       "Sheet-Pan Easy": r => allText(r).includes("sheet pan"),
-      "Family Favorites": r => (r.rating || 0) >= 4.7 || r.cooked === true
+      "Family Favorites": r => (r.rating || 0) >= 4.7 || r.cooked === true,
+      "Sweet Tooth": r => r.category === "Dessert" || r.category === "Baking" || (!MEAT_SEAFOOD_PROTEINS.includes(r.protein) && hasSweetWord(dishText(r)))
     };
     function cravingMatches(r, c) {
       if (c === "All") return true;
@@ -1500,15 +1527,101 @@
     const COUNTRY_FLAGS = {"American":"🇺🇸","Mexican":"🇲🇽","Canadian":"🇨🇦","Italian":"🇮🇹","French":"🇫🇷","Spanish":"🇪🇸","Greek":"🇬🇷","Japanese":"🇯🇵","Korean":"🇰🇷","Chinese":"🇨🇳","Thai":"🇹🇭","Vietnamese":"🇻🇳","Indian":"🇮🇳","Lebanese":"🇱🇧","Moroccan":"🇲🇦","Australian":"🇦🇺","Uzbek":"🇺🇿"};
     const PROTEINS = ["All","Chicken","Beef","Pork","Turkey","Lamb","Duck","Bison","Venison","Salmon","Shrimp","Tuna","Cod","Halibut","Crab & Lobster","Scallops","Clams & Mussels","Eggs","Tofu & Tempeh","Beans & Lentils"];
     const VEGGIES = ["All","Spinach","Broccoli","Tomatoes","Avocado","Sweet Potato","Mushrooms","Bell Peppers","Zucchini","Garlic","Onions","Carrots","Cauliflower","Asparagus","Brussels Sprouts","Kale","Cabbage","Green Beans","Corn","Peas","Eggplant","Potatoes","Butternut Squash","Jalapeños","Celery","Cucumber","Artichokes"];
-    const DIETS = ["All","High-Protein","Heart Healthy","Diabetic-Friendly","Low Sodium","Low Fat","Low Carb","Dairy-Free","Gluten-Free","Nut-Free","Pescatarian","Vegetarian","Vegan","Mediterranean","Keto","Paleo","Whole30"];
+    const DIETS = ["All","High-Protein","Heart Healthy","Diabetic-Friendly","Low Sodium","Low Fat","Low-Carb","Dairy-Free","Gluten-Free","Nut-Free","Pescatarian","Vegetarian","Vegan","Mediterranean","Keto","Paleo","Whole30"];
     const METHOD_OPTIONS = ["All","Skillet / One-Pan","Sheet-Pan","Air Fryer","Slow Cooker","Instant Pot","Dutch Oven","Grill / Smoker","Wok","Microwave","Oven-Baked","Blender"];
     const TIME_FILTERS = [{id:"All",label:"All"},{id:"4",label:"4 min or less"},{id:"10",label:"10 min"},{id:"20",label:"20 min"},{id:"30",label:"30 min"},{id:"45",label:"45 min"},{id:"60",label:"1 hr"},{id:"slow",label:"Slow Cooking"}];
+    // v7: season (20,000 recipes) and holiday (17,570 recipes, 29 values) are
+    // data fields that were never used as filters. Pills match the data exactly.
+    const SEASONS = ["All","Spring","Summer","Fall","Winter"];
+    const HOLIDAYS = ["All","4th of July", "Autumn Equinox", "Backyard BBQ", "Bastille Day", "Christmas", "Cinco de Mayo", "Diwali", "Easter", "Father's Day", "Halloween", "Hanukkah", "Juneteenth", "Kwanzaa", "Labor Day", "Labor Day Weekend", "Lunar New Year", "Memorial Day", "Mother's Day", "New Year's Eve", "Oktoberfest", "Passover", "Rosh Hashanah", "Spring Equinox", "St. Patrick's Day", "Summer Solstice", "Super Bowl", "Thanksgiving", "Valentine's Day", "Winter Solstice"];
+    // ---- v7: method/time filter helpers (bug fix Dec 8, 2026) ----
+    // The Method and Time pills set state.method / state.time, but
+    // renderRecipes never applied them — the grid ignored both filters.
+    // methodFor mirrors the detail-page generator's method_pill
+    // (files/generate_detail_pages_v4.py METHOD_MAP): first equipment
+    // item wins, first matching needle wins. Equipment may be an array of
+    // strings/dicts or a JSON string (the master export stores it
+    // stringified); the v7 equipment patch fills it for all records, so
+    // the filter runs on the merged data. Recipes with no matching
+    // equipment have no method and match no method pill.
+    const METHOD_MAP = [["Skillet","Skillet / One-Pan"],["Slow Cooker","Slow Cooker"],["Instant Pot","Instant Pot"],["Dutch Oven","Dutch Oven"],["Wok","Wok"],["Air Fryer","Air Fryer"],["Grill","Grilled"],["Blender","Blender"],["Baking Pan","Sheet Pan / Baked"],["Baking Sheet","Sheet Pan / Baked"],["Baking Dish","Baked"],["Large Pot","One-Pot"],["Microwave","Microwave"]];
+    // Homepage METHOD_OPTIONS labels differ from the generator's pill
+    // labels in three cases (Sheet-Pan, Grill / Smoker, Oven-Baked);
+    // map pill label -> homepage option. "One-Pot" has no homepage option
+    // (0 records in the merged data carry it).
+    const METHOD_PILL_TO_OPTION = {"Skillet / One-Pan":"Skillet / One-Pan","Sheet Pan / Baked":"Sheet-Pan","Air Fryer":"Air Fryer","Slow Cooker":"Slow Cooker","Instant Pot":"Instant Pot","Dutch Oven":"Dutch Oven","Grilled":"Grill / Smoker","Wok":"Wok","Microwave":"Microwave","Baked":"Oven-Baked","Blender":"Blender","One-Pot":null};
+    function equipmentNames(r) {
+      let eq = r.equipment;
+      if (typeof eq === "string") { try { eq = JSON.parse(eq); } catch (e) { return []; } }
+      if (!Array.isArray(eq)) return [];
+      return eq.map(it => (it && typeof it === "object" ? (it.name || "") : String(it || ""))).filter(Boolean);
+    }
+    function methodFor(r) {
+      const names = equipmentNames(r);
+      for (const name of names) {
+        const low = name.toLowerCase();
+        for (const pair of METHOD_MAP) {
+          if (low.includes(pair[0].toLowerCase())) return pair[1];
+        }
+      }
+      return "";
+    }
+    function methodMatches(r, m) {
+      if (m === "All") return true;
+      return METHOD_PILL_TO_OPTION[methodFor(r)] === m;
+    }
+    // Time pills: a numeric id means totalMinutes <= id (e.g. "20 min"
+    // shows recipes with total 20 minutes or less). "slow" means Slow
+    // Cooking — the site's own slow-cooking concept is the Slow Cooker
+    // method (METHOD_MAP + METHOD_OPTIONS + the "Cozy & Comforting"
+    // craving text), and the Time-row placement adds genuinely long
+    // recipes: method Slow Cooker OR totalMinutes >= 240. Merged data:
+    // 84 Slow Cooker, 58 >= 240 min, 18 overlap, 124 total. (A pure
+    // time rule would miss 66 of the 84 slow-cooker recipes whose
+    // recorded total is under 240 min, and would catch 40 long recipes
+    // that are not slow cooking at all.)
+    function timeMatches(r, t) {
+      if (t === "All") return true;
+      if (t === "slow") return methodFor(r) === "Slow Cooker" || (r.totalMinutes != null && r.totalMinutes >= 240);
+      const n = Number(t);
+      return r.totalMinutes != null && r.totalMinutes <= n;
+    }
+    // Card method pill: the real per-recipe method from equipment
+    // (same METHOD_MAP as the detail-page generator). Returns "" when
+    // no method is found, so the card cell just stays blank.
+    function methodPillHtml(r) {
+      const m = methodFor(r);
+      return m ? `<span class="card-method-pill">${escapeHtml(m)}</span>` : "";
+    }
+    // ---- v7: allergen exclusion filter (FDA Big 9) ----
+    // Records carry `allergens` (lowercase Big 9 strings) from the
+    // allergen derivation (allergens/allergen-report.md). Excluding an
+    // allergen hides every recipe that contains it. The filter composes
+    // with every other filter and resets with clearAllFilters().
+    // Signed-in users can also set exclusions on their profile
+    // (account.html); initSite applies those on load and the toggles
+    // below override them for the session. Uncertain flags are not in
+    // the data and are not filtered on.
+    const ALLERGENS = ["milk","egg","fish","shellfish","tree nuts","peanuts","wheat","soy","sesame"];
+    function allergenLabel(a) { return a.replace(/\b\w/g, c => c.toUpperCase()); }
+    function allergenOk(r) {
+      if (!state.excludedAllergens.length) return true;
+      const has = Array.isArray(r.allergens) ? r.allergens : [];
+      return !state.excludedAllergens.some(a => has.includes(a));
+    }
+    function toggleAllergen(a) {
+      const i = state.excludedAllergens.indexOf(a);
+      if (i === -1) state.excludedAllergens.push(a); else state.excludedAllergens.splice(i, 1);
+      renderAll();
+    }
+    // ---- end v7 allergen exclusion filter ----
+    // ---- end v7 method/time filter helpers ----
     
     let RECIPE_INDEX = [];
     let PHOTO_MAP = {};
-    let state = { craving: "All", region: "All", country: "All", protein: "All", veggie: "All", diet: "All", method: "All", time: "All", search: "", page: 1, perPage: 9 };
+    let state = { craving: "All", region: "All", country: "All", protein: "All", veggie: "All", diet: "All", method: "All", time: "All", season: "All", holiday: "All", excludedAllergens: [], search: "", page: 1, perPage: 9 };
     let showCardPhotos = true, isFilterStackOpen = false, filterStackMode = "idea3", isLoggedIn = false;
-    let visibleFilterControls = { Cuisine: true, Protein: true, Veggies: false, Diet: true, Method: false, Time: false, Search: true };
+    let visibleFilterControls = { Cuisine: true, Protein: true, Veggies: false, Diet: true, Method: false, Time: false, Season: false, Holiday: false, Allergens: true, Search: true };
     let favoriteRecipeIds = new Set(), userNotesByRecipe = {}, userReviewsByRecipe = {}, currentDetailRecipe = null, detailMult = 1, detailMetric = false;
     let userPrefs = { defaultServingsMult: 1, unitPreferenceMode: "unset" };
     function escapeHtml(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -1543,7 +1656,7 @@
     }
     function renderCravingRow() { document.getElementById("craving-strip").innerHTML = CRAVING_OPTIONS.map(c => `<button type="button" class="craving-btn ${state.craving === c.id ? "active" : ""}" onclick="state.craving='${c.id}';renderAll();">${escapeHtml(c.label)}</button>`).join(""); }
     function renderFilterStack() {
-      const keys = ["Cuisine","Protein","Veggies","Diet","Method","Time","Search"];
+      const keys = ["Cuisine","Protein","Veggies","Diet","Method","Time","Season","Holiday","Allergens","Search"];
       document.getElementById("filter-inline-checks").innerHTML = keys.map(k => `<label class="${visibleFilterControls[k]?"is-checked":""}"><input type="checkbox" ${visibleFilterControls[k]?"checked":""} onchange="visibleFilterControls['${k}']=!visibleFilterControls['${k}'];renderFilterStack();"/><span>${k}</span></label>`).join("");
       document.getElementById("region-pills").innerHTML = ["All", ...Object.keys(CUISINE_REGIONS)].map(reg => `<button type="button" class="f-pill cuisine-pill ${state.region===reg?"active":""}" onclick="state.region='${reg}';state.country='All';renderAll();">${escapeHtml(reg)}</button>`).join("");
       const sub = document.getElementById("country-sub-row");
@@ -1556,11 +1669,40 @@
       document.getElementById("diet-pills").innerHTML = DIETS.map(d => `<button type="button" class="f-pill diet-pill ${d==="Heart Healthy"?"heart-pill":""} ${state.diet===d?"active":""}" onclick="state.diet='${d}';renderAll();">${escapeHtml(d)}</button>`).join("");
       document.getElementById("method-pills").innerHTML = METHOD_OPTIONS.map(m => `<button type="button" class="f-pill method-pill ${state.method===m?"active":""}" onclick="state.method='${m}';renderAll();">${escapeHtml(m)}</button>`).join("");
       document.getElementById("time-pills").innerHTML = TIME_FILTERS.map(t => `<button type="button" class="f-pill time-pill ${state.time===t.id?"active":""}" onclick="state.time='${t.id}';renderAll();">${escapeHtml(t.label)}</button>`).join("");
-      ["Cuisine","Protein","Veggies","Diet","Method","Time"].forEach(cat => { document.getElementById(`row-wrap-${cat}`).style.display = visibleFilterControls[cat] ? "flex" : "none"; });
+      document.getElementById("season-pills").innerHTML = SEASONS.map(s => `<button type="button" class="f-pill season-pill ${state.season===s?"active":""}" onclick="state.season='${s}';renderAll();">${escapeHtml(s)}</button>`).join("");
+      document.getElementById("holiday-pills").innerHTML = HOLIDAYS.map(h => `<button type="button" class="f-pill holiday-pill ${state.holiday===h?"active":""}" onclick="state.holiday='${h}';renderAll();">${escapeHtml(h)}</button>`).join("");
+      document.getElementById("allergen-pills").innerHTML = ALLERGENS.map(a => `<button type="button" class="f-pill allergen-pill ${state.excludedAllergens.includes(a)?"active":""}" onclick="toggleAllergen('${a}')">${escapeHtml(allergenLabel(a))}</button>`).join("");
+      ["Cuisine","Protein","Veggies","Diet","Method","Time","Season","Holiday","Allergens"].forEach(cat => { document.getElementById(`row-wrap-${cat}`).style.display = visibleFilterControls[cat] ? "flex" : "none"; });
       document.getElementById("search-section-wrap").style.display = visibleFilterControls.Search ? "flex" : "none";
     }
+    // v7 enrichment: inline SVG chili peppers for spice_level (0-5, half steps).
+    // Same paths/colors as files/generate_detail_pages_v4.py. Level 0 renders
+    // nothing; half peppers use a 50/50 gradient with a per-recipe id so
+    // multiple cards on one page never collide. Graceful when spice_level
+    // is missing (pre-v7 data): returns "".
+    const PEPPER_BODY = "M17.5 2.8 C10 3.5, 4.5 8.5, 4.8 14.5 C5 18.5, 7.5 21.5, 10.5 21.8 C11.3 21.9, 11.9 21.3, 11.8 20.5 C11.7 19.8, 11.1 19.4, 10.4 19.2 C8.6 18.6, 7.6 16.5, 7.9 13.9 C8.4 9.3, 12.5 6.2, 17.2 5.8 C18 5.7, 18.5 5.1, 18.4 4.3 C18.3 3.5, 17.9 2.9, 17.5 2.8 Z";
+    const PEPPER_STEM = "M17.5 2.8 C18.5 1.2, 20 0.8, 21 1.2 C21.8 1.4, 22 2.2, 21.4 2.8 C20.8 3.4, 19.5 3.6, 18.4 3.4 C17.9 3.3, 17.5 3.1, 17.5 2.8 Z";
+    function spiceColor(level) { return level <= 1.5 ? "#16A34A" : (level <= 2.5 ? "#EA580C" : "#DC2626"); }
+    function spicePeppersHtml(level, uid) {
+      if (level == null || level <= 0) return "";
+      const color = spiceColor(level);
+      const safeUid = String(uid || "card").replace(/[^a-zA-Z0-9_-]/g, "");
+      let out = '<span class="card-spice-peppers" title="Spice level ' + level + ' of 5" aria-label="Spice level ' + level + ' of 5">';
+      for (let i = 0; i < 5; i++) {
+        const full = level >= i + 1, half = !full && level >= i + 0.5;
+        let body;
+        if (full) body = '<path d="' + PEPPER_BODY + '" fill="' + color + '"/>';
+        else if (half) {
+          const gid = "spg-" + safeUid + "-" + i;
+          body = '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0"><stop offset="50%" stop-color="' + color + '"/><stop offset="50%" stop-color="#E5E7EB"/></linearGradient></defs><path d="' + PEPPER_BODY + '" fill="url(#' + gid + ')"/>';
+        } else body = '<path d="' + PEPPER_BODY + '" fill="#E5E7EB"/>';
+        const stem = '<path d="' + PEPPER_STEM + '" fill="' + (level > i ? "#16A34A" : "#D1D5DB") + '"/>';
+        out += '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">' + body + stem + '</svg>';
+      }
+      return out + '</span>';
+    }
     function renderRecipes() {
-      const list = RECIPE_INDEX.filter(r => (cravingMatches(r, state.craving)) && (state.region==="All"||r.region===state.region) && (state.country==="All"||r.country===state.country) && (state.protein==="All"||r.protein===state.protein) && (state.veggie==="All"||r.veggies.includes(state.veggie)) && (state.diet==="All"||r.diets.includes(state.diet)) && (!state.search || r.title.toLowerCase().includes(state.search.toLowerCase())));
+      const list = RECIPE_INDEX.filter(r => (cravingMatches(r, state.craving)) && (state.region==="All"||r.region===state.region) && (state.country==="All"||r.country===state.country) && (state.protein==="All"||r.protein===state.protein) && (state.veggie==="All"||r.veggies.includes(state.veggie)) && (state.diet==="All"||r.diets.includes(state.diet)) && (state.season==="All"||r.season===state.season) && (state.holiday==="All"||r.holiday===state.holiday) && methodMatches(r, state.method) && timeMatches(r, state.time) && allergenOk(r) && (!state.search || r.title.toLowerCase().includes(state.search.toLowerCase())));
 
       const totalPages = Math.ceil(list.length / state.perPage);
       const start = (state.page - 1) * state.perPage;
@@ -1585,16 +1727,17 @@
             </div>
           </div>
           <div class="card-body">
-            <h3 class="card-title">${escapeHtml(r.title)}</h3>
+            <h3 class="card-title">${escapeHtml(r.card_title || r.title)}</h3>
             <div class="card-details-grid">
-              <div class="card-col-left"><span class="card-method-pill">Skillet / One-Pan</span></div>
+              <div class="card-col-left">${methodPillHtml(r)}</div>
               <div class="card-col-right"><span class="card-vibe-pill">${escapeHtml(r.craving)}</span></div>
               <div class="card-col-left"><span class="card-ing-text">${r.ingredientsCount} ingredients &middot; Serves ${r.servings}</span></div>
               <div class="card-col-right"><span class="card-cost-chip">$${r.costPerServing.toFixed(2)}/srv</span></div>
             </div>
             <div class="card-footer-row">
-              <span class="card-diet-badge">${escapeHtml(r.diets[0]||"")}</span>
-              <span class="card-time-line">⏱️ ${escapeHtml(r.total)}</span>
+              <span class="card-footer-cell-left"><span class="card-diet-badge">${escapeHtml(r.diets[0]||"")}</span></span>
+              <span class="card-footer-cell-mid">${spicePeppersHtml(r.spice_level, r.id)}</span>
+              <span class="card-footer-cell-right"><span class="card-time-line">⏱️ ${escapeHtml(r.total)}</span></span>
             </div>
           </div>
         </article>
@@ -1617,7 +1760,7 @@
     function toggleCardPhotos() { showCardPhotos = !showCardPhotos; renderRecipes(); }
     function cycleFilterStackMode() { showToast("Filter mode active"); }
     function onSearchInput() { state.search = document.getElementById("search-box").value; renderRecipes(); }
-    function clearAllFilters() { state = { craving:"All",region:"All",country:"All",protein:"All",veggie:"All",diet:"All",method:"All",time:"All",search:"",page:1,perPage:9 }; renderAll(); }
+    function clearAllFilters() { state = { craving:"All",region:"All",country:"All",protein:"All",veggie:"All",diet:"All",method:"All",time:"All",season:"All",holiday:"All",excludedAllergens:[],search:"",page:1,perPage:9 }; renderAll(); }
     function openProfileModal() { document.getElementById("profile-modal").classList.add("open"); }
     function closeProfileModal() { document.getElementById("profile-modal").classList.remove("open"); }
     function downloadRecipesJson() { showToast("Exported recipes.json"); }
@@ -1674,6 +1817,9 @@
       if (typeof r.ratingCount !== 'number') r.ratingCount = Number(r.ratingCount) || 0;
       if (!Array.isArray(r.diets)) r.diets = [];
       if (!Array.isArray(r.veggies)) r.veggies = [];
+      if (!Array.isArray(r.allergens)) r.allergens = [];
+      if (r.season != null) r.season = String(r.season);
+      if (r.holiday != null) r.holiday = String(r.holiday);
       return r;
     }
     // Load the free-photo map in the background, with the same base-path
@@ -1718,7 +1864,28 @@
         return;
       }
       RECIPE_INDEX = loaded.map(normalizeRecipe).filter(Boolean);
+      // Favorites: the local cache fills the card hearts immediately
+      // (previously this Set was never populated, so hearts never
+      // showed). Signed in: merge with the account and re-render.
+      try { favoriteRecipeIds = new Set(JSON.parse(localStorage.getItem("jtr_favorites") || "[]")); } catch (e) { favoriteRecipeIds = new Set(); }
       renderAll();
+      if (window.JTRFavorites) {
+        window.JTRFavorites.syncFromCloud().then(function (merged) {
+          favoriteRecipeIds = new Set(merged);
+          renderRecipes();
+        });
+      }
+      // Allergen exclusions from the signed-in user's profile
+      // (account.html): applied on load; the Exclude toggles override
+      // them for this session. Signed out: nothing happens.
+      if (window.JTRAllergens) {
+        window.JTRAllergens.loadProfileExclusions().then(function (ex) {
+          if (ex && ex.length) {
+            state.excludedAllergens = ex.slice();
+            renderAll();
+          }
+        });
+      }
       // Photos load after the grid so a slow or missing photo map never
       // delays the page; cards re-render with photos when it lands.
       loadPhotoMap();

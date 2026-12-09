@@ -1306,6 +1306,8 @@
     .msg.err { color: #BE123C; }
     .msg.ok { color: #065F46; }
     input:disabled { background: #F3F4F6; }
+    .allergen-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    .allergen-check input { accent-color: #DC2626; }
   </style>
 </head>
 <body>
@@ -1328,12 +1330,12 @@
   <main>
     <section class="page-hero-card">
       <h1>Account &amp; Data Backup</h1>
-      <p style="margin:0;color:var(--muted);">Your favorites, meal plan, pantry, and submissions live in this browser right now. Back them up, move them to another device, or sign in once accounts are connected.</p>
+      <p style="margin:0;color:var(--muted);">When you&rsquo;re signed in, your favorites sync to your account and follow you across devices. Your meal plan, pantry, and submissions still live only in this browser — back them up here to move them.</p>
     </section>
 
     <section class="card" aria-labelledby="local-data-heading">
       <h2 id="local-data-heading">Your data on this device</h2>
-      <p>Everything below is stored locally in your browser (localStorage keys starting with <code>jtr_</code>). Nothing here has been sent to a server.</p>
+      <p>Everything below is stored locally in your browser (localStorage keys starting with <code>jtr_</code>). Your favorites also sync to your account when you&rsquo;re signed in; nothing else here has been sent to a server.</p>
       <div class="stat-grid">
         <div class="stat-card"><div class="stat-num" id="count-favorites">0</div><div class="stat-label">Favorites</div></div>
         <div class="stat-card"><div class="stat-num" id="count-planner">0</div><div class="stat-label">Planner days filled</div></div>
@@ -1359,7 +1361,7 @@
     <section class="card" aria-labelledby="login-heading">
       <h2 id="login-heading">Log in / Sign up</h2>
       <div class="notice warn" id="not-connected-notice">
-        <strong>Accounts aren&rsquo;t connected yet.</strong> Login activates once the database is connected — the site owner still needs to create the Supabase project and fill in the keys in <code>js/supabase-config.js</code>. Until then the forms below are disabled and nothing you type here is sent anywhere.
+        <strong>Accounts aren&rsquo;t connected in this copy of the site yet.</strong> Login activates once the database keys are filled in in <code>js/supabase-config.js</code>. Until then the forms below are disabled and nothing you type here is sent anywhere.
       </div>
       <div class="notice ok" id="signed-in-notice" style="display:none;">
         Signed in as <strong id="signed-in-email"></strong>.
@@ -1393,7 +1395,21 @@
           <p class="msg" id="signin-msg" role="status"></p>
         </form>
       </div>
-      <p style="font-size:13px;color:var(--muted);">Once login is live, your favorites, meal planner, pantry, and submissions will sync to your account, so they follow you across devices instead of living only in this browser.</p>
+      <p style="font-size:13px;color:var(--muted);">When you&rsquo;re signed in, your favorites sync to your account, so they follow you across devices instead of living only in this browser. Your meal planner, pantry, and submissions don&rsquo;t sync yet — they still live only in this browser.</p>
+    </section>
+
+    <section class="card" aria-labelledby="allergen-heading">
+      <h2 id="allergen-heading">Allergen exclusions</h2>
+      <p>Choose the allergens you want hidden from recipe lists. When you&rsquo;re signed in, the homepage applies these automatically &mdash; you can still change them for one visit with the Exclude filter on the homepage. Your choices are saved to your account.</p>
+      <p style="font-size:12.5px;color:var(--muted);">Allergen info is derived from the ingredients list &mdash; check the ingredients yourself. It is not medical advice.</p>
+      <div class="notice info" id="allergen-signedout-note">Sign in above to save allergen exclusions to your account.</div>
+      <div id="allergen-form" style="display:none;">
+        <div class="btn-row" id="allergen-checkboxes"></div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="allergen-save-btn">Save allergen exclusions</button>
+        </div>
+        <p class="msg" id="allergen-msg" role="status"></p>
+      </div>
     </section>
 
   </main>
@@ -1419,6 +1435,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js"></script>
+  <script src="js/allergen-settings.js"></script>
   <script>
     // ---------- helpers ----------
     // Escape user-typed text before it is inserted into the page.
@@ -1429,6 +1446,39 @@
     function setMsg(el, text, kind) {
       el.textContent = text;
       el.className = "msg" + (kind ? " " + kind : "");
+    }
+
+    // ---------- allergen exclusions (profile setting, v7) ----------
+    // Checkboxes are built from js/allergen-settings.js (same Big 9
+    // list as the homepage Exclude filter). The form only shows when
+    // signed in; saving writes profiles.allergen_exclusions.
+    var ALLERGENS_FALLBACK = ["milk", "egg", "fish", "shellfish", "tree nuts", "peanuts", "wheat", "soy", "sesame"];
+    function allergenList() {
+      return (window.JTRAllergens && window.JTRAllergens.ALLERGENS) || ALLERGENS_FALLBACK;
+    }
+    function allergenLabel(a) { return a.replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+    function renderAllergenCheckboxes(checked) {
+      var have = {};
+      (checked || []).forEach(function (a) { have[a] = true; });
+      document.getElementById("allergen-checkboxes").innerHTML = allergenList().map(function (a) {
+        return '<label class="allergen-check"><input type="checkbox" value="' + escapeHtml(a) + '"' +
+          (have[a] ? " checked" : "") + " /> " + escapeHtml(allergenLabel(a)) + "</label>";
+      }).join("");
+    }
+    function selectedAllergens() {
+      var out = [];
+      document.querySelectorAll("#allergen-checkboxes input[type=checkbox]:checked").forEach(function (cb) { out.push(cb.value); });
+      return out;
+    }
+    function setAllergenFormVisible(signedIn) {
+      document.getElementById("allergen-form").style.display = signedIn ? "block" : "none";
+      document.getElementById("allergen-signedout-note").style.display = signedIn ? "none" : "block";
+    }
+    function loadAllergenSetting() {
+      if (!window.JTRAllergens) { renderAllergenCheckboxes([]); return; }
+      window.JTRAllergens.loadProfileExclusions().then(function (ex) {
+        renderAllergenCheckboxes(ex || []);
+      });
     }
 
     // ---------- local data summary ----------
@@ -1576,6 +1626,12 @@
       document.getElementById("not-connected-notice").style.display = "block";
       document.getElementById("signed-in-notice").style.display = "none";
       setAuthEnabled(false);
+      // No sign-in in this copy, so the allergen setting can't be
+      // saved either: keep the form hidden and say so.
+      setAllergenFormVisible(false);
+      renderAllergenCheckboxes([]);
+      document.getElementById("allergen-signedout-note").textContent =
+        "Sign in to save allergen exclusions to your account — sign-in activates once the database keys are filled in (see above).";
     } else {
       document.getElementById("not-connected-notice").style.display = "none";
       setAuthEnabled(true);
@@ -1585,6 +1641,8 @@
         var signedIn = !!(session && session.user);
         document.getElementById("signed-in-notice").style.display = signedIn ? "block" : "none";
         document.getElementById("auth-forms").style.display = signedIn ? "none" : "grid";
+        setAllergenFormVisible(signedIn);
+        if (signedIn) loadAllergenSetting(); else renderAllergenCheckboxes([]);
         if (!signedIn) {
           // Clear any stale status text (e.g. "Signed in.") when the
           // session ends, so it never lingers after sign-out.
@@ -1625,6 +1683,17 @@
 
       document.getElementById("signout-btn").addEventListener("click", function () {
         supabaseClient.auth.signOut();
+      });
+
+      document.getElementById("allergen-save-btn").addEventListener("click", function () {
+        var msgEl = document.getElementById("allergen-msg");
+        if (!window.JTRAllergens) {
+          setMsg(msgEl, "Allergen settings are not available in this copy of the site.", "err");
+          return;
+        }
+        window.JTRAllergens.saveProfileExclusions(selectedAllergens()).then(function (ok) {
+          setMsg(msgEl, ok ? "Allergen exclusions saved to your account." : "Could not save — please try again.", ok ? "ok" : "err");
+        });
       });
     }
 

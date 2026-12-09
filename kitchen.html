@@ -1341,6 +1341,7 @@
         <a href="index.html" class="hdr-nav-pill" id="nav-discover">🍽️ Discover</a>
         <a href="fridge.html" class="hdr-nav-pill" id="nav-fridge">🧊 Fridge Matcher</a>
         <a href="kitchen.html" class="hdr-nav-pill active-nav" id="nav-kitchen">🍳 My Kitchen</a>
+        <a href="planner.html" class="hdr-nav-pill" id="nav-planner">📅 Planner</a>
         <a href="submit.html" class="hdr-nav-pill" id="nav-submit">➕ Submit Recipe</a>
         <a href="account.html" class="hdr-nav-pill" id="profile-btn">👤 Log in</a>
       </div>
@@ -1371,6 +1372,7 @@
 
     <h2 class="section-title">Meal planner &mdash; this week</h2>
     <div id="planner-grid" class="planner-grid"></div>
+    <p class="save-note">For the full planner — extra recipes per day, a shopping list with pantry and drink pairings, and a printable list — open the <a href="planner.html">Weekly Meal Planner</a>.</p>
 
 </main>
   <footer>
@@ -1378,6 +1380,7 @@
       <a href="index.html">Recipes Directory</a>
       <a href="fridge.html">Fridge Matcher</a>
       <a href="kitchen.html">My Kitchen &amp; Meal Planner</a>
+      <a href="planner.html">Weekly Meal Planner</a>
       <a href="grocery.html">Grocery Price Compare &amp; Pantry</a>
       <a href="creators.html">Top Cooks &amp; Creators</a>
       <a href="heart-healthy.html">Heart Healthy Hub</a>
@@ -1393,7 +1396,10 @@
     <span>Reader-supported: We earn a small commission on equipment and grocery links at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</span>
   </footer>
 
-<script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/favorites-sync.js"></script>
+  <script>
 
     // ---------- Shared helpers (same pattern as the live homepage) ----------
     function escapeHtml(value) {
@@ -1527,6 +1533,9 @@
         btn.addEventListener("click", function () {
           var id = btn.getAttribute("data-remove-fav");
           saveJson(FAV_KEY, getFavorites().filter(function (x) { return x !== id; }));
+          // Signed in: remove it from the account too. A failed write is
+          // retried by the next toggle; the list never blocks on it.
+          if (window.JTRFavorites) window.JTRFavorites.removeFromCloud(id);
           renderFavorites();
         });
       });
@@ -1557,7 +1566,10 @@
         btn.addEventListener("click", function () {
           var id = btn.getAttribute("data-save-fav");
           var favsNow = getFavorites();
-          if (favsNow.indexOf(id) === -1) { favsNow.push(id); saveJson(FAV_KEY, favsNow); }
+          if (favsNow.indexOf(id) === -1) {
+            favsNow.push(id); saveJson(FAV_KEY, favsNow);
+            if (window.JTRFavorites) window.JTRFavorites.addToCloud(id);
+          }
           renderFavorites();
           renderFavSearch();
         });
@@ -1620,6 +1632,11 @@
       renderFavorites();
       renderPlanner();
       document.getElementById("fav-search").addEventListener("input", renderFavSearch);
+      // Signed in: merge the account favorites with this device's cache
+      // (union), push any local-only ids up once, then re-render.
+      if (window.JTRFavorites) {
+        window.JTRFavorites.syncFromCloud().then(function () { renderFavorites(); });
+      }
       loadRecipes(function () {
         var status = document.getElementById("data-status");
         if (status) status.textContent = RECIPE_INDEX.length + " recipes loaded.";

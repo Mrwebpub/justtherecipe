@@ -74,11 +74,19 @@
     try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4))); } catch (e) {}
   }
 
-  // ---------- Favorites (localStorage, shared with My Kitchen) ----------
+  // ---------- Favorites (localStorage cache + account sync, shared with My Kitchen) ----------
+  // window.JTRFavorites (js/favorites-sync.js) owns the Supabase side;
+  // when it is absent (old cached copy of this file) everything below
+  // still works local-only, exactly as before.
   var FAV_KEY = 'jtr_favorites';
   function getFavs() {
+    if (window.JTRFavorites) return window.JTRFavorites.getLocal();
     try { var v = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); return Array.isArray(v) ? v : []; }
     catch (e) { return []; }
+  }
+  function setFavs(favs) {
+    if (window.JTRFavorites) { window.JTRFavorites.setLocal(favs); return; }
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) { /* private mode */ }
   }
   function renderFavPill() {
     var pill = $('fav-pill');
@@ -94,9 +102,75 @@
     pill.addEventListener('click', function () {
       var favs = getFavs();
       var i = favs.indexOf(RECIPE_ID);
-      if (i === -1) favs.push(RECIPE_ID); else favs.splice(i, 1);
-      try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) { /* private mode */ }
+      var adding = i === -1;
+      if (adding) favs.push(RECIPE_ID); else favs.splice(i, 1);
+      setFavs(favs);
       renderFavPill();
+      // Signed in: mirror the change to the account. A failed write is
+      // retried by the next sync (adds) or the next toggle (removes);
+      // the pill never blocks on the network.
+      if (window.JTRFavorites) {
+        if (adding) window.JTRFavorites.addToCloud(RECIPE_ID);
+        else window.JTRFavorites.removeFromCloud(RECIPE_ID);
+      }
+    });
+  }
+
+  // ---------- Add to week (Weekly Meal Planner) ----------
+  // Local-only write to `jtr_week_plan` (same shape planner.js uses).
+  // Adds to the first empty day (Mon-Sun); if every day has a recipe,
+  // adds to Monday as an extra. Clicking again removes it. The planner
+  // page picks the change up on its next visit and syncs it to the
+  // account when signed in.
+  var PLAN_KEY = 'jtr_week_plan';
+  var PLAN_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  var PLAN_DAY_NAMES = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
+  function getPlan() {
+    try {
+      var v = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null');
+      if (v && v.days) return v;
+    } catch (e) { /* fall through */ }
+    var days = {};
+    PLAN_DAYS.forEach(function (d) { days[d] = []; });
+    return { version: 1, days: days, checked: {}, moved: {} };
+  }
+  function setPlan(plan) {
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) { /* private mode */ }
+  }
+  function planDayOf(id) {
+    var plan = getPlan();
+    for (var i = 0; i < PLAN_DAYS.length; i++) {
+      if ((plan.days[PLAN_DAYS[i]] || []).indexOf(id) !== -1) return PLAN_DAYS[i];
+    }
+    return null;
+  }
+  function renderPlanPill() {
+    var pill = $('plan-pill');
+    if (!pill || !RECIPE_ID) return;
+    var day = planDayOf(RECIPE_ID);
+    pill.textContent = day ? '✓ Planned for ' + PLAN_DAY_NAMES[day] : '📅 Add to week';
+    pill.classList.toggle('is-planned', !!day);
+  }
+  function initPlanPill() {
+    var pill = $('plan-pill');
+    if (!pill || !RECIPE_ID) return;
+    renderPlanPill();
+    pill.addEventListener('click', function () {
+      var plan = getPlan();
+      var day = planDayOf(RECIPE_ID);
+      if (day) {
+        plan.days[day] = (plan.days[day] || []).filter(function (x) { return x !== RECIPE_ID; });
+      } else {
+        var target = null;
+        for (var i = 0; i < PLAN_DAYS.length; i++) {
+          if (!(plan.days[PLAN_DAYS[i]] || []).length) { target = PLAN_DAYS[i]; break; }
+        }
+        if (!target) target = 'mon';
+        if (!plan.days[target]) plan.days[target] = [];
+        plan.days[target].push(RECIPE_ID);
+      }
+      setPlan(plan);
+      renderPlanPill();
     });
   }
 
@@ -482,10 +556,16 @@
     loadNote();
     loadReviews();
     syncReviewForm();
+    // Favorites: merge the account set with this device's cache (union),
+    // push any local-only ids up once, then re-render the pill.
+    if (window.JTRFavorites) {
+      window.JTRFavorites.syncFromCloud().then(function () { renderFavPill(); });
+    }
   }
   function boot() {
     recordRecentView();
     initFavorites();
+    initPlanPill();
     initScaler();
     initActions();
     initNotes();
