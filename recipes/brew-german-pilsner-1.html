@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>German Pilsner — JustTheRecipe</title>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "German Pilsner", "recipeIngredient": ["5.5 lb light dry malt extract", "2.5 oz Saaz hops (60 min)", "2.5 oz Saaz hops (15 min)", "1 oz Saaz hops (flameout)", "1 packet Czech Pilsner lager yeast (Wyeast 2278 or White Labs WLP800)", "5 oz priming sugar (corn sugar) for bottling", "5 gallons water"], "recipeInstructions": [{"@type": "HowToStep", "text": "Sanitize the fermenter, airlock, funnel, siphon, and bottles."}, {"@type": "HowToStep", "text": "Stir the light dry malt extract into 2.5 gallons of hot water off the heat until dissolved."}, {"@type": "HowToStep", "text": "Return to a boil and add 2.5 ounces of Saaz hops. Boil 60 minutes total, adding 2.5 ounces of Saaz at 15 minutes left and 1 ounce at flameout."}, {"@type": "HowToStep", "text": "Cool the wort with the immersion chiller to about 55 F, pour through the funnel into the sanitized carboy, and top up with cool water to 5 gallons."}, {"@type": "HowToStep", "text": "Pitch the lager yeast, fit the airlock, and ferment cool at 50-55 F for 14 days."}, {"@type": "HowToStep", "text": "Rack the beer to the sanitized 5-gallon carboy and lager cold at 35-40 F for 4 weeks."}, {"@type": "HowToStep", "text": "Check the gravity with the hydrometer on two days in a row; when it holds steady, the beer is ready to bottle."}, {"@type": "HowToStep", "text": "Rack to the bottling bucket, stir in the priming sugar dissolved in 2 cups of boiled water, and fill and cap the bottles."}, {"@type": "HowToStep", "text": "Let the bottles condition at room temperature for 14 days, then chill and serve."}], "prepTime": "PT5M", "totalTime": "PT5M", "recipeYield": "48 servings"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "German Pilsner", "recipeIngredient": ["5.5 lb light dry malt extract", "2.5 oz Saaz hops (60 min)", "2.5 oz Saaz hops (15 min)", "1 oz Saaz hops (flameout)", "1 packet Czech Pilsner lager yeast (Wyeast 2278 or White Labs WLP800)", "5 oz priming sugar (corn sugar) for bottling", "5 gallons water"], "recipeInstructions": [{"@type": "HowToStep", "text": "Sanitize the fermenter, airlock, funnel, siphon, and bottles."}, {"@type": "HowToStep", "text": "Stir the light dry malt extract into 2.5 gallons of hot water off the heat until dissolved."}, {"@type": "HowToStep", "text": "Return to a boil and add 2.5 ounces of Saaz hops. Boil 60 minutes total, adding 2.5 ounces of Saaz at 15 minutes left and 1 ounce at flameout."}, {"@type": "HowToStep", "text": "Cool the wort with the immersion chiller to about 55 F, pour through the funnel into the sanitized carboy, and top up with cool water to 5 gallons."}, {"@type": "HowToStep", "text": "Pitch the lager yeast, fit the airlock, and ferment cool at 50-55 F for 14 days."}, {"@type": "HowToStep", "text": "Rack the beer to the sanitized 5-gallon carboy and lager cold at 35-40 F for 4 weeks."}, {"@type": "HowToStep", "text": "Check the gravity with the hydrometer on two days in a row; when it holds steady, the beer is ready to bottle."}, {"@type": "HowToStep", "text": "Rack to the bottling bucket, stir in the priming sugar dissolved in 2 cups of boiled water, and fill and cap the bottles."}, {"@type": "HowToStep", "text": "Let the bottles condition at room temperature for 14 days, then chill and serve."}], "prepTime": "PT5M", "totalTime": "PT5M", "recipeYield": "48 servings", "nutrition": {"@type": "NutritionInformation", "calories": "170", "fatContent": "0g", "carbohydrateContent": "14g", "fiberContent": "0g", "proteinContent": "2g", "sodiumContent": "16mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -102,6 +102,30 @@
       font-size: clamp(22px, 3.2vw, 31px);
       line-height: 1.2;
       margin: 0 0 10px;
+    }
+    .enrich-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+    }
+    .diff-easy { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .diff-medium { background: #FEF9C3; border-color: #CA8A04; color: #713F12; }
+    .diff-hard { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+    .spice-peppers {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      line-height: 0;
+    }
+    .spice-peppers svg { display: block; }
+    .ing-swap {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      padding-top: 2px;
     }
     .scaling-units-row {
       display: grid;
@@ -215,7 +239,7 @@
     .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
     .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
     .top-protein-card-body { padding: 10px 12px 12px; }
-    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-title { font-weight: 600; font-size: 12px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
     .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
     .top-protein-credit a { color: var(--muted); }
@@ -235,13 +259,6 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
-    .pairing-name {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
     .pairing-reason { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
     .pairing-bottle { font-size: 13.5px; margin: 0 0 10px; }
     .pairing-alts { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
@@ -256,6 +273,30 @@
     }
     .pairing-shop-soon { color: var(--muted); border-color: var(--border); }
     .pairing-fine { font-size: 11px; color: var(--muted); margin: 12px 0 0; }
+    .pairing-subtitle { font-size: 13px; color: var(--muted); margin: -6px 0 14px; }
+    .pairing-option { padding: 12px 0 4px; border-top: 1px solid var(--border); }
+    .pairing-option:first-child { border-top: 0; padding-top: 2px; }
+    .pairing-option-name {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .pairing-temp {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 6px;
+      vertical-align: 1px;
+      white-space: nowrap;
+    }
     @media (max-width: 768px) {
       .top-protein-grid { grid-template-columns: 1fr; }
       .pairing-grid { grid-template-columns: 1fr; }
@@ -382,6 +423,7 @@
       cursor: pointer;
     }
     .fav-pill.is-fav { background: #FFEDD5; border-color: #F97316; }
+    .plan-pill.is-planned { background: #ECFDF5; border-color: #059669; }
     .chip-row, .diet-row {
       display: flex;
       flex-wrap: wrap;
@@ -406,6 +448,50 @@
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
+    }
+    /* v7: FDA Big 9 allergen row (under the diet pills). One pill per
+       allergen; the row is always shown — "none detected" is itself
+       information. The disclaimer sits directly under the badges. */
+    .allergen-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .allergen-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .allergen-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1.5px solid #FECACA;
+    }
+    .allergen-none {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .allergen-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    /* v7: "Estimated" marker in the Nutrition Facts header, shown only
+       when the generator sets nutrition_estimated (nutrition patch
+       panels carry estimated=true; the 204 existing records do not). */
+    .nutrition-estimated {
+      font-weight: 700;
+      color: var(--accent);
     }
     .serving-select {
       border: 1px solid var(--ink);
@@ -512,6 +598,29 @@
       padding: 14px 16px;
       margin-top: 20px;
     }
+    /* v7: Oregon "in season now" line (under Ingredients). Shown only
+       when the recipe has produce in season this month. */
+    .season-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #065F46;
+    }
+    .season-note strong { color: #065F46; }
+    /* v7: Food Safety row (directly under Instructions). Plain text
+       only — no icons, no badge, no colored block. The row appears on
+       every recipe: protein-specific temperatures + storage first
+       where the patch has data, then the general USDA line underneath;
+       recipes with no protein data show only the general line. */
+    .food-safety-row { margin-top: 18px; }
+    .food-safety-row p { font-size: 14.5px; margin: 0 0 6px; }
+    /* v7: estimated carbon footprint line (under the servings/cost
+       row). Small muted text, labeled estimated. Shown only when the
+       recipe has a carbon estimate. */
+    .carbon-line { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
     .notes-head {
       display: flex;
       justify-content: space-between;
@@ -663,6 +772,7 @@
           
           
           <button type="button" class="detail-meta-pill fav-pill" id="fav-pill">🤍 Favorite</button>
+          <button type="button" class="detail-meta-pill plan-pill" id="plan-pill">📅 Add to week</button>
         </div>
         <div class="info-col-rec">
           
@@ -672,7 +782,24 @@
         <h1>German Pilsner</h1>
       </div>
       
+      <div class="enrich-meta-row">
+        <span class="detail-meta-pill diff-medium">Medium</span>
+        
+      </div>
       
+      
+      
+      <div class="diet-row">
+        <span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🥬 Vegetarian</span><span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🌱 Vegan</span><span class="diet-pill" style="background: #FEF3C7; color: #92400E;">🥛 Dairy-Free</span>
+      </div>
+      
+      
+      
+      <div class="allergen-row">
+        <span class="allergen-none">No major allergens detected in the ingredients</span>
+      </div>
+      
+      <p class="allergen-note">Allergen info is derived from the ingredients list — check the ingredients yourself. It is not medical advice.</p>
       <div class="scaling-units-row">
         <div class="scaling-col-left">
           <span class="time-chip">Prep: 5 hours</span>
@@ -680,6 +807,7 @@
           <span class="time-chip">Total: 5 hours + 8 weeks</span>
         </div>
         <div class="scaling-col-right">
+          
           <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Servings:</span>
           <select class="serving-select" id="serving-scale" data-base-servings="48" data-cost-per-serving="0" aria-label="Scale servings">
             <option value="1" selected>1x</option>
@@ -688,8 +816,10 @@
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">48</span>)</span>
           
+          
         </div>
       </div>
+      <p class="carbon-line">Estimated carbon footprint: ~0.32 kg CO₂e per serving</p>
       <div class="two-col-core">
         <section>
           <div class="sec-head-row">
@@ -716,6 +846,7 @@
               <li data-qty="" data-unit="5 gallons water">5 gallons water</li>
             
           </ul>
+          
           <div class="order-section">
             <h2 class="sec-heading">Order Ingredients</h2>
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
@@ -731,52 +862,41 @@
             <h3 class="sec-heading">Equipment Used</h3>
             <div class="equip-grid-2col">
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=8%20Gallon%20MegaPot%20Brew%20Kettle" target="_blank" rel="noopener">8 Gallon MegaPot Brew Kettle</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Brew%20Kettle" target="_blank" rel="noopener">Brew Kettle</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Muslin%20Mesh%20Grain/Hop%20Bag" target="_blank" rel="noopener">Muslin Mesh Grain/Hop Bag</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Fermenter" target="_blank" rel="noopener">Fermenter</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=21%22%20Stainless%20Steel%20Spoon" target="_blank" rel="noopener">21" Stainless Steel Spoon</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Carboy" target="_blank" rel="noopener">Carboy</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Northern%20Brewer%20Folding%20Digital%20Thermometer" target="_blank" rel="noopener">Northern Brewer Folding Digital Thermometer</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Bottling%20Bucket" target="_blank" rel="noopener">Bottling Bucket</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Copperhead%20Immersion%20Wort%20Chiller" target="_blank" rel="noopener">Copperhead Immersion Wort Chiller</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Bottle%20Filler" target="_blank" rel="noopener">Bottle Filler</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=9%22%20Anti-Splash%20Funnel%20w/%20Strainer" target="_blank" rel="noopener">9" Anti-Splash Funnel w/ Strainer</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Airlock" target="_blank" rel="noopener">Airlock</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=6.5%20Gallon%20Glass%20Carboy" target="_blank" rel="noopener">6.5 Gallon Glass Carboy</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Hydrometer" target="_blank" rel="noopener">Hydrometer</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Three-Piece%20Airlock" target="_blank" rel="noopener">Three-Piece Airlock</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Wort%20Chiller" target="_blank" rel="noopener">Wort Chiller</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Triple%20Scale%20Hydrometer%20for%20Beer%20%26%20Wine" target="_blank" rel="noopener">Triple Scale Hydrometer for Beer & Wine</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Grain%20Bag" target="_blank" rel="noopener">Grain Bag</a></div>
               
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Hydrometer%20Test%20Jar" target="_blank" rel="noopener">Hydrometer Test Jar</a></div>
-              
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Auto%20Siphon%201/2%22%20Racking%20Cane" target="_blank" rel="noopener">Auto Siphon 1/2" Racking Cane</a></div>
-              
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=6.5%20Gallon%20Bottling%20%26%20Siphonless%20Fermentation%20Bucket" target="_blank" rel="noopener">6.5 Gallon Bottling & Siphonless Fermentation Bucket</a></div>
-              
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Spring%20Tip%20Bottle%20Filler" target="_blank" rel="noopener">Spring Tip Bottle Filler</a></div>
-              
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Twin%20Lever%20Bottle%20Capper" target="_blank" rel="noopener">Twin Lever Bottle Capper</a></div>
-              
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=120%20Count%20Crown%20Beer%20Bottle%20Caps" target="_blank" rel="noopener">120 Count Crown Beer Bottle Caps</a></div>
-              
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=Star%20San%20Sanitizer" target="_blank" rel="noopener">Star San Sanitizer</a></div>
-              
-                <div class="equip-item"><a href="https://www.amazon.com/s?k=5%20Gallon%20Glass%20Carboy" target="_blank" rel="noopener">5 Gallon Glass Carboy</a></div>
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Siphon" target="_blank" rel="noopener">Siphon</a></div>
               
             </div>
             <div class="view-at-row">View at
-              <a class="amazon" href="https://www.amazon.com/s?k=8%20Gallon%20MegaPot%20Brew%20Kettle" target="_blank" rel="noopener">Amazon</a>
-              <a class="bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=8%20Gallon%20MegaPot%20Brew%20Kettle" target="_blank" rel="noopener">Best Buy</a>
-              <a class="target" href="https://www.target.com/s?searchTerm=8%20Gallon%20MegaPot%20Brew%20Kettle" target="_blank" rel="noopener">Target</a>
-              <a class="walmart" href="https://www.walmart.com/search?q=8%20Gallon%20MegaPot%20Brew%20Kettle" target="_blank" rel="noopener">Walmart</a>
+              <a class="amazon" href="https://www.amazon.com/s?k=Brew%20Kettle" target="_blank" rel="noopener">Amazon</a>
+              <a class="bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=Brew%20Kettle" target="_blank" rel="noopener">Best Buy</a>
+              <a class="target" href="https://www.target.com/s?searchTerm=Brew%20Kettle" target="_blank" rel="noopener">Target</a>
+              <a class="walmart" href="https://www.walmart.com/search?q=Brew%20Kettle" target="_blank" rel="noopener">Walmart</a>
             </div>
           </div>
           
         </section>
         <section>
-          <h2 class="sec-heading">Instructions</h2>
+          <div class="sec-head-row">
+            <h2 class="sec-heading">Instructions</h2>
+            <span class="sec-actions"><span class="detail-meta-pill diff-medium">Medium</span></span>
+          </div>
           
           <ol class="step-checklist" id="step-list">
             
@@ -799,6 +919,14 @@
               <li>Let the bottles condition at room temperature for 14 days, then chill and serve.</li>
             
           </ol>
+          
+          
+          <div class="food-safety-row">
+            <h2 class="sec-heading">Food Safety</h2>
+            
+            
+            <p>Clean: wash hands and surfaces; do not wash raw meat. Separate: keep raw meat away from ready-to-eat food. Cook: to the safe temperature for the protein. Chill: refrigerate within 2 hours (1 hour if above 90°F). Thaw in the fridge, cold water, or microwave — never on the counter.</p>
+          </div>
           
           <div class="notes-card">
             <div class="notes-head">
@@ -834,6 +962,26 @@
         </section>
       </div>
       
+      <div class="nutrition-box">
+        <div class="nutrition-header">
+          <strong style="font-size: 16px;">Nutrition Facts</strong>
+          <span style="font-size: 12px; color: var(--muted);">Per Serving <span class="nutrition-estimated">· Estimated</span></span>
+        </div>
+        
+        <div class="nutrition-cal-row">
+          <span>Calories</span>
+          <span>170</span>
+        </div>
+        
+        <div class="nutrition-grid">
+          <div class="nut-row"><span>Total Fat</span><span>0g</span></div>
+          <div class="nut-row"><span>Total Carbohydrate</span><span>14g</span></div>
+          <div class="nut-row"><span>Dietary Fiber</span><span>0g</span></div>
+          <div class="nut-row"><span>Protein</span><span>2g</span></div>
+          <div class="nut-row"><span>Sodium</span><span>16mg</span></div>
+        </div>
+      </div>
+      
       
       
     </article>
@@ -847,6 +995,8 @@
       <a href="/creators.html">Top Cooks &amp; Creators</a>
       <a href="/heart-healthy.html">Heart Healthy Hub</a>
       <a href="/quick.html">20-Minute Dinners Hub</a>
+      <a href="/seasons.html">Seasons Hub</a>
+      <a href="/holidays.html">Holidays Hub</a>
       <a href="/submit.html">Submit a Recipe</a>
       <a href="/account.html">Account &amp; Data Backup</a>
       <a href="/about.html">About &amp; Editorial Standards</a>

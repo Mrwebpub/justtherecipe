@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creamy Eggplant Kebabs with Sauerkraut — JustTheRecipe</title>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Creamy Eggplant Kebabs with Sauerkraut", "recipeIngredient": ["1 1.5 lbs eggplant", "1 1 cup bell peppers, sliced", "1 1 tsp dried oregano", "1 1 tbsp fresh lemon juice", "1 2 cups baby spinach", "1 1 can (14.5 oz) diced tomatoes", "1 1 tbsp rice vinegar"], "recipeInstructions": [{"@type": "HowToStep", "text": "Preheat your oven to 400°F (200°C) and line a large baking sheet with parchment paper."}, {"@type": "HowToStep", "text": "In a large mixing bowl, toss the eggplant and chopped vegetables with oil, minced garlic, and seasonings until evenly coated."}, {"@type": "HowToStep", "text": "Arrange everything in a single layer on the prepared baking sheet without overcrowding."}, {"@type": "HowToStep", "text": "Roast for 20-25 minutes, flipping halfway through, until edges are crispy and internal temperature reaches safe doneness."}, {"@type": "HowToStep", "text": "Drizzle with finishing glaze or citrus juice immediately out of the oven and serve."}], "prepTime": "PT30M", "cookTime": "PT15M", "totalTime": "PT45M", "recipeYield": "4 servings", "recipeCuisine": "Asian", "nutrition": {"@type": "NutritionInformation", "calories": "508"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Creamy Eggplant Kebabs with Sauerkraut", "recipeIngredient": ["1 1.5 lbs eggplant", "1 1 cup bell peppers, sliced", "1 1 tsp dried oregano", "1 1 tbsp fresh lemon juice", "1 2 cups baby spinach", "1 1 can (14.5 oz) diced tomatoes", "1 1 tbsp rice vinegar"], "recipeInstructions": [{"@type": "HowToStep", "text": "Preheat your oven to 400°F (200°C) and line a large baking sheet with parchment paper."}, {"@type": "HowToStep", "text": "In a large mixing bowl, toss the eggplant and chopped vegetables with oil, minced garlic, and seasonings until evenly coated."}, {"@type": "HowToStep", "text": "Arrange everything in a single layer on the prepared baking sheet without overcrowding."}, {"@type": "HowToStep", "text": "Roast for 20-25 minutes, flipping halfway through, until edges are crispy and internal temperature reaches safe doneness."}, {"@type": "HowToStep", "text": "Drizzle with finishing glaze or citrus juice immediately out of the oven and serve."}], "prepTime": "PT30M", "cookTime": "PT15M", "totalTime": "PT45M", "recipeYield": "4 servings", "recipeCuisine": "Asian", "nutrition": {"@type": "NutritionInformation", "calories": "77", "fatContent": "1g", "carbohydrateContent": "17g", "fiberContent": "8g", "proteinContent": "3g", "sodiumContent": "22mg"}}</script>
   <style>
     :root {
       --bg: #FAFAFA;
@@ -102,6 +102,30 @@
       font-size: clamp(22px, 3.2vw, 31px);
       line-height: 1.2;
       margin: 0 0 10px;
+    }
+    .enrich-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+    }
+    .diff-easy { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .diff-medium { background: #FEF9C3; border-color: #CA8A04; color: #713F12; }
+    .diff-hard { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+    .spice-peppers {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      line-height: 0;
+    }
+    .spice-peppers svg { display: block; }
+    .ing-swap {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      padding-top: 2px;
     }
     .scaling-units-row {
       display: grid;
@@ -215,7 +239,7 @@
     .top-protein-card a { display: block; text-decoration: none; color: var(--ink); }
     .top-protein-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
     .top-protein-card-body { padding: 10px 12px 12px; }
-    .top-protein-title { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .top-protein-title { font-weight: 600; font-size: 12px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-protein-rating { font-weight: 800; color: var(--accent); font-size: 13px; margin-top: 4px; white-space: nowrap; }
     .top-protein-credit { font-size: 11px; color: var(--muted); padding: 0 12px 10px; }
     .top-protein-credit a { color: var(--muted); }
@@ -235,13 +259,6 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
-    .pairing-name {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
     .pairing-reason { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
     .pairing-bottle { font-size: 13.5px; margin: 0 0 10px; }
     .pairing-alts { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
@@ -256,6 +273,30 @@
     }
     .pairing-shop-soon { color: var(--muted); border-color: var(--border); }
     .pairing-fine { font-size: 11px; color: var(--muted); margin: 12px 0 0; }
+    .pairing-subtitle { font-size: 13px; color: var(--muted); margin: -6px 0 14px; }
+    .pairing-option { padding: 12px 0 4px; border-top: 1px solid var(--border); }
+    .pairing-option:first-child { border-top: 0; padding-top: 2px; }
+    .pairing-option-name {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .pairing-temp {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 6px;
+      vertical-align: 1px;
+      white-space: nowrap;
+    }
     @media (max-width: 768px) {
       .top-protein-grid { grid-template-columns: 1fr; }
       .pairing-grid { grid-template-columns: 1fr; }
@@ -382,6 +423,7 @@
       cursor: pointer;
     }
     .fav-pill.is-fav { background: #FFEDD5; border-color: #F97316; }
+    .plan-pill.is-planned { background: #ECFDF5; border-color: #059669; }
     .chip-row, .diet-row {
       display: flex;
       flex-wrap: wrap;
@@ -406,6 +448,50 @@
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
+    }
+    /* v7: FDA Big 9 allergen row (under the diet pills). One pill per
+       allergen; the row is always shown — "none detected" is itself
+       information. The disclaimer sits directly under the badges. */
+    .allergen-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .allergen-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .allergen-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1.5px solid #FECACA;
+    }
+    .allergen-none {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .allergen-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    /* v7: "Estimated" marker in the Nutrition Facts header, shown only
+       when the generator sets nutrition_estimated (nutrition patch
+       panels carry estimated=true; the 204 existing records do not). */
+    .nutrition-estimated {
+      font-weight: 700;
+      color: var(--accent);
     }
     .serving-select {
       border: 1px solid var(--ink);
@@ -512,6 +598,29 @@
       padding: 14px 16px;
       margin-top: 20px;
     }
+    /* v7: Oregon "in season now" line (under Ingredients). Shown only
+       when the recipe has produce in season this month. */
+    .season-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #065F46;
+    }
+    .season-note strong { color: #065F46; }
+    /* v7: Food Safety row (directly under Instructions). Plain text
+       only — no icons, no badge, no colored block. The row appears on
+       every recipe: protein-specific temperatures + storage first
+       where the patch has data, then the general USDA line underneath;
+       recipes with no protein data show only the general line. */
+    .food-safety-row { margin-top: 18px; }
+    .food-safety-row p { font-size: 14.5px; margin: 0 0 6px; }
+    /* v7: estimated carbon footprint line (under the servings/cost
+       row). Small muted text, labeled estimated. Shown only when the
+       recipe has a carbon estimate. */
+    .carbon-line { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
     .notes-head {
       display: flex;
       justify-content: space-between;
@@ -663,8 +772,11 @@
           <span class="detail-meta-pill cuisine-pill">🌐 Asian</span>
           <span class="detail-meta-pill country-pill">🇻🇳 Vietnamese</span>
           <button type="button" class="detail-meta-pill fav-pill" id="fav-pill">🤍 Favorite</button>
+          <button type="button" class="detail-meta-pill plan-pill" id="plan-pill">📅 Add to week</button>
         </div>
         <div class="info-col-rec">
+          
+            <span class="detail-meta-pill method-pill">Sheet Pan / Baked</span>
           
         </div>
       </div>
@@ -672,11 +784,24 @@
         <h1>Creamy Eggplant Kebabs with Sauerkraut</h1>
       </div>
       
+      <div class="enrich-meta-row">
+        <span class="detail-meta-pill diff-medium">Medium</span>
+        
+      </div>
+      
+      
       
       <div class="diet-row">
         <span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🥬 Vegetarian</span><span class="diet-pill" style="background: #DCFCE7; color: #15803D;">🌱 Vegan</span><span class="diet-pill" style="background: #E0F2FE; color: #0369A1;">🌾 Gluten-Free</span><span class="diet-pill" style="background: #FEF3C7; color: #92400E;">🥛 Dairy-Free</span>
       </div>
       
+      
+      
+      <div class="allergen-row">
+        <span class="allergen-none">No major allergens detected in the ingredients</span>
+      </div>
+      
+      <p class="allergen-note">Allergen info is derived from the ingredients list — check the ingredients yourself. It is not medical advice.</p>
       <div class="scaling-units-row">
         <div class="scaling-col-left">
           <span class="time-chip">Prep: 30 min</span>
@@ -684,6 +809,7 @@
           <span class="time-chip">Total: 45 min</span>
         </div>
         <div class="scaling-col-right">
+          
           <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Servings:</span>
           <select class="serving-select" id="serving-scale" data-base-servings="4" data-cost-per-serving="0" aria-label="Scale servings">
             <option value="1" selected>1x</option>
@@ -692,8 +818,10 @@
           </select>
           <span style="font-size:12.5px;font-weight:700;">(<span id="serving-count">4</span>)</span>
           
+          
         </div>
       </div>
+      <p class="carbon-line">Estimated carbon footprint: ~0.34 kg CO₂e per serving</p>
       <div class="two-col-core">
         <section>
           <div class="sec-head-row">
@@ -711,15 +839,18 @@
             
               <li data-qty="1" data-unit="1 tsp dried oregano">1 1 tsp dried oregano</li>
             
-              <li data-qty="1" data-unit="1 tbsp fresh lemon juice">1 1 tbsp fresh lemon juice</li>
+              <li data-qty="1" data-unit="1 tbsp fresh lemon juice">1 1 tbsp fresh lemon juice<span class="ing-swap">Swap: 1 tbsp lemon juice = 1 tbsp lime juice, or 1/2 tbsp white vinegar — Vinegar lacks citrus flavour; use only where acidity matters, not flavour</span></li>
             
               <li data-qty="1" data-unit="2 cups baby spinach">1 2 cups baby spinach</li>
             
               <li data-qty="1" data-unit="1 can (14.5 oz) diced tomatoes">1 1 can (14.5 oz) diced tomatoes</li>
             
-              <li data-qty="1" data-unit="1 tbsp rice vinegar">1 1 tbsp rice vinegar</li>
+              <li data-qty="1" data-unit="1 tbsp rice vinegar">1 1 tbsp rice vinegar<span class="ing-swap">Swap: 1 tbsp rice vinegar = 1 tbsp apple cider vinegar, or 1 tbsp white vinegar + 1 pinch sugar — Apple cider vinegar is fruitier; white vinegar is sharper</span></li>
             
           </ul>
+          
+          <div class="season-note"><strong>In season now in Oregon (December):</strong> Lemons</div>
+          
           <div class="order-section">
             <h2 class="sec-heading">Order Ingredients</h2>
             <button type="button" class="instacart-btn" id="instacart-btn">One-Click to Instacart, from: Albertsons, Aldi, BJ&rsquo;s, Costco, Giant Eagle, Kroger, Publix, Safeway, Sam&rsquo;s Club, Sprouts, Target, Walmart &amp; more &rarr;</button>
@@ -731,9 +862,35 @@
             </div>
           </div>
           
+          <div class="equip-section">
+            <h3 class="sec-heading">Equipment Used</h3>
+            <div class="equip-grid-2col">
+              
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Baking%20Sheet" target="_blank" rel="noopener">Baking Sheet</a></div>
+              
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Oven" target="_blank" rel="noopener">Oven</a></div>
+              
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Mixing%20Bowl" target="_blank" rel="noopener">Mixing Bowl</a></div>
+              
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Chef%27s%20Knife" target="_blank" rel="noopener">Chef's Knife</a></div>
+              
+                <div class="equip-item"><a href="https://www.amazon.com/s?k=Thermometer" target="_blank" rel="noopener">Thermometer</a></div>
+              
+            </div>
+            <div class="view-at-row">View at
+              <a class="amazon" href="https://www.amazon.com/s?k=Baking%20Sheet" target="_blank" rel="noopener">Amazon</a>
+              <a class="bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=Baking%20Sheet" target="_blank" rel="noopener">Best Buy</a>
+              <a class="target" href="https://www.target.com/s?searchTerm=Baking%20Sheet" target="_blank" rel="noopener">Target</a>
+              <a class="walmart" href="https://www.walmart.com/search?q=Baking%20Sheet" target="_blank" rel="noopener">Walmart</a>
+            </div>
+          </div>
+          
         </section>
         <section>
-          <h2 class="sec-heading">Instructions</h2>
+          <div class="sec-head-row">
+            <h2 class="sec-heading">Instructions</h2>
+            <span class="sec-actions"><span class="detail-meta-pill diff-medium">Medium</span></span>
+          </div>
           
           <ol class="step-checklist" id="step-list">
             
@@ -748,6 +905,14 @@
               <li>Drizzle with finishing glaze or citrus juice immediately out of the oven and serve.</li>
             
           </ol>
+          
+          
+          <div class="food-safety-row">
+            <h2 class="sec-heading">Food Safety</h2>
+            
+            
+            <p>Clean: wash hands and surfaces; do not wash raw meat. Separate: keep raw meat away from ready-to-eat food. Cook: to the safe temperature for the protein. Chill: refrigerate within 2 hours (1 hour if above 90°F). Thaw in the fridge, cold water, or microwave — never on the counter.</p>
+          </div>
           
           <div class="notes-card">
             <div class="notes-head">
@@ -786,24 +951,140 @@
       <div class="nutrition-box">
         <div class="nutrition-header">
           <strong style="font-size: 16px;">Nutrition Facts</strong>
-          <span style="font-size: 12px; color: var(--muted);">Per Serving</span>
+          <span style="font-size: 12px; color: var(--muted);">Per Serving <span class="nutrition-estimated">· Estimated</span></span>
         </div>
         
         <div class="nutrition-cal-row">
           <span>Calories</span>
-          <span>508</span>
+          <span>77</span>
         </div>
         
         <div class="nutrition-grid">
-          
-          
-          
-          
-          
+          <div class="nut-row"><span>Total Fat</span><span>1g</span></div>
+          <div class="nut-row"><span>Total Carbohydrate</span><span>17g</span></div>
+          <div class="nut-row"><span>Dietary Fiber</span><span>8g</span></div>
+          <div class="nut-row"><span>Protein</span><span>3g</span></div>
+          <div class="nut-row"><span>Sodium</span><span>22mg</span></div>
         </div>
       </div>
       
       
+      
+      <div class="pairing-section">
+        <h2 class="sec-heading">Pairs Well With</h2>
+        <p class="pairing-subtitle">Dinner · Evening</p>
+        <div class="pairing-grid">
+          
+          <div class="pairing-card">
+            <div class="pairing-label">Before</div>
+            
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">☕ Iced Coffee <span class="pairing-temp pairing-temp-cold">Cold</span></div>
+              <p class="pairing-reason">Dark and sweet over ice, the Vietnamese start.</p>
+              <!-- drink-recipe: drink-iced-coffee-52 -->
+              
+              
+              
+              <!-- TODO-affiliate: replace the span below with the Trade Coffee trial link once the Impact program is joined -->
+              <span class="pairing-shop pairing-shop-soon">Start the trial — link coming soon</span>
+              
+              
+            </div>
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">🍸 Mojito <span class="pairing-temp pairing-temp-cold">Cold</span></div>
+              <p class="pairing-reason">Mint and lime — cool and refreshing.</p>
+              <!-- drink-recipe: drink-mojito-102 -->
+              
+            </div>
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">🍵 Hot Green Tea <span class="pairing-temp pairing-temp-warm">Warm</span></div>
+              <p class="pairing-reason">Clean, grassy green tea — light and palate-clearing.</p>
+              
+              
+            </div>
+            
+          </div>
+          
+          
+          <div class="pairing-card">
+            <div class="pairing-label">During</div>
+            
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">🥤 Sparkling Water with Fresh Mint <span class="pairing-temp pairing-temp-cold">Cold</span></div>
+              <p class="pairing-reason">Cool mint water — clean and palate-clearing.</p>
+              
+              
+              <!-- drink-recipe: drink-sparkling-water-with-fresh-mint-79 -->
+              
+            </div>
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">🍷 Pinot Noir <span class="pairing-temp pairing-temp-cold">Cold</span></div>
+              <p class="pairing-reason">A versatile mid-weight red that works across the table.</p>
+              <p class="pairing-bottle">Try this bottle: <strong>Meiomi Pinot Noir — ~$18</strong></p>
+              
+              
+              
+              
+              
+              <!-- TODO-affiliate: replace the span below with the Wine.com deep link to this bottle once the Rakuten program is joined -->
+              <span class="pairing-shop pairing-shop-soon">Shop this bottle — link coming soon</span>
+              
+              
+            </div>
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">🍵 Hot Green Tea <span class="pairing-temp pairing-temp-warm">Warm</span></div>
+              <p class="pairing-reason">Clean, grassy green tea — light and palate-clearing.</p>
+              
+              
+              
+              
+            </div>
+            
+          </div>
+          
+          
+          <div class="pairing-card">
+            <div class="pairing-label">After Dinner</div>
+            
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">☕ Iced Coffee <span class="pairing-temp pairing-temp-cold">Cold</span></div>
+              <p class="pairing-reason">Dark iced coffee, the Vietnamese finish.</p>
+              <!-- drink-recipe: drink-iced-coffee-52 -->
+              
+              
+              
+              <!-- TODO-affiliate: replace the span below with the Trade Coffee trial link once the Impact program is joined -->
+              <span class="pairing-shop pairing-shop-soon">Start the trial — link coming soon</span>
+              
+              
+            </div>
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">🍸 Mojito <span class="pairing-temp pairing-temp-cold">Cold</span></div>
+              <p class="pairing-reason">Mint and lime — cool and refreshing.</p>
+              <!-- drink-recipe: drink-mojito-102 -->
+              
+            </div>
+            
+            <div class="pairing-option">
+              <div class="pairing-option-name">☕ Irish Coffee <span class="pairing-temp pairing-temp-warm">Warm</span></div>
+              <p class="pairing-reason">Coffee, whiskey and cream — the warming nightcap.</p>
+              <!-- drink-recipe: drink-irish-coffee-17 -->
+              
+            </div>
+            
+          </div>
+          
+        </div>
+        <p class="pairing-fine">21+ only. Please drink responsibly. JustTheRecipe may earn a commission when you buy through links on this page.</p>
+      </div>
       
     </article>
   </div>
@@ -816,6 +1097,8 @@
       <a href="/creators.html">Top Cooks &amp; Creators</a>
       <a href="/heart-healthy.html">Heart Healthy Hub</a>
       <a href="/quick.html">20-Minute Dinners Hub</a>
+      <a href="/seasons.html">Seasons Hub</a>
+      <a href="/holidays.html">Holidays Hub</a>
       <a href="/submit.html">Submit a Recipe</a>
       <a href="/account.html">Account &amp; Data Backup</a>
       <a href="/about.html">About &amp; Editorial Standards</a>
